@@ -15,7 +15,8 @@ node $SK --film typing --range 7.4667:12.8167 --video-only --workers 4 | tail -1
 node $SK --film typing --range 125.6:127.7 --video-only --workers 4 | tail -1
 P1=$(ls -t $OUT/range_7.4667-12.8167.mp4 | head -1); P2=$(ls -t $OUT/range_125.6-127.7.mp4 | head -1)
 
-FILTER="[1:v]setpts=PTS+448/60/TB[a];[2:v]setpts=PTS+7536/60/TB[b];[0:v][a]overlay=eof_action=pass:enable='between(n,448,768)'[m];[m][b]overlay=eof_action=pass:enable='between(n,7536,7661)',format=yuv420p[v]"
+# splice by exact frame ranges (master 0-447 | fix 1 = 321 frames | master 769-7535 | fix 2 = 126 frames | master 7662-)
+FILTER="[0:v]split=3[m0][m1][m2];[m0]trim=end_frame=448,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[m1]trim=start_frame=769:end_frame=7536,setpts=PTS-STARTPTS[c];[2:v]setpts=PTS-STARTPTS[d];[m2]trim=start_frame=7662,setpts=PTS-STARTPTS[e];[a][b][c][d][e]concat=n=5:v=1:a=0,format=yuv420p[v]"
 ENC="-c:v libx264 -preset medium -b:v 13.5M -maxrate 20M -bufsize 27M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv"
 ffmpeg -v error -y -i $OUT/video_16x9.mp4 -i "$P1" -i "$P2" -filter_complex "$FILTER" -map "[v]" $ENC -pass 1 -passlogfile $P -an -f mp4 /dev/null
 ffmpeg -v error -y -i $OUT/video_16x9.mp4 -i "$P1" -i "$P2" -i $SRC -filter_complex "$FILTER" -map "[v]" -map 3:a:0 $ENC -pass 2 -passlogfile $P -c:a copy -movflags +faststart $OUT/Typing_v2_1080p60.mp4
