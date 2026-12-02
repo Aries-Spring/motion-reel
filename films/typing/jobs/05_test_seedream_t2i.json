@@ -1,0 +1,15 @@
+[
+ {
+  "tag": "room_wide_dawn_v1",
+  "model": "seedream-v4-t2i",
+  "ext": "png",
+  "note": "single test of a new endpoint (and the hero room plate)",
+  "input": {
+   "prompt": "anime background art, hand-painted gouache, soft painterly light, delicate warm-brown line accents, subtle paper grain, gentle limited pastel palette, cinematic composition, no people, no text. interior of a small cosy pastel studio apartment at dawn: on the right a big window with a cushioned window seat, through the glass a city skyline with the sun just rising on the far side of town, long golden sunbeams with floating dust across the room; on the left a neatly made single bed with square pillows and a folded blanket; on the wall one round white clock reading 6:12; a wooden shelf with small glass jars that glow softly like fairy lights; a yellow mug on the window sill; potted plants; peach and cream walls",
+   "negative_prompt": "people, person, text, watermark, two clocks",
+   "size": "2048*1152",
+   "seed": 2001,
+   "enable_safety_checker": true
+  }
+ }
+]

@@ -1,0 +1,28 @@
+[
+ {
+  "tag": "sunshower_umbrella_169",
+  "model": "seedream-v4-t2i",
+  "ext": "png",
+  "note": "S30 retake: faces fully hidden by the umbrella",
+  "input": {
+   "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. golden hour sunshower on a quiet city street, warm low sun and glittering rain, seen from behind and slightly above: a young man in a brown canvas rain jacket and a young woman in a coral coat walk away from the camera close together under one dark navy umbrella that completely hides both of their heads; we see only their backs, shoulders and the umbrella; his shoulder leans into hers as if laughing; wet street reflecting gold light, sparkling raindrops, no faces visible at all",
+   "negative_prompt": "faces, face, profile, text, watermark, extra people",
+   "size": "2048*1152",
+   "seed": 3211,
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "sunshower_umbrella_sq",
+  "model": "seedream-v4-t2i",
+  "ext": "png",
+  "note": "S30 retake: faces fully hidden by the umbrella",
+  "input": {
+   "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. golden hour sunshower on a quiet city street, warm low sun and glittering rain, seen from behind and slightly above: a young man in a brown canvas rain jacket and a young woman in a coral coat walk away from the camera close together under one dark navy umbrella that completely hides both of their heads; we see only their backs, shoulders and the umbrella; his shoulder leans into hers as if laughing; wet street reflecting gold light, sparkling raindrops, no faces visible at all",
+   "negative_prompt": "faces, face, profile, text, watermark, extra people",
+   "size": "2048*2048",
+   "seed": 3211,
+   "enable_safety_checker": true
+  }
+ }
+]

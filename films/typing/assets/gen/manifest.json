@@ -319,6 +319,976 @@
    "secs": 37.7,
    "note": "character sheet: expressions",
    "file": "assets/gen/cs_expressions_v1.png"
+  },
+  {
+   "tag": "test_zimage_2048",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime background art, hand-painted gouache, soft painterly light, delicate warm-brown line accents, subtle paper grain, gentle limited pastel palette, cinematic composition, no people, no text. interior of a small cosy pastel studio apartment at dawn seen from inside: on the right a big window with a cushioned window seat, through the glass a city skyline with the sun just rising on the far side of town, long golden sunbeams with floating dust across the room; on the left a neatly made single bed with square pillows and a folded blanket, never slept in; on the wall a round white clock reading 6:12; a wooden shelf with small glass jars that glow softly like fairy lights; a yellow mug on the window sill; potted plants; peach and cream walls",
+    "size": "2048*1152",
+    "seed": 2001,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "FAILED",
+   "job": "b16b64b0-9cf8-44ba-99e5-eabc11766789-u1",
+   "url": null,
+   "cost": null,
+   "created": 1796191619.6722376,
+   "secs": 0.6,
+   "note": "size test: can z-image make 2048x1152 plates?"
+  },
+  {
+   "tag": "room_wide_dawn_v1",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime background art, hand-painted gouache, soft painterly light, delicate warm-brown line accents, subtle paper grain, gentle limited pastel palette, cinematic composition, no people, no text. interior of a small cosy pastel studio apartment at dawn: on the right a big window with a cushioned window seat, through the glass a city skyline with the sun just rising on the far side of town, long golden sunbeams with floating dust across the room; on the left a neatly made single bed with square pillows and a folded blanket; on the wall one round white clock reading 6:12; a wooden shelf with small glass jars that glow softly like fairy lights; a yellow mug on the window sill; potted plants; peach and cream walls",
+    "negative_prompt": "people, person, text, watermark, two clocks",
+    "size": "2048*1152",
+    "seed": 2001,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "9acdbcc5-4066-4bc3-9e8f-5067f926beb4-u1",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/dd18f50f9e7b41c8871e628f95bc1a1f/result.jpeg",
+   "cost": 0.027,
+   "created": 1796191652.9483576,
+   "secs": 17.6,
+   "note": "single test of a new endpoint (and the hero room plate)",
+   "file": "assets/gen/room_wide_dawn_v1.png"
+  },
+  {
+   "tag": "her_room_wide",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Put the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring) into the room of image 1: she sits on the cushioned window seat on the right, knees drawn up, holding a pale yellow phone in sweater paws and smiling softly at it, golden dawn light on her hair. Keep the room, layout, colors, light and painting style of image 1 exactly the same; she is small in the frame. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/room_wide_dawn_v1.png",
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "f2f53e8f-2897-4217-bca7-6ead07cd7824-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/5160b895b2c14b46bfcd698d7c299cc1/result.jpeg",
+   "cost": 0.027,
+   "created": 1796191810.1274202,
+   "secs": 54.6,
+   "note": "S05 wide; S27 painting",
+   "file": "assets/gen/her_room_wide.png"
+  },
+  {
+   "tag": "her_windowseat_med",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "A closer medium shot inside the room of image 1: the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring) sits sideways on the cushioned window seat with her knees up, typing on a pale yellow phone held in sweater paws, the big window behind her showing the city skyline and the rising sun, warm sunlight on her cheek and hair, the yellow mug on the sill beside her, sunbeams and dust in the air. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/room_wide_dawn_v1.png",
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "489e2269-992b-4320-ac0e-7d0d70ec39e4-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/976f97382e0e474a96f4f5af33c7e2ab/result.jpeg",
+   "cost": 0.027,
+   "created": 1796191859.0416186,
+   "secs": 48.2,
+   "note": "S02/S15/S18/S36",
+   "file": "assets/gen/her_windowseat_med.png"
+  },
+  {
+   "tag": "her_floor_library",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Inside the room of image 1 in dim blue-gold early-morning light: the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring) sits on the wooden floor in the middle of the room, legs folded to one side, looking up with a soft wondering smile, one hand raised as if touching something floating in the air above her. Plenty of empty space around and above her. Full figure visible. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/room_wide_dawn_v1.png",
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "dd2a05ae-3655-4d20-8411-80b68a6aa918-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/19b4447b2d99461ca8aaa7b2714df62b/result.jpeg",
+   "cost": 0.027,
+   "created": 1796191914.6444619,
+   "secs": 54.8,
+   "note": "S06 library",
+   "file": "assets/gen/her_floor_library.png"
+  },
+  {
+   "tag": "her_closeup",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Close-up of the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring): face and shoulders in three-quarter view, looking at something small floating in the air just in front of her at eye level, a soft fond smile, golden dawn backlight from a window, the warm room softly out of focus behind her, shallow depth of field, empty space in front of her face. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png",
+     "assets/gen/room_wide_dawn_v1.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "09094eb5-8e23-4d19-bd8f-63b560507060-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/638ed9d0532c45509072561f4a334bf2/result.jpeg",
+   "cost": 0.027,
+   "created": 1796191967.0014713,
+   "secs": 51.6,
+   "note": "S12/S24/S31",
+   "file": "assets/gen/her_closeup.png"
+  },
+  {
+   "tag": "her_thumbs_phone",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Extreme close-up from just above her shoulder, her point of view: the sweater-paw sleeves of her oatmeal knit cardigan, a thin silver ring on her right ring finger, both thumbs over a pale yellow phone held in both hands, the screen facing up toward the viewer and glowing plain white with no interface at all, warm dawn light, shallow depth of field. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "c7083115-5b2b-4441-8556-02b5ced22bd0-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/be2e14c5d4a545798b5bd8ef8399f050/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192008.8345723,
+   "secs": 41.0,
+   "note": "S08/S20",
+   "file": "assets/gen/her_thumbs_phone.png"
+  },
+  {
+   "tag": "her_hands_white",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring) stands in an empty, softly glowing white space, high-key and overexposed, looking down at her own open hands held in front of her chest with a quiet, curious, peaceful expression; the edges of her figure dissolve into white light; minimal and ethereal. Upper body. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "bbfae9d3-59a5-4e7c-bc23-290d54dd1542-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/3e7819350b6341f39cde414fa553a006/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192047.5050654,
+   "secs": 37.9,
+   "note": "S33",
+   "file": "assets/gen/her_hands_white.png"
+  },
+  {
+   "tag": "city_dawn_pan",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. a wide view across a city at dawn from just above the rooftops: layered rooftops, water tanks and power lines in the foreground, a train line, a river in the middle distance, the far side of town glowing in the rising sun, soft gold haze, birds, no people",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*1152",
+    "seed": 3001,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "b0e2a8b4-220f-4d8e-9218-3c0f19512e96-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/31cf22fd711f40e6b8163e2e7b4f3157/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192072.5761466,
+   "secs": 24.4,
+   "note": "S03 flight",
+   "file": "assets/gen/city_dawn_pan.png"
+  },
+  {
+   "tag": "facade_dawn",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. exterior of a modest mid-rise apartment building at dawn seen from across the street, slightly from below, rows of dark windows, exactly one window on an upper floor glowing warm yellow, pale peach sky, power lines, no people",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*1152",
+    "seed": 3002,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "72bab88b-7640-4674-89f5-200bbde51437-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/557ab57c202b4167913d0fce68ee8e75/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192087.4872234,
+   "secs": 14.2,
+   "note": "S14",
+   "file": "assets/gen/facade_dawn.png"
+  },
+  {
+   "tag": "city_night",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. looking down from high above over a quiet city at night, deep blue, sparse soft lights, one apartment window glowing warm far below, a dark empty starless sky filling the top half, no people",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*2048",
+    "seed": 3003,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "579fea4d-48a8-4ffa-bd4a-52f76b587fa7-u1",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/ad4a4468ab6441ae966f672046c7dc82/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192106.0801876,
+   "secs": 17.7,
+   "note": "S38",
+   "file": "assets/gen/city_night.png"
+  },
+  {
+   "tag": "his_bedroom_morning",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. a small lived-in bedroom in warm morning sunlight through thin curtains: a young man whose face is never visible, short messy black hair with a cowlick, a faded red woven bracelet on his left wrist, asleep in bed seen from behind, only the back of his head visible above the duvet; a smartphone on the bedside table; a brown canvas rain jacket hanging on the door",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*1152",
+    "seed": 3004,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "37e52d48-05ad-4b68-bfb1-3a2927f87ef1-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/a3d1789ac96645418f6fa5b58159e9f8/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192124.4680989,
+   "secs": 17.7,
+   "note": "S09; base for S04/S21/S34",
+   "file": "assets/gen/his_bedroom_morning.png"
+  },
+  {
+   "tag": "memory_toast",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. a small sunny kitchen in the morning, a toaster with two pieces of badly burnt toast popping up and a little curl of smoke, the hands of a young man whose face is never visible, short messy black hair with a cowlick, a faded red woven bracelet on his left wrist holding up a smartphone to photograph the toast, his face out of frame, warm nostalgic light, soft vignette like a memory",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*1152",
+    "seed": 3005,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "4a558128-2f22-4071-9d6c-d24800281c3e-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/3e24a790aba54b8ebf23e5518bd481c5/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192142.7194347,
+   "secs": 17.5,
+   "note": "S07",
+   "file": "assets/gen/memory_toast.png"
+  },
+  {
+   "tag": "memory_jar",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. a glass jar full of small folded paper notes on a sunny windowsill, morning light glowing through it, the hand of a young man whose face is never visible, short messy black hair with a cowlick, a faded red woven bracelet on his left wrist drawing out one folded note, warm and cosy",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*1152",
+    "seed": 3006,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "2c22de7f-efa6-497a-af1d-c14eb5c07066-u1",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/c10d4d06d3a14b498bc9446270cc2a74/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192157.634117,
+   "secs": 14.1,
+   "note": "S10",
+   "file": "assets/gen/memory_jar.png"
+  },
+  {
+   "tag": "memory_sky",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. point of view shot: the hands of a young man whose face is never visible, short messy black hair with a cowlick, a faded red woven bracelet on his left wrist holding up a smartphone to photograph a huge bright morning sky with towering white clouds over office buildings, the phone screen showing the sky",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*1152",
+    "seed": 3007,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "f925d27f-6f6f-42e2-88ff-18773931a404-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/4033836dea0b41af8ada906594de7e0d/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192176.0183294,
+   "secs": 17.6,
+   "note": "S13",
+   "file": "assets/gen/memory_sky.png"
+  },
+  {
+   "tag": "his_room_night",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. a dark blue bedroom at 3 in the morning: a young man whose face is never visible, short messy black hair with a cowlick, a faded red woven bracelet on his left wrist sits on the edge of his bed, seen from behind and slightly to the side, only the back of his head and shoulders, lit only by the cold glow of the phone in his hands; a digital clock on the bedside table reads 3:07",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*1152",
+    "seed": 3008,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "17a3be8d-669f-432b-8a68-5cd782d3702b-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/09982e79e2b9407499d2ca0c45938a8c/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192191.1202428,
+   "secs": 14.2,
+   "note": "S16",
+   "file": "assets/gen/his_room_night.png"
+  },
+  {
+   "tag": "office_rain",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. over the shoulder of a man at an office desk (the back of his head blurred in the near foreground), a grey rainy afternoon office with rain on tall windows; in the middle distance a young woman with long hair laughs with her head tilted back, lit by a warm lamp, soft and out of focus",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*1152",
+    "seed": 3009,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "9ed85e9d-34fd-4a28-8a1f-5677c8504f1a-u1",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/814548efbc304aaa94b43070768a4461/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192206.217723,
+   "secs": 14.2,
+   "note": "S17",
+   "file": "assets/gen/office_rain.png"
+  },
+  {
+   "tag": "hospital_hands",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. two hands holding each other on white sheets in soft overexposed white light: a man's hand with a faded red woven bracelet gently holding a woman's slender hand with a thin silver ring; a round wall clock reading 6:12 softly out of focus in the background; serene, tender, quiet, no faces",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*2048",
+    "seed": 3010,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "9d0cf722-0104-4675-a2e9-1005e7b43b8e-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/6ada3efd8bf7442e94b7ebbea2d613e1/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192221.0258894,
+   "secs": 14.1,
+   "note": "S26",
+   "file": "assets/gen/hospital_hands.png"
+  },
+  {
+   "tag": "his_world_sunshower",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. golden hour sunshower on a quiet city street, warm low sun and glittering rain, a young man in a brown canvas rain jacket and a young woman in a coral coat walking away from the camera together under one clear umbrella, laughing, his head tilted back, faces not visible, wet street reflecting gold light",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*2048",
+    "seed": 3011,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "f251b35e-d666-481c-86be-bd67d7cf4999-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/93791ce60c224a1ca428b4aa35eae05d/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192235.9816234,
+   "secs": 14.1,
+   "note": "S30",
+   "file": "assets/gen/his_world_sunshower.png"
+  },
+  {
+   "tag": "his_hand_settings",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. close-up of the hand of a young man whose face is never visible, short messy black hair with a cowlick, a faded red woven bracelet on his left wrist holding a smartphone upright in warm evening window light, his thumb hovering just above the screen, the screen facing the camera straight on and glowing plain white with no interface, a blurred warm room behind",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands",
+    "size": "2048*2048",
+    "seed": 3012,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "a6c6d0f0-75df-4110-9a0a-f53fa540ab3e-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/e79a9d4efcdc4ecf8856327bde974d33/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192254.2852852,
+   "secs": 17.5,
+   "note": "S32",
+   "file": "assets/gen/his_hand_settings.png"
+  },
+  {
+   "tag": "seat_spring",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Change only the view outside the window: an overcast spring morning, pale blue-grey sky, the same city, cherry blossom branches outside the glass with petals drifting, no sun. Keep everything else in the image exactly the same: the same composition, the same woman in the same pose, the same room, objects, colors and painting style. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/her_windowseat_med.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "b577a631-311e-4f37-a378-8ab21344f70c-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/7493c6a008fe41099359aeda0db06b42/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192352.663211,
+   "secs": 34.7,
+   "note": "S15 season",
+   "file": "assets/gen/seat_spring.png"
+  },
+  {
+   "tag": "seat_rain",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Change only the view outside the window: heavy grey summer rain, dark grey city, rain streaks running down the glass, no sun. Keep everything else in the image exactly the same: the same composition, the same woman in the same pose, the same room, objects, colors and painting style. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/her_windowseat_med.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "4072a42e-2d1b-4b56-8e2a-a70596ba1ff4-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/369da12d1ab34554b7bedff6e34fda3c/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192374.4416618,
+   "secs": 21.1,
+   "note": "S15 season",
+   "file": "assets/gen/seat_rain.png"
+  },
+  {
+   "tag": "seat_autumn",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Change only the view outside the window: a grey autumn afternoon, orange and brown leaves blowing past, a pale washed-out sky over the same city, no sun. Keep everything else in the image exactly the same: the same composition, the same woman in the same pose, the same room, objects, colors and painting style. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/her_windowseat_med.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "107b752c-1c13-4edd-93b6-dfee4c0d2b1c-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/692cc8e721c5448c8ad8f4d8bba8bc9e/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192399.5117517,
+   "secs": 24.2,
+   "note": "S18 season",
+   "file": "assets/gen/seat_autumn.png"
+  },
+  {
+   "tag": "seat_snow",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Change only the view outside the window: winter dusk with snow falling, cold blue-grey light over the same city, snow on the rooftops, no sun. Keep everything else in the image exactly the same: the same composition, the same woman in the same pose, the same room, objects, colors and painting style. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/her_windowseat_med.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "5c7172ff-10d5-4dc4-b15c-8cf731012d81-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/39075a962c584a4cad1a9b0c7f21b11f/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192424.5044417,
+   "secs": 24.2,
+   "note": "S18 season",
+   "file": "assets/gen/seat_snow.png"
+  },
+  {
+   "tag": "her_windowseat_reach",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Same scene, same framing and same woman as image 1 (the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring)): she has lowered the phone into her lap and reaches one hand out gently in front of her, palm up, as if to cup something small floating in the air at chest height, with a tender, peaceful smile; the light is softer and paler, the room a little washed out. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/her_windowseat_med.png",
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "daf3adbb-c771-456e-986d-b7bf79969570-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/9f9699903d6349f28f7c711194a35553/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192473.213458,
+   "secs": 47.8,
+   "note": "S36",
+   "file": "assets/gen/her_windowseat_reach.png"
+  },
+  {
+   "tag": "her_lookup_white",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Same image as image 1, same woman (the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring)) in the same white space and pose, but she now looks up toward the viewer with a gentle, accepting smile, her hands lowered slightly. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/her_hands_white.png",
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "f2ab5e83-c456-4705-aaf6-463aaf46b44c-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/af46f3186bd842eba6f383d145e88dd9/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192501.6651957,
+   "secs": 27.7,
+   "note": "S33 end",
+   "file": "assets/gen/her_lookup_white.png"
+  },
+  {
+   "tag": "facade_winter",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same building from the same viewpoint and composition at winter dusk: snow falling, snow on the ledges and wires, cold blue-grey light, the sky dark slate; the same single upper window still glowing warm yellow, all other windows dark. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/facade_dawn.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "3b4c7aff-f374-4289-a630-a5c35f219f31-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/06ae2633c9964060a0ab1f803f522451/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192533.388445,
+   "secs": 30.9,
+   "note": "S25",
+   "file": "assets/gen/facade_winter.png"
+  },
+  {
+   "tag": "his_bedroom_reach",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same bedroom, composition and light: the man in bed (face still hidden in the pillow, only the back of his head) has reached out his arm with the red woven bracelet and is picking up the phone from the bedside table; the phone screen glows softly. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/his_bedroom_morning.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "4adace70-88aa-410d-90aa-b1ded79c2feb-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/d282950ec00b46488b7cf6a08340d97d/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192555.0098526,
+   "secs": 20.7,
+   "note": "S04",
+   "file": "assets/gen/his_bedroom_reach.png"
+  },
+  {
+   "tag": "his_bedroom_grey",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same bedroom from the same viewpoint, but in cold grey overcast light: the bed is empty and unmade, nobody in it; the phone lies on the bedside table; the coat hook on the door is empty. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/his_bedroom_morning.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "8ec6ca40-f530-4cae-849f-c25e54eba521-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/da1ba344529e4e6ebdd325ea950390eb/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192576.74742,
+   "secs": 21.0,
+   "note": "S21",
+   "file": "assets/gen/his_bedroom_grey.png"
+  },
+  {
+   "tag": "his_bedroom_warm",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same bedroom in rich warm golden morning light: he sleeps peacefully, face hidden in the pillow; a woman's arm in a coral sleeve rests over his shoulder from behind him; the phone on the bedside table is dark. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/his_bedroom_morning.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "3b770daa-5ddf-407b-aac0-560b445d20df-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/32263ef15e244a5faac226e9248c8988/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192601.6707468,
+   "secs": 24.1,
+   "note": "S34",
+   "file": "assets/gen/his_bedroom_warm.png"
+  },
+  {
+   "tag": "kitchen_grey",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same kitchen from the same viewpoint in cold grey morning light: no people, no hands, no toast, the toaster cold; two coffee mugs on the counter, one with a coral lipstick mark on the rim; a smartphone lying face down on the counter. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/memory_toast.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "e1ef7afa-025d-4f99-bdc4-84da7323705d-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/901245ab3e1143e8808e375680cbd95d/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192630.1129339,
+   "secs": 27.6,
+   "note": "S19",
+   "file": "assets/gen/kitchen_grey.png"
+  },
+  {
+   "tag": "jar_dusty",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same glass jar of folded notes, but pushed to the back of a cluttered shelf behind books and boxes, a little dusty, in dim grey light; no people, no hands. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/memory_jar.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "c7551ebc-f50d-42bb-8ac1-6eed35ea7718-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/3e5947c0ceb94367a5dcd234fca6860f/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192652.058641,
+   "secs": 20.9,
+   "note": "S22",
+   "file": "assets/gen/jar_dusty.png"
+  },
+  {
+   "tag": "jar_warm",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same glass jar of folded notes back on a sunny windowsill in rich warm light, no people, no hands; beside it a small coral-pink sticky note with a doodled heart. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/memory_jar.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "04c33646-1ab9-4330-82d1-fe28d7d98cc5-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/073d60289ed64da49554b81eaf5de788/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192673.5796874,
+   "secs": 20.8,
+   "note": "S35",
+   "file": "assets/gen/jar_warm.png"
+  },
+  {
+   "tag": "memory_jacket",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "At the open front door of a small apartment on a rainy morning: the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring), laughing, zips up a young man's brown canvas rain jacket (the jacket hanging on the door in image 3) and pulls the hood up over his head; he stands with his back fully to the camera so his face is not visible, she faces the camera over his shoulder; grey rain outside the door, warm light inside. Soft memory haze. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png",
+     "assets/gen/his_bedroom_morning.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "acff1847-5cb7-4f8e-bbc2-9f36c03069ed-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/becc4868dc254f0fafb6e3dbcf9929c1/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192716.05467,
+   "secs": 41.6,
+   "note": "S11",
+   "file": "assets/gen/memory_jacket.png"
+  },
+  {
+   "tag": "door_hook_empty",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same front door from the same viewpoint on a grey rainy day: no people at all, the door half open onto the rain, and an empty coat hook on the wall beside it; cold light. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+    "images": [
+     "assets/gen/memory_jacket.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "6ad8ffbe-88fa-493a-962e-5f9c14d81bd6-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/3d0d026cf5544fc3bdcba5c1c40ff25e/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192751.2241848,
+   "secs": 34.5,
+   "note": "S23",
+   "file": "assets/gen/door_hook_empty.png"
+  },
+  {
+   "tag": "his_world_sunshower_v2",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. golden hour sunshower on a quiet city street, warm low sun and glittering rain, seen from directly behind: a young man in a brown canvas rain jacket and a young woman in a coral coat walking away from the camera under one clear umbrella, close together, his shoulders shaking with laughter; only the backs of their heads are visible, no faces at all; wet street reflecting gold light",
+    "negative_prompt": "text, watermark, logo, extra people, deformed hands, face visible",
+    "size": "2048*2048",
+    "seed": 3111,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "8738394f-3f1f-42b4-b2ca-31c3d23eaa1f-u1",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/c02b2a9599e5406489d6e1cf8b6dd2fe/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192772.742912,
+   "secs": 20.8,
+   "note": "S30 (faces hidden)",
+   "file": "assets/gen/his_world_sunshower_v2.png"
+  },
+  {
+   "tag": "blink_seat",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same image with the woman's eyes gently closed, as in a natural blink. Keep everything else exactly the same: composition, pose, expression, colors, painting style.",
+    "images": [
+     "assets/gen/her_windowseat_med.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "ed3cec6a-cd95-4055-b8f9-e9d29da98641-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/5233883982a1410f9449cee1367450b5/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192794.5140367,
+   "secs": 20.9,
+   "note": "blink",
+   "file": "assets/gen/blink_seat.png"
+  },
+  {
+   "tag": "blink_closeup",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same image with the woman's eyes gently closed, as in a natural blink. Keep everything else exactly the same: composition, pose, expression, colors, painting style.",
+    "images": [
+     "assets/gen/her_closeup.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "a0f7858a-5165-4f3c-acab-8938213f9813-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/ac48c6d772774dccb0dc65f5120e1928/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192816.2285852,
+   "secs": 20.9,
+   "note": "blink",
+   "file": "assets/gen/blink_closeup.png"
+  },
+  {
+   "tag": "blink_library",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same image with the woman's eyes gently closed, as in a natural blink. Keep everything else exactly the same: composition, pose, expression, colors, painting style.",
+    "images": [
+     "assets/gen/her_floor_library.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "4754c491-7fbe-4567-9c1f-04c8b165b8f1-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/44668af7c8254f56added45aae603bdb/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192837.8657663,
+   "secs": 20.9,
+   "note": "blink",
+   "file": "assets/gen/blink_library.png"
+  },
+  {
+   "tag": "his_bedroom_warm_v2",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same bedroom in rich warm golden morning light. He lies asleep on his side facing away from the camera, so we see only the back of his head and his shoulder; behind him, a woman's arm in a coral sleeve rests gently over his shoulder (her face is out of frame). The phone on the bedside table is dark. No faces visible. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain. No text.",
+    "images": [
+     "assets/gen/his_bedroom_morning.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "a1a08c19-8391-4da4-b87e-629d966914d0-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/b46c76f6f8e041c5a0bf97f2f2fbb2fd/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192960.339304,
+   "secs": 34.3,
+   "note": "S34 retake: his face must stay hidden",
+   "file": "assets/gen/his_bedroom_warm_v2.png"
+  },
+  {
+   "tag": "sunshower_169",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "The same scene, same two people, same poses and the same golden sunshower light, recomposed as a wide 16:9 film frame with more of the street on both sides; they are seen from behind and their faces stay hidden. No text.",
+    "images": [
+     "assets/gen/his_world_sunshower_v2.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "fd6e6c4f-382b-4859-a588-8909719c0546-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/083e96641d31424eb2c7672c520c462f/result.jpeg",
+   "cost": 0.027,
+   "created": 1796192982.2138498,
+   "secs": 20.9,
+   "note": "16:9 recompose for image-to-video",
+   "file": "assets/gen/sunshower_169.png"
+  },
+  {
+   "tag": "i2v_seat",
+   "model": "wan-2-2-i2v-720",
+   "input": {
+    "prompt": "The young woman sits on the window seat typing gently on her yellow phone with her thumbs and smiles softly; a strand of her hair stirs in a light draft; dust motes drift through the golden sunbeams; the sun glows over the city. hand-painted watercolor anime film, gentle natural motion, the camera stays still",
+    "negative_prompt": "face turning toward the camera, distorted face, morphing, extra fingers, extra limbs, flicker, text, watermark, fast motion, camera shake",
+    "image": "file:assets/i2v/seat_169.jpg",
+    "size": "1280*720",
+    "num_inference_steps": 30,
+    "guidance": 5,
+    "duration": 5,
+    "flow_shift": 5,
+    "seed": 7,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "f1278ea7-833b-4ea9-8d21-2cbcf892e1e1-u1",
+   "url": "https://image.runpod.ai/wan-2.2-i2v-720/94d30a617fa9428ea35ef7d2ca54f3e1/result.mp4",
+   "cost": 0.3,
+   "created": 1796193108.1680696,
+   "secs": 125.1,
+   "note": "single test of a new endpoint (inline image); hero shot S02",
+   "file": "assets/gen/i2v_seat.mp4"
+  },
+  {
+   "tag": "i2v_jacket",
+   "model": "wan-2-2-i2v-720",
+   "input": {
+    "prompt": "At the open door in the rain, the young woman laughs and zips up the young man's brown rain jacket, then tugs the hood up over his head; he keeps his back to the camera the whole time; rain falls outside the door. hand-painted watercolor anime film, gentle natural motion, the camera stays still",
+    "negative_prompt": "face turning toward the camera, his face visible, distorted face, morphing, extra fingers, extra limbs, flicker, text, watermark, fast motion, camera shake",
+    "image": "assets/gen/memory_jacket.png",
+    "size": "1280*720",
+    "num_inference_steps": 30,
+    "guidance": 5,
+    "duration": 5,
+    "flow_shift": 5,
+    "seed": 11,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "6cca78ce-55eb-4a94-bc45-06154fc55b4c-u1",
+   "url": "https://image.runpod.ai/wan-2.2-i2v-720/3c0ad632db5c4b26b66a108530ee77c0/result.mp4",
+   "cost": 0.3,
+   "created": 1796193304.4345329,
+   "secs": 166.7,
+   "note": "hero shot S11",
+   "file": "assets/gen/i2v_jacket.mp4"
+  },
+  {
+   "tag": "i2v_sunshower",
+   "model": "wan-2-2-i2v-720",
+   "input": {
+    "prompt": "The couple walk slowly away from the camera together under the clear umbrella in a golden sunshower, his shoulders shake as he laughs, glittering rain falls through the low sun, puddles shimmer; their faces stay turned away from the camera. hand-painted watercolor anime film, gentle natural motion, the camera stays still",
+    "negative_prompt": "face turning toward the camera, his face visible, distorted face, morphing, extra fingers, extra limbs, flicker, text, watermark, fast motion, camera shake",
+    "image": "assets/gen/sunshower_169.png",
+    "size": "1280*720",
+    "num_inference_steps": 30,
+    "guidance": 5,
+    "duration": 5,
+    "flow_shift": 5,
+    "seed": 12,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "7d9328d7-6843-4bcf-a963-fd7437b07cd7-u1",
+   "url": "https://image.runpod.ai/wan-2.2-i2v-720/a245969fe19f48aa90a84bb74a76fc30/result.mp4",
+   "cost": 0.3,
+   "created": 1796193690.1713765,
+   "secs": 384.7,
+   "note": "hero shot S30",
+   "file": "assets/gen/i2v_sunshower.mp4"
+  },
+  {
+   "tag": "sunshower_umbrella_169",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. golden hour sunshower on a quiet city street, warm low sun and glittering rain, seen from behind and slightly above: a young man in a brown canvas rain jacket and a young woman in a coral coat walk away from the camera close together under one dark navy umbrella that completely hides both of their heads; we see only their backs, shoulders and the umbrella; his shoulder leans into hers as if laughing; wet street reflecting gold light, sparkling raindrops, no faces visible at all",
+    "negative_prompt": "faces, face, profile, text, watermark, extra people",
+    "size": "2048*1152",
+    "seed": 3211,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "444e309c-547f-4289-b38c-7fc8a0a7a61f-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/918158a3a001445c9d076792a03dbf01/result.jpeg",
+   "cost": 0.027,
+   "created": 1796193713.9703813,
+   "secs": 21.0,
+   "note": "S30 retake: faces fully hidden by the umbrella",
+   "file": "assets/gen/sunshower_umbrella_169.png"
+  },
+  {
+   "tag": "sunshower_umbrella_sq",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. golden hour sunshower on a quiet city street, warm low sun and glittering rain, seen from behind and slightly above: a young man in a brown canvas rain jacket and a young woman in a coral coat walk away from the camera close together under one dark navy umbrella that completely hides both of their heads; we see only their backs, shoulders and the umbrella; his shoulder leans into hers as if laughing; wet street reflecting gold light, sparkling raindrops, no faces visible at all",
+    "negative_prompt": "faces, face, profile, text, watermark, extra people",
+    "size": "2048*2048",
+    "seed": 3211,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "cdb37125-4de7-46ac-8584-f6a8a27b61d6-u1",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/b5366be261dc4c6cbc7907da0434e8a8/result.jpeg",
+   "cost": 0.027,
+   "created": 1796193732.4416802,
+   "secs": 17.7,
+   "note": "S30 retake: faces fully hidden by the umbrella",
+   "file": "assets/gen/sunshower_umbrella_sq.png"
+  },
+  {
+   "tag": "sunshower_away_169",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Edit only the young man's head: turn it so he faces straight ahead down the street, away from the camera, so that only the back of his head and his dark hair are visible; no face, no cheek, no mouth, no nose visible at all. Keep everything else exactly the same: the umbrella, the woman, the jacket, the street, the golden rain, the colors and the watercolor painting style. No text.",
+    "images": [
+     "assets/gen/sunshower_umbrella_169.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "17e601bd-ce70-45fc-8e2a-49c7e523b3d2-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/8053df8554e34f80acb5d2b84d48b514/result.jpeg",
+   "cost": 0.027,
+   "created": 1796193815.7666535,
+   "secs": 58.7,
+   "note": "S30: turn his head fully away",
+   "file": "assets/gen/sunshower_away_169.png"
+  },
+  {
+   "tag": "sunshower_away_sq",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Edit only the young man's head: turn it so he faces straight ahead down the street, away from the camera, so that only the back of his head and his dark hair are visible; no face, no cheek, no mouth, no nose visible at all. Keep everything else exactly the same: the umbrella, the woman, the jacket, the street, the golden rain, the colors and the watercolor painting style. No text.",
+    "images": [
+     "assets/gen/sunshower_umbrella_sq.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "1e67c006-51a2-4a3a-a7e7-070c9fffaf26-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/38fc3521a6d14154adfba23c46444e8c/result.jpeg",
+   "cost": 0.027,
+   "created": 1796193897.9963267,
+   "secs": 81.5,
+   "note": "S30: turn his head fully away",
+   "file": "assets/gen/sunshower_away_sq.png"
   }
  ]
 }

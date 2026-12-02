@@ -1,0 +1,20 @@
+[
+ {
+  "tag": "i2v_sunshower_away",
+  "model": "wan-2-2-i2v-720",
+  "ext": "mp4",
+  "note": "hero shot S30 (faces hidden)",
+  "input": {
+   "prompt": "The couple walk slowly away from the camera together under the dark umbrella in a golden sunshower, his arm around her shoulders, his shoulders shaking gently as he laughs, glittering rain falls through the low sun, puddles shimmer; they keep facing away from the camera, only the backs of their heads visible. hand-painted watercolor anime film, gentle natural motion, the camera stays still",
+   "negative_prompt": "face, faces, turning around, profile, looking back, distorted, morphing, extra limbs, flicker, text, fast motion, camera shake",
+   "image": "assets/gen/sunshower_away_169.png",
+   "size": "1280*720",
+   "num_inference_steps": 30,
+   "guidance": 5,
+   "duration": 5,
+   "flow_shift": 5,
+   "seed": 21,
+   "enable_safety_checker": true
+  }
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "tag": "sunshower_away_169",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S30: turn his head fully away",
+  "input": {
+   "prompt": "Edit only the young man's head: turn it so he faces straight ahead down the street, away from the camera, so that only the back of his head and his dark hair are visible; no face, no cheek, no mouth, no nose visible at all. Keep everything else exactly the same: the umbrella, the woman, the jacket, the street, the golden rain, the colors and the watercolor painting style. No text.",
+   "images": [
+    "assets/gen/sunshower_umbrella_169.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "sunshower_away_sq",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S30: turn his head fully away",
+  "input": {
+   "prompt": "Edit only the young man's head: turn it so he faces straight ahead down the street, away from the camera, so that only the back of his head and his dark hair are visible; no face, no cheek, no mouth, no nose visible at all. Keep everything else exactly the same: the umbrella, the woman, the jacket, the street, the golden rain, the colors and the watercolor painting style. No text.",
+   "images": [
+    "assets/gen/sunshower_umbrella_sq.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ }
+]

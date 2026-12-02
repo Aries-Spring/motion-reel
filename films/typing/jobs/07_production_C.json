@@ -1,0 +1,273 @@
+[
+ {
+  "tag": "seat_spring",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S15 season",
+  "input": {
+   "prompt": "Change only the view outside the window: an overcast spring morning, pale blue-grey sky, the same city, cherry blossom branches outside the glass with petals drifting, no sun. Keep everything else in the image exactly the same: the same composition, the same woman in the same pose, the same room, objects, colors and painting style. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/her_windowseat_med.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "seat_rain",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S15 season",
+  "input": {
+   "prompt": "Change only the view outside the window: heavy grey summer rain, dark grey city, rain streaks running down the glass, no sun. Keep everything else in the image exactly the same: the same composition, the same woman in the same pose, the same room, objects, colors and painting style. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/her_windowseat_med.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "seat_autumn",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S18 season",
+  "input": {
+   "prompt": "Change only the view outside the window: a grey autumn afternoon, orange and brown leaves blowing past, a pale washed-out sky over the same city, no sun. Keep everything else in the image exactly the same: the same composition, the same woman in the same pose, the same room, objects, colors and painting style. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/her_windowseat_med.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "seat_snow",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S18 season",
+  "input": {
+   "prompt": "Change only the view outside the window: winter dusk with snow falling, cold blue-grey light over the same city, snow on the rooftops, no sun. Keep everything else in the image exactly the same: the same composition, the same woman in the same pose, the same room, objects, colors and painting style. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/her_windowseat_med.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "her_windowseat_reach",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S36",
+  "input": {
+   "prompt": "Same scene, same framing and same woman as image 1 (the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring)): she has lowered the phone into her lap and reaches one hand out gently in front of her, palm up, as if to cup something small floating in the air at chest height, with a tender, peaceful smile; the light is softer and paler, the room a little washed out. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/her_windowseat_med.png",
+    "assets/gen/cs_turnaround_v1.png",
+    "assets/gen/cs_expressions_v1.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "her_lookup_white",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S33 end",
+  "input": {
+   "prompt": "Same image as image 1, same woman (the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring)) in the same white space and pose, but she now looks up toward the viewer with a gentle, accepting smile, her hands lowered slightly. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/her_hands_white.png",
+    "assets/gen/cs_turnaround_v1.png",
+    "assets/gen/cs_expressions_v1.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "facade_winter",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S25",
+  "input": {
+   "prompt": "The same building from the same viewpoint and composition at winter dusk: snow falling, snow on the ledges and wires, cold blue-grey light, the sky dark slate; the same single upper window still glowing warm yellow, all other windows dark. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/facade_dawn.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "his_bedroom_reach",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S04",
+  "input": {
+   "prompt": "The same bedroom, composition and light: the man in bed (face still hidden in the pillow, only the back of his head) has reached out his arm with the red woven bracelet and is picking up the phone from the bedside table; the phone screen glows softly. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/his_bedroom_morning.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "his_bedroom_grey",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S21",
+  "input": {
+   "prompt": "The same bedroom from the same viewpoint, but in cold grey overcast light: the bed is empty and unmade, nobody in it; the phone lies on the bedside table; the coat hook on the door is empty. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/his_bedroom_morning.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "his_bedroom_warm",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S34",
+  "input": {
+   "prompt": "The same bedroom in rich warm golden morning light: he sleeps peacefully, face hidden in the pillow; a woman's arm in a coral sleeve rests over his shoulder from behind him; the phone on the bedside table is dark. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/his_bedroom_morning.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "kitchen_grey",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S19",
+  "input": {
+   "prompt": "The same kitchen from the same viewpoint in cold grey morning light: no people, no hands, no toast, the toaster cold; two coffee mugs on the counter, one with a coral lipstick mark on the rim; a smartphone lying face down on the counter. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/memory_toast.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "jar_dusty",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S22",
+  "input": {
+   "prompt": "The same glass jar of folded notes, but pushed to the back of a cluttered shelf behind books and boxes, a little dusty, in dim grey light; no people, no hands. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/memory_jar.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "jar_warm",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S35",
+  "input": {
+   "prompt": "The same glass jar of folded notes back on a sunny windowsill in rich warm light, no people, no hands; beside it a small coral-pink sticky note with a doodled heart. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/memory_jar.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "memory_jacket",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S11",
+  "input": {
+   "prompt": "At the open front door of a small apartment on a rainy morning: the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, thin silver ring), laughing, zips up a young man's brown canvas rain jacket (the jacket hanging on the door in image 3) and pulls the hood up over his head; he stands with his back fully to the camera so his face is not visible, she faces the camera over his shoulder; grey rain outside the door, warm light inside. Soft memory haze. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/cs_turnaround_v1.png",
+    "assets/gen/cs_expressions_v1.png",
+    "assets/gen/his_bedroom_morning.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "door_hook_empty",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S23",
+  "input": {
+   "prompt": "The same front door from the same viewpoint on a grey rainy day: no people at all, the door half open onto the rain, and an empty coat hook on the wall beside it; cold light. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. No text.",
+   "images": [
+    "assets/gen/memory_jacket.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "his_world_sunshower_v2",
+  "model": "seedream-v4-t2i",
+  "ext": "png",
+  "note": "S30 (faces hidden)",
+  "input": {
+   "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette, cinematic composition. golden hour sunshower on a quiet city street, warm low sun and glittering rain, seen from directly behind: a young man in a brown canvas rain jacket and a young woman in a coral coat walking away from the camera under one clear umbrella, close together, his shoulders shaking with laughter; only the backs of their heads are visible, no faces at all; wet street reflecting gold light",
+   "negative_prompt": "text, watermark, logo, extra people, deformed hands, face visible",
+   "size": "2048*2048",
+   "seed": 3111,
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "blink_seat",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "blink",
+  "input": {
+   "prompt": "The same image with the woman's eyes gently closed, as in a natural blink. Keep everything else exactly the same: composition, pose, expression, colors, painting style.",
+   "images": [
+    "assets/gen/her_windowseat_med.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "blink_closeup",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "blink",
+  "input": {
+   "prompt": "The same image with the woman's eyes gently closed, as in a natural blink. Keep everything else exactly the same: composition, pose, expression, colors, painting style.",
+   "images": [
+    "assets/gen/her_closeup.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "blink_library",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "blink",
+  "input": {
+   "prompt": "The same image with the woman's eyes gently closed, as in a natural blink. Keep everything else exactly the same: composition, pose, expression, colors, painting style.",
+   "images": [
+    "assets/gen/her_floor_library.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ }
+]

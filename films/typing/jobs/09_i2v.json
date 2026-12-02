@@ -1,0 +1,38 @@
+[
+ {
+  "tag": "i2v_jacket",
+  "model": "wan-2-2-i2v-720",
+  "ext": "mp4",
+  "note": "hero shot S11",
+  "input": {
+   "prompt": "At the open door in the rain, the young woman laughs and zips up the young man's brown rain jacket, then tugs the hood up over his head; he keeps his back to the camera the whole time; rain falls outside the door. hand-painted watercolor anime film, gentle natural motion, the camera stays still",
+   "negative_prompt": "face turning toward the camera, his face visible, distorted face, morphing, extra fingers, extra limbs, flicker, text, watermark, fast motion, camera shake",
+   "image": "assets/gen/memory_jacket.png",
+   "size": "1280*720",
+   "num_inference_steps": 30,
+   "guidance": 5,
+   "duration": 5,
+   "flow_shift": 5,
+   "seed": 11,
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "i2v_sunshower",
+  "model": "wan-2-2-i2v-720",
+  "ext": "mp4",
+  "note": "hero shot S30",
+  "input": {
+   "prompt": "The couple walk slowly away from the camera together under the clear umbrella in a golden sunshower, his shoulders shake as he laughs, glittering rain falls through the low sun, puddles shimmer; their faces stay turned away from the camera. hand-painted watercolor anime film, gentle natural motion, the camera stays still",
+   "negative_prompt": "face turning toward the camera, his face visible, distorted face, morphing, extra fingers, extra limbs, flicker, text, watermark, fast motion, camera shake",
+   "image": "assets/gen/sunshower_169.png",
+   "size": "1280*720",
+   "num_inference_steps": 30,
+   "guidance": 5,
+   "duration": 5,
+   "flow_shift": 5,
+   "seed": 12,
+   "enable_safety_checker": true
+  }
+ }
+]

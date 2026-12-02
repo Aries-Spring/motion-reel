@@ -91,6 +91,11 @@ def resolve_refs(inp, m):
     by_file = {a["file"]: a for a in m["assets"] if a.get("file")}
 
     def one(v):
+        if isinstance(v, str) and v.startswith("file:"):
+            import base64, mimetypes
+            f = FILM / v[5:]
+            mt = mimetypes.guess_type(str(f))[0] or "image/jpeg"
+            return f"data:{mt};base64," + base64.b64encode(f.read_bytes()).decode()
         if isinstance(v, str) and not v.startswith(("http://", "https://", "data:")):
             a = by_file.get(v) or by_file.get(str(Path("assets/gen") / Path(v).name))
             if not a or not a.get("url"):

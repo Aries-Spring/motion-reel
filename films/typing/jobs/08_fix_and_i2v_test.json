@@ -1,0 +1,48 @@
+[
+ {
+  "tag": "his_bedroom_warm_v2",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "S34 retake: his face must stay hidden",
+  "input": {
+   "prompt": "The same bedroom in rich warm golden morning light. He lies asleep on his side facing away from the camera, so we see only the back of his head and his shoulder; behind him, a woman's arm in a coral sleeve rests gently over his shoulder (her face is out of frame). The phone on the bedside table is dark. No faces visible. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain. No text.",
+   "images": [
+    "assets/gen/his_bedroom_morning.png"
+   ],
+   "size": "2048*2048",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "sunshower_169",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "16:9 recompose for image-to-video",
+  "input": {
+   "prompt": "The same scene, same two people, same poses and the same golden sunshower light, recomposed as a wide 16:9 film frame with more of the street on both sides; they are seen from behind and their faces stay hidden. No text.",
+   "images": [
+    "assets/gen/his_world_sunshower_v2.png"
+   ],
+   "size": "2048*1152",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "i2v_seat",
+  "model": "wan-2-2-i2v-720",
+  "ext": "mp4",
+  "note": "single test of a new endpoint (inline image); hero shot S02",
+  "input": {
+   "prompt": "The young woman sits on the window seat typing gently on her yellow phone with her thumbs and smiles softly; a strand of her hair stirs in a light draft; dust motes drift through the golden sunbeams; the sun glows over the city. hand-painted watercolor anime film, gentle natural motion, the camera stays still",
+   "negative_prompt": "face turning toward the camera, distorted face, morphing, extra fingers, extra limbs, flicker, text, watermark, fast motion, camera shake",
+   "image": "file:assets/i2v/seat_169.jpg",
+   "size": "1280*720",
+   "num_inference_steps": 30,
+   "guidance": 5,
+   "duration": 5,
+   "flow_shift": 5,
+   "seed": 7,
+   "enable_safety_checker": true
+  }
+ }
+]
