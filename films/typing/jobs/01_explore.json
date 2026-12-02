@@ -1,0 +1,132 @@
+[
+ {
+  "tag": "ex01_bust_typing_paint",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime illustration, hand-painted gouache texture, soft painterly light, warm brown line art, subtle paper grain, gentle limited palette. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, three-quarter view bust, looking down at a pale yellow phone held in sweater paws, typing, golden dawn light from a window on the right, peach and honey colours",
+   "size": "1024*1024",
+   "seed": 1000,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex02_fullbody_front",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "character design, full body, standing front view, neutral relaxed pose, plain warm cream background. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, grey lounge trousers, cream socks, holding a pale yellow phone. anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain",
+   "size": "768*1344",
+   "seed": 1001,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex03_windowseat_dawn",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime illustration, hand-painted gouache texture, soft painterly light, warm brown line art, subtle paper grain, gentle limited palette. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, sitting on a cushioned window seat hugging her knees, phone in hand, a big window behind her showing a city skyline at sunrise, warm rim light on her hair, cosy pastel apartment",
+   "size": "1344*768",
+   "seed": 1002,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex04_face_smile",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. close-up portrait of a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, soft closed-mouth smile, warm sunlight on one cheek, looking slightly off camera, gentle blush",
+   "size": "1024*1024",
+   "seed": 1003,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex05_laugh",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, laughing with her eyes squeezed shut, a sweater-paw sleeve over her mouth, warm morning light, upper body",
+   "size": "1024*1024",
+   "seed": 1004,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex06_profile_window",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime illustration, hand-painted gouache texture, soft painterly light, warm brown line art, subtle paper grain, gentle limited palette. side profile of a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, looking out of a window at dawn, light on her face, quiet and wistful, upper body",
+   "size": "1344*768",
+   "seed": 1005,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex07_cel_bust",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, three-quarter view bust, gentle smile, looking at the viewer, warm cream background",
+   "size": "1024*1024",
+   "seed": 1006,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex08_bangs_variant",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. a young woman about 25, soft face, warm brown eyes, chestnut bob with soft side-swept bangs, a small butter-yellow hair clip, oversized oatmeal cardigan with sleeves over her hands, three-quarter view bust, gentle smile, warm cream background",
+   "size": "1024*1024",
+   "seed": 1007,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex09_wide_eyes_variant",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, slightly larger expressive anime eyes, three-quarter view bust, curious soft expression, warm cream background",
+   "size": "1024*1024",
+   "seed": 1008,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "ex10_room_plate_dawn",
+  "model": "z-image-turbo",
+  "ext": "png",
+  "note": "character/style exploration",
+  "input": {
+   "prompt": "anime illustration, hand-painted gouache texture, soft painterly light, warm brown line art, subtle paper grain, gentle limited palette. interior background art, no people: a small cosy pastel studio apartment at dawn, big window with a cushioned window seat and a city skyline at sunrise, a perfectly made bed with square pillows, a round wall clock, a wooden shelf with small glass jars glowing softly like fairy lights, a yellow mug on the sill, plants, long warm sunbeams with floating dust",
+   "size": "1344*768",
+   "seed": 1009,
+   "output_format": "png",
+   "enable_safety_checker": true
+  }
+ }
+]

@@ -1,0 +1,3 @@
+[{"tag": "test_zimage_512", "model": "z-image-turbo", "ext": "png",
+  "note": "single low-res test of a new endpoint",
+  "input": {"prompt": "anime illustration, young woman with a chin-length chestnut bob and a small butter-yellow hair clip, oversized oatmeal knit cardigan with sleeves over her hands, holding a pale yellow phone, soft warm dawn light, gouache painting texture, warm brown line art", "size": "512*512", "seed": 7, "output_format": "png", "enable_safety_checker": true}}]

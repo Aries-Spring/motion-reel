@@ -1,4 +1,6 @@
-# Typing...: shot list (checkpoint 1)
+# Typing...: shot list (checkpoint 1: approved 2026-12-02)
+
+Decisions at sign-off: floor $1.00 kept untouched; an end card is appended after the track (about 4 s of silent black, then a small "Typing..." / "written and animated by Claude" card), audio untouched; the 9:16 short runs from the bridge downbeat (123.72 s) to the end.
 209.96 s · 84.13 bpm (measured; beat 0 = 1.052 s, 1 beat = 0.713 s, 1 bar = 2.853 s) · 40 shots · formats: 16x9 (primary, full song), 9x16 (bridge to end, 123.72 s to 209.96 s)
 Music: the supplied MP3, untouched (stream-copied into the MP4, no remaster, no SFX) · VO: none
 Design bible: `docs/treatment.md` (characters, clue ledger, colour script). Lyrics: `docs/lyrics.txt` -> `lyrics.json` (word-aligned).

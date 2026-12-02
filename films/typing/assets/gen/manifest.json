@@ -1,1 +1,324 @@
-{"assets": []}
+{
+ "assets": [
+  {
+   "tag": "test_zimage_512",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime illustration, young woman with a chin-length chestnut bob and a small butter-yellow hair clip, oversized oatmeal knit cardigan with sleeves over her hands, holding a pale yellow phone, soft warm dawn light, gouache painting texture, warm brown line art",
+    "size": "512*512",
+    "seed": 7,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "370ba372-9221-4797-aba3-a53f6eacb6e1-u1",
+   "url": "https://image.runpod.ai/z-image-turbo/742b9f82b7a444ff8bcd9ca8c3ef0f9b/result.png",
+   "cost": 0.005,
+   "created": 1796190908.6709602,
+   "secs": 7.8,
+   "note": "single low-res test of a new endpoint",
+   "file": "assets/gen/test_zimage_512.png"
+  },
+  {
+   "tag": "ex01_bust_typing_paint",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime illustration, hand-painted gouache texture, soft painterly light, warm brown line art, subtle paper grain, gentle limited palette. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, three-quarter view bust, looking down at a pale yellow phone held in sweater paws, typing, golden dawn light from a window on the right, peach and honey colours",
+    "size": "1024*1024",
+    "seed": 1000,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "59aaafeb-32b3-4160-afa5-c7c9a1c7f854-u1",
+   "url": "https://image.runpod.ai/z-image-turbo/93b80e0db6254b1c9e2fecf0a85cd10a/result.png",
+   "cost": 0.005,
+   "created": 1796190947.465012,
+   "secs": 11.0,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex01_bust_typing_paint.png"
+  },
+  {
+   "tag": "ex02_fullbody_front",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "character design, full body, standing front view, neutral relaxed pose, plain warm cream background. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, grey lounge trousers, cream socks, holding a pale yellow phone. anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain",
+    "size": "768*1344",
+    "seed": 1001,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "26033eea-b083-47c4-bd1c-16f1beb34b12-u2",
+   "url": "https://image.runpod.ai/z-image-turbo/53c93a1d3b8048a4b40301b6775f95ae/result.png",
+   "cost": 0.005,
+   "created": 1796190955.8276641,
+   "secs": 7.5,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex02_fullbody_front.png"
+  },
+  {
+   "tag": "ex03_windowseat_dawn",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime illustration, hand-painted gouache texture, soft painterly light, warm brown line art, subtle paper grain, gentle limited palette. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, sitting on a cushioned window seat hugging her knees, phone in hand, a big window behind her showing a city skyline at sunrise, warm rim light on her hair, cosy pastel apartment",
+    "size": "1344*768",
+    "seed": 1002,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "8455235f-c06f-42da-a6e6-f467f7ca2fc5-u2",
+   "url": "https://image.runpod.ai/z-image-turbo/92381c7c7b2849c38418740e51fe0674/result.png",
+   "cost": 0.005,
+   "created": 1796190964.0611343,
+   "secs": 7.5,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex03_windowseat_dawn.png"
+  },
+  {
+   "tag": "ex04_face_smile",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. close-up portrait of a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, soft closed-mouth smile, warm sunlight on one cheek, looking slightly off camera, gentle blush",
+    "size": "1024*1024",
+    "seed": 1003,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "f6f7430a-4c98-43cf-8a18-7917ff919630-u1",
+   "url": "https://image.runpod.ai/z-image-turbo/8509305a7d5a40cf8be4f78a2ce4d2c8/result.png",
+   "cost": 0.005,
+   "created": 1796190972.374788,
+   "secs": 7.5,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex04_face_smile.png"
+  },
+  {
+   "tag": "ex05_laugh",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, laughing with her eyes squeezed shut, a sweater-paw sleeve over her mouth, warm morning light, upper body",
+    "size": "1024*1024",
+    "seed": 1004,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "cd33c030-1e4b-422d-aa55-93e543866184-u2",
+   "url": "https://image.runpod.ai/z-image-turbo/db388c99144a415ab1099945ee8ec142/result.png",
+   "cost": 0.005,
+   "created": 1796190980.8589394,
+   "secs": 7.5,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex05_laugh.png"
+  },
+  {
+   "tag": "ex06_profile_window",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime illustration, hand-painted gouache texture, soft painterly light, warm brown line art, subtle paper grain, gentle limited palette. side profile of a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, looking out of a window at dawn, light on her face, quiet and wistful, upper body",
+    "size": "1344*768",
+    "seed": 1005,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "e34bfca4-0a3c-4515-bcbb-aeffd8899e92-u2",
+   "url": "https://image.runpod.ai/z-image-turbo/1263cd0705564c01941ea02e56984185/result.png",
+   "cost": 0.005,
+   "created": 1796190992.5660398,
+   "secs": 10.9,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex06_profile_window.png"
+  },
+  {
+   "tag": "ex07_cel_bust",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, three-quarter view bust, gentle smile, looking at the viewer, warm cream background",
+    "size": "1024*1024",
+    "seed": 1006,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "5f8c6eb3-8f73-4dfe-b7ee-fe97e42d91db-u2",
+   "url": "https://image.runpod.ai/z-image-turbo/a2be1fda6f94459386f6998a8d1fd5d7/result.png",
+   "cost": 0.005,
+   "created": 1796191004.2501192,
+   "secs": 10.9,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex07_cel_bust.png"
+  },
+  {
+   "tag": "ex08_bangs_variant",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. a young woman about 25, soft face, warm brown eyes, chestnut bob with soft side-swept bangs, a small butter-yellow hair clip, oversized oatmeal cardigan with sleeves over her hands, three-quarter view bust, gentle smile, warm cream background",
+    "size": "1024*1024",
+    "seed": 1007,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "0e0179dc-7478-423b-b7af-817197f9279d-u2",
+   "url": "https://image.runpod.ai/z-image-turbo/93db126fef1245f4b6173cc7175e6f5a/result.png",
+   "cost": 0.005,
+   "created": 1796191012.473164,
+   "secs": 7.4,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex08_bangs_variant.png"
+  },
+  {
+   "tag": "ex09_wide_eyes_variant",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime key visual, clean thin warm-brown line art, flat cel shading with one soft shadow tone, crisp shapes, subtle film grain. a young woman about 25, soft round face, warm brown eyes with a gentle downturn, a tiny beauty mark under her left eye, chin-length chestnut brown bob slightly unruly, one small butter-yellow hair clip on the right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt underneath, thin silver ring, slightly larger expressive anime eyes, three-quarter view bust, curious soft expression, warm cream background",
+    "size": "1024*1024",
+    "seed": 1008,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "23e0d38a-42e0-49c6-8b9d-e3cd1e07502f-u1",
+   "url": "https://image.runpod.ai/z-image-turbo/13ffb78de9274d40a627f2eb96559d1b/result.png",
+   "cost": 0.005,
+   "created": 1796191020.7873752,
+   "secs": 7.5,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex09_wide_eyes_variant.png"
+  },
+  {
+   "tag": "ex10_room_plate_dawn",
+   "model": "z-image-turbo",
+   "input": {
+    "prompt": "anime illustration, hand-painted gouache texture, soft painterly light, warm brown line art, subtle paper grain, gentle limited palette. interior background art, no people: a small cosy pastel studio apartment at dawn, big window with a cushioned window seat and a city skyline at sunrise, a perfectly made bed with square pillows, a round wall clock, a wooden shelf with small glass jars glowing softly like fairy lights, a yellow mug on the sill, plants, long warm sunbeams with floating dust",
+    "size": "1344*768",
+    "seed": 1009,
+    "output_format": "png",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "caca9379-6a5a-40d7-a22e-ec8e55222a7b-u2",
+   "url": "https://image.runpod.ai/z-image-turbo/709ec0d770334739a618b0aef016731e/result.png",
+   "cost": 0.005,
+   "created": 1796191029.0494885,
+   "secs": 7.5,
+   "note": "character/style exploration",
+   "file": "assets/gen/ex10_room_plate_dawn.png"
+  },
+  {
+   "tag": "cs_test_qwen",
+   "model": "qwen-image-edit-2511",
+   "input": {
+    "prompt": "Using the woman in these reference images (keep the same face, hair, yellow hair clip and outfit), create a clean anime character model sheet on a plain warm cream background. Top row: full-body turnaround at the same scale: front view, three-quarter view, side profile, back view, standing relaxed. Bottom row: six head-and-shoulders expressions: gentle smile, laughing with eyes squeezed shut, wistful looking down, soft surprise, smiling through one small tear, peaceful with eyes closed. She is about 25: soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly, butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right hand. Style: clean thin warm-brown line art, soft cel shading with one shadow tone, a gentle gouache texture. No text, no labels.",
+    "images": [
+     "assets/gen/ex01_bust_typing_paint.png",
+     "assets/gen/ex02_fullbody_front.png"
+    ],
+    "size": "1024*1024",
+    "seed": 21,
+    "output_format": "png"
+   },
+   "status": "COMPLETED",
+   "job": "950ee9c8-d1ad-4df3-b861-b9c976a5fc36-u1",
+   "url": "https://image.runpod.ai/qwen-image-edit-2511/e38ca066aac648639f6e4b11b4f4353d/result.png",
+   "cost": 0.02,
+   "created": 1796191101.9991345,
+   "secs": 27.9,
+   "note": "single low-res test of a new endpoint (character sheet)",
+   "file": "assets/gen/cs_test_qwen.png"
+  },
+  {
+   "tag": "cs_test_seedream",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Using the woman in these reference images (keep the same face, hair, yellow hair clip and outfit), create a clean anime character model sheet on a plain warm cream background. Top row: full-body turnaround at the same scale: front view, three-quarter view, side profile, back view, standing relaxed. Bottom row: six head-and-shoulders expressions: gentle smile, laughing with eyes squeezed shut, wistful looking down, soft surprise, smiling through one small tear, peaceful with eyes closed. She is about 25: soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly, butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right hand. Style: clean thin warm-brown line art, soft cel shading with one shadow tone, a gentle gouache texture. No text, no labels.",
+    "images": [
+     "assets/gen/ex01_bust_typing_paint.png",
+     "assets/gen/ex02_fullbody_front.png"
+    ],
+    "size": "1024*1024",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "7e8c8e40-ad32-416d-b242-bf3d413580a5-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/6fb51982a4e04c60a2446b74e7064264/result.jpeg",
+   "cost": 0.027,
+   "created": 1796191150.2101102,
+   "secs": 47.4,
+   "note": "single low-res test of a new endpoint (character sheet)",
+   "file": "assets/gen/cs_test_seedream.png"
+  },
+  {
+   "tag": "cs_test_nanobanana",
+   "model": "google-nano-banana-2-edit",
+   "input": {
+    "prompt": "Using the woman in these reference images (keep the same face, hair, yellow hair clip and outfit), create a clean anime character model sheet on a plain warm cream background. Top row: full-body turnaround at the same scale: front view, three-quarter view, side profile, back view, standing relaxed. Bottom row: six head-and-shoulders expressions: gentle smile, laughing with eyes squeezed shut, wistful looking down, soft surprise, smiling through one small tear, peaceful with eyes closed. She is about 25: soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly, butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right hand. Style: clean thin warm-brown line art, soft cel shading with one shadow tone, a gentle gouache texture. No text, no labels.",
+    "images": [
+     "assets/gen/ex01_bust_typing_paint.png",
+     "assets/gen/ex02_fullbody_front.png"
+    ],
+    "resolution": "1k",
+    "aspect_ratio": "16:9",
+    "output_format": "png"
+   },
+   "status": "COMPLETED",
+   "job": "cae99fc3-8c8c-4585-aef3-df74ec59a8bf-u1",
+   "url": "https://image.runpod.ai/google-nano-banana-2-edit/89edc40d292c4932b9bc4cebc6566301/result.png",
+   "cost": 0.0875,
+   "created": 1796191195.557917,
+   "secs": 44.6,
+   "note": "single low-res (1k) test of a new endpoint (character sheet)",
+   "file": "assets/gen/cs_test_nanobanana.png"
+  },
+  {
+   "tag": "cs_turnaround_v1",
+   "model": "google-nano-banana-2-edit",
+   "input": {
+    "prompt": "Character turnaround sheet of the woman in these references (keep her exact face, hair, clip and outfit; use the face of the first image). Four full-body views side by side at exactly the same scale and height, evenly spaced: front view, three-quarter view, side profile facing left, back view. Relaxed natural standing pose, arms loose, sleeves over her hands. She is an adult woman about 25 with adult proportions (about seven heads tall, slender, natural shoulders): soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly with one loose strand, a butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right ring finger. Style: original anime character design, delicate thin warm-brown line art (no black lines), soft cel shading with one shadow tone, warm painterly gouache texture in the fills, subtle paper grain, plain warm cream background. No text, no labels, no watermark.",
+    "images": [
+     "assets/gen/ex01_bust_typing_paint.png",
+     "assets/gen/ex02_fullbody_front.png",
+     "assets/gen/cs_test_nanobanana.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "output_format": "png"
+   },
+   "status": "COMPLETED",
+   "job": "33954d95-30a3-4ec7-b13c-fabde67caa20-u1",
+   "url": "https://image.runpod.ai/google-nano-banana-2-edit/c48c1e64053d4c94b72c898ffa7d7acd/result.png",
+   "cost": 0.13125,
+   "created": 1796191287.0636988,
+   "secs": 61.2,
+   "note": "character sheet: turnaround",
+   "file": "assets/gen/cs_turnaround_v1.png"
+  },
+  {
+   "tag": "cs_expressions_v1",
+   "model": "google-nano-banana-2-edit",
+   "input": {
+    "prompt": "Expression sheet of the woman in these references (keep her exact face, hair, clip and outfit; use the face of the first image). Six head-and-shoulders portraits in a 3 by 2 grid, all three-quarter view at the same size: 1 gentle closed-mouth smile; 2 laughing with eyes squeezed shut and a sweater-paw sleeve near her mouth; 3 wistful, looking down at a phone, soft light on her face; 4 soft surprise, lips parted; 5 smiling through one small tear on her cheek, eyes kind; 6 peaceful, eyes closed, serene. She is an adult woman about 25 with adult proportions (about seven heads tall, slender, natural shoulders): soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly with one loose strand, a butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right ring finger. Style: original anime character design, delicate thin warm-brown line art (no black lines), soft cel shading with one shadow tone, warm painterly gouache texture in the fills, subtle paper grain, plain warm cream background. No text, no labels, no watermark.",
+    "images": [
+     "assets/gen/ex01_bust_typing_paint.png",
+     "assets/gen/ex02_fullbody_front.png",
+     "assets/gen/cs_test_nanobanana.png"
+    ],
+    "resolution": "2k",
+    "aspect_ratio": "16:9",
+    "output_format": "png"
+   },
+   "status": "COMPLETED",
+   "job": "903a1b1d-b9fd-4ab4-b5ea-b3bc32cd42d0-u2",
+   "url": "https://image.runpod.ai/google-nano-banana-2-edit/b421f62920af42a69df89d986ff1629e/result.png",
+   "cost": 0.13125,
+   "created": 1796191326.0167074,
+   "secs": 37.7,
+   "note": "character sheet: expressions",
+   "file": "assets/gen/cs_expressions_v1.png"
+  }
+ ]
+}

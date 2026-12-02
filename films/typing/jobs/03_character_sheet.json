@@ -1,0 +1,36 @@
+[
+ {
+  "tag": "cs_turnaround_v1",
+  "model": "google-nano-banana-2-edit",
+  "ext": "png",
+  "note": "character sheet: turnaround",
+  "input": {
+   "prompt": "Character turnaround sheet of the woman in these references (keep her exact face, hair, clip and outfit; use the face of the first image). Four full-body views side by side at exactly the same scale and height, evenly spaced: front view, three-quarter view, side profile facing left, back view. Relaxed natural standing pose, arms loose, sleeves over her hands. She is an adult woman about 25 with adult proportions (about seven heads tall, slender, natural shoulders): soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly with one loose strand, a butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right ring finger. Style: original anime character design, delicate thin warm-brown line art (no black lines), soft cel shading with one shadow tone, warm painterly gouache texture in the fills, subtle paper grain, plain warm cream background. No text, no labels, no watermark.",
+   "images": [
+    "assets/gen/ex01_bust_typing_paint.png",
+    "assets/gen/ex02_fullbody_front.png",
+    "assets/gen/cs_test_nanobanana.png"
+   ],
+   "resolution": "2k",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ },
+ {
+  "tag": "cs_expressions_v1",
+  "model": "google-nano-banana-2-edit",
+  "ext": "png",
+  "note": "character sheet: expressions",
+  "input": {
+   "prompt": "Expression sheet of the woman in these references (keep her exact face, hair, clip and outfit; use the face of the first image). Six head-and-shoulders portraits in a 3 by 2 grid, all three-quarter view at the same size: 1 gentle closed-mouth smile; 2 laughing with eyes squeezed shut and a sweater-paw sleeve near her mouth; 3 wistful, looking down at a phone, soft light on her face; 4 soft surprise, lips parted; 5 smiling through one small tear on her cheek, eyes kind; 6 peaceful, eyes closed, serene. She is an adult woman about 25 with adult proportions (about seven heads tall, slender, natural shoulders): soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly with one loose strand, a butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves pulled over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right ring finger. Style: original anime character design, delicate thin warm-brown line art (no black lines), soft cel shading with one shadow tone, warm painterly gouache texture in the fills, subtle paper grain, plain warm cream background. No text, no labels, no watermark.",
+   "images": [
+    "assets/gen/ex01_bust_typing_paint.png",
+    "assets/gen/ex02_fullbody_front.png",
+    "assets/gen/cs_test_nanobanana.png"
+   ],
+   "resolution": "2k",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ }
+]

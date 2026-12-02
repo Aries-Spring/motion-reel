@@ -1,0 +1,49 @@
+[
+ {
+  "tag": "cs_test_qwen",
+  "model": "qwen-image-edit-2511",
+  "ext": "png",
+  "note": "single low-res test of a new endpoint (character sheet)",
+  "input": {
+   "prompt": "Using the woman in these reference images (keep the same face, hair, yellow hair clip and outfit), create a clean anime character model sheet on a plain warm cream background. Top row: full-body turnaround at the same scale: front view, three-quarter view, side profile, back view, standing relaxed. Bottom row: six head-and-shoulders expressions: gentle smile, laughing with eyes squeezed shut, wistful looking down, soft surprise, smiling through one small tear, peaceful with eyes closed. She is about 25: soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly, butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right hand. Style: clean thin warm-brown line art, soft cel shading with one shadow tone, a gentle gouache texture. No text, no labels.",
+   "images": [
+    "assets/gen/ex01_bust_typing_paint.png",
+    "assets/gen/ex02_fullbody_front.png"
+   ],
+   "size": "1024*1024",
+   "seed": 21,
+   "output_format": "png"
+  }
+ },
+ {
+  "tag": "cs_test_seedream",
+  "model": "seedream-v4-edit",
+  "ext": "png",
+  "note": "single low-res test of a new endpoint (character sheet)",
+  "input": {
+   "prompt": "Using the woman in these reference images (keep the same face, hair, yellow hair clip and outfit), create a clean anime character model sheet on a plain warm cream background. Top row: full-body turnaround at the same scale: front view, three-quarter view, side profile, back view, standing relaxed. Bottom row: six head-and-shoulders expressions: gentle smile, laughing with eyes squeezed shut, wistful looking down, soft surprise, smiling through one small tear, peaceful with eyes closed. She is about 25: soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly, butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right hand. Style: clean thin warm-brown line art, soft cel shading with one shadow tone, a gentle gouache texture. No text, no labels.",
+   "images": [
+    "assets/gen/ex01_bust_typing_paint.png",
+    "assets/gen/ex02_fullbody_front.png"
+   ],
+   "size": "1024*1024",
+   "enable_safety_checker": true
+  }
+ },
+ {
+  "tag": "cs_test_nanobanana",
+  "model": "google-nano-banana-2-edit",
+  "ext": "png",
+  "note": "single low-res (1k) test of a new endpoint (character sheet)",
+  "input": {
+   "prompt": "Using the woman in these reference images (keep the same face, hair, yellow hair clip and outfit), create a clean anime character model sheet on a plain warm cream background. Top row: full-body turnaround at the same scale: front view, three-quarter view, side profile, back view, standing relaxed. Bottom row: six head-and-shoulders expressions: gentle smile, laughing with eyes squeezed shut, wistful looking down, soft surprise, smiling through one small tear, peaceful with eyes closed. She is about 25: soft round face, gently downturned warm brown eyes, a tiny beauty mark under her left eye, chin-length chestnut bob slightly unruly, butter-yellow hair clip on her right side, oversized oatmeal knit cardigan with the sleeves over her hands, sage green t-shirt, grey lounge trousers, cream socks, a thin silver ring on her right hand. Style: clean thin warm-brown line art, soft cel shading with one shadow tone, a gentle gouache texture. No text, no labels.",
+   "images": [
+    "assets/gen/ex01_bust_typing_paint.png",
+    "assets/gen/ex02_fullbody_front.png"
+   ],
+   "resolution": "1k",
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  }
+ }
+]
