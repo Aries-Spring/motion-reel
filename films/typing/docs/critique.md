@@ -79,3 +79,16 @@ Depth and motion:
 - Playback: the first v2 film carried the MP3 stream-copied into MP4 (bit-exact, valid, accepted by YouTube), but many
   players (Apple's included) play MP3-in-MP4 silently. Re-delivered as Typing_v2_1080p60_aac.mp4: same picture, AAC
   320 kbps from the source MP3, 0 samples offset at 2, 100 and 199.5 s.
+
+## v3 (after the user's second review)
+- Phone close-ups: the toast, settings and sky shots showed his head behind the phone while we saw the screen (he'd be
+  looking at its back). Each regenerated without his head: his own point of view. Her thumbs shot was already correct.
+- The server cathedral read as CG and off-style. The bridge is now a hand-painted archive of shelves of glowing jars
+  (her jar shelf, infinite) as multiplane layers; three.js keeps only the machine: her room as separating cards, his
+  message, her sentences, and her body of letters, rendered transparent with a soft 2-D glow instead of CG bloom.
+  Letters too small to read become soft warm points; words fade near the lens; dust is round.
+- Her reach image had two arms merging into one hand: replaced by a clean cupped-hands pose (no AI clip); the final
+  dissolve is seeded from it.
+- The jacket AI clip read as AI video: replaced by the painted still with depth drift and rain.
+Delivery: only the changed shots re-rendered (both formats), spliced by exact frame and verified against their renders;
+AAC audio, 0 samples offset at three points in each file.
