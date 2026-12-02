@@ -22,5 +22,113 @@
   "start": 146.54,
   "dur": 5.71,
   "speed": 0.94
+ },
+ "his_reach": {
+  "dir": "assets/video/his_reach",
+  "n": 161,
+  "fps": 30,
+  "start": 18.88,
+  "dur": 5.0,
+  "speed": 1.0,
+  "offset": 0.0
+ },
+ "roomwide": {
+  "dir": "assets/video/roomwide",
+  "n": 161,
+  "fps": 30,
+  "start": 23.87,
+  "dur": 5.71,
+  "speed": 0.94,
+  "offset": 0.0
+ },
+ "library": {
+  "dir": "assets/video/library",
+  "n": 161,
+  "fps": 30,
+  "start": 29.58,
+  "dur": 5.71,
+  "speed": 0.94,
+  "offset": 0.0
+ },
+ "toast": {
+  "dir": "assets/video/toast",
+  "n": 161,
+  "fps": 30,
+  "start": 35.29,
+  "dur": 2.85,
+  "speed": 1.0,
+  "offset": 2.4
+ },
+ "his_sleep": {
+  "dir": "assets/video/his_sleep",
+  "n": 161,
+  "fps": 30,
+  "start": 40.99,
+  "dur": 7.13,
+  "speed": 0.75,
+  "offset": 0.0
+ },
+ "closeup": {
+  "dir": "assets/video/closeup",
+  "n": 161,
+  "fps": 30,
+  "start": 56.32,
+  "dur": 3.21,
+  "speed": 1.0,
+  "offset": 0.4
+ },
+ "closeup_cold": {
+  "dir": "assets/video/closeup",
+  "n": 161,
+  "fps": 30,
+  "start": 113.74,
+  "dur": 3.56,
+  "speed": 0.9,
+  "offset": 1.6
+ },
+ "closeup_glass": {
+  "dir": "assets/video/closeup",
+  "n": 161,
+  "fps": 30,
+  "start": 152.25,
+  "dur": 4.99,
+  "speed": 0.95,
+  "offset": 0.1
+ },
+ "his_night": {
+  "dir": "assets/video/his_night",
+  "n": 161,
+  "fps": 30,
+  "start": 78.08,
+  "dur": 6.06,
+  "speed": 0.88,
+  "offset": 0.0
+ },
+ "hands": {
+  "dir": "assets/video/hands",
+  "n": 161,
+  "fps": 30,
+  "start": 126.9,
+  "dur": 2.9,
+  "speed": 0.9,
+  "offset": 0.0
+ },
+ "handswhite": {
+  "dir": "assets/video/handswhite",
+  "n": 161,
+  "fps": 30,
+  "start": 163.66,
+  "dur": 5.7,
+  "speed": 0.94,
+  "offset": 0.0
+ },
+ "reach": {
+  "dir": "assets/video/reach",
+  "n": 161,
+  "fps": 30,
+  "start": 182.2,
+  "dur": 6.42,
+  "speed": 0.836,
+  "offset": 0.0
  }
 }

@@ -159,14 +159,22 @@ def cmd_run(path, yes):
         print("dry run (pass --yes to run)")
         return
     actual = 0.0
-    for j in todo:
-        print(f"-> {j['tag']} on {j['model']} ...", flush=True)
-        t0 = time.time()
+    # jobs run concurrently on RunPod (--parallel N); results are written here, in this one thread, in order
+    from concurrent.futures import ThreadPoolExecutor
+    par = int(sys.argv[sys.argv.index("--parallel") + 1]) if "--parallel" in sys.argv else 1
+    t00 = time.time()
+
+    def go(j):
         try:
-            s_ = run_job(j, m)
+            return run_job(j, m)
         except httpx.HTTPError as e:
-            print(f"   HTTP error: {e}")
-            s_ = {"status": "ERROR", "error": str(e)}
+            return {"status": "ERROR", "error": str(e)}
+    pool = ThreadPoolExecutor(max_workers=par)
+    futs = [(j, pool.submit(go, j)) for j in todo]
+    for j, fu in futs:
+        print(f"-> {j['tag']} on {j['model']} ...", flush=True)
+        t0 = t00
+        s_ = fu.result()
         out = s_.get("output") or {}
         url = (out.get("image_url") or out.get("result") or out.get("video_url")) if isinstance(out, dict) else None
         cost = out.get("cost") if isinstance(out, dict) else None
@@ -182,7 +190,7 @@ def cmd_run(path, yes):
                     for chunk in resp.iter_bytes():
                         fh.write(chunk)
             entry["file"] = str(f.relative_to(FILM))
-            print(f"   ok {entry['file']}  cost ${cost}  {entry['secs']} s")
+            print(f"   ok {entry['file']}  cost ${cost}  {entry['secs']} s", flush=True)
         else:
             print(f"   {s_.get('status')}: {json.dumps(s_)[:400]}")
         actual += cost or 0

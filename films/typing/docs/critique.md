@@ -49,3 +49,21 @@ is deliberate. Remaining issues, for a next pass:
    "built from every word" literal.
 2. The library rings are a little regular; vary radii and timing per bubble.
 3. The office blur is an ellipse you can find if you look for it; a depth-based falloff would hide it.
+
+## v2 (after the user's review: "glitches, the 3-D is wonky, it feels like a slideshow")
+Glitches found and fixed:
+- The phone in the thumbs shot was generated back-to-front (camera lenses on the "screen"); the UI was drawn on its
+  back. Regenerated with the screen facing up, new glass mask and corner points.
+- "Black flashes in the typing sequence": the day/night time-lapse outside her window (while she types "she sounds
+  lovely") cycled four nights in two seconds. Now one slow dusk; the weather is masked to the glass, never over her.
+- Typed bubbles grew leftward from the tail, so every letter shoved the sentence sideways (a shimmer on the text).
+  They now grow to the right with the text anchored. His typing dots fade in and out instead of popping.
+- 3-D bridge: no more dead stops between camera keys (one centripetal spline with a monotone time warp); her room is the
+  same multiplane layers as the 2-D shot, reassembled in 3-D and drifting apart; her sentences orbit and fall into her;
+  the letter figure has real relief from a depth map; LED racks, tube ribs, a glossy floor, clerestory light, data motes.
+Depth and motion:
+- 13 image-to-video clips now carry the film (his reach, the room, the library, the toast, his sleep, the close-up x3,
+  3 am, the hands, her hands, the reach, plus the original three).
+- Every other 2-D plate is a multiplane set (depth-sliced, background filled behind each layer) with a camera that
+  breathes; light shafts, lens bokeh and depth-separated rain/snow/motes between the layers.
+- The window seat pushes through the glass into the city flight; the night wipes down from the top in the final rise.

@@ -158,8 +158,12 @@ export function bubble(ctx, x, y, str, o = {}) {
   if (o.dots) { bw = size * 2.9; bh = size * 1.6; } else if (o.lines) { bw = o.lines.w ?? size * 7; bh = lh * (o.lines.n ?? 2) + padY * 2; } else { bw = full.w + padX * 2; bh = full.lines.length * lh + padY * 2; }
   if (o.minW) bw = Math.max(bw, o.minW);
   const r = Math.min(size * 0.85, bh / 2);
+  // while typing (o.full = the whole message), keep the text's left edge fixed and let the bubble grow to the right
+  let dx = 0;
+  if (o.full && me && !o.dots) dx = bw - (wrap(ctx, o.full, f, maxW).w + padX * 2);
+  else if (o.full && me && o.dots) dx = bw - (wrap(ctx, o.full, f, maxW).w + padX * 2);
   ctx.save();
-  ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.translate(x + dx * sc, y); ctx.scale(sc, sc);
   if (o.rot) ctx.rotate(o.rot);
   const bx = me ? -bw : 0, by = -bh;
   if (o.glow) glow(ctx, bx + bw / 2, by + bh / 2, Math.max(bw, bh) * 1.1, o.glowColor || 'rgba(255,205,120,0.5)', o.glow * a);
