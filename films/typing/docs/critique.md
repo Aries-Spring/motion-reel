@@ -92,3 +92,15 @@ Depth and motion:
 - The jacket AI clip read as AI video: replaced by the painted still with depth drift and rain.
 Delivery: only the changed shots re-rendered (both formats), spliced by exact frame and verified against their renders;
 AAC audio, 0 samples offset at three points in each file.
+
+## v4 (third review: the phone screen on the phone's back; lyrics)
+- Her texting shot: the generated image looked at the BACK of the phone (we faced her; her fingers wrapped over it),
+  and the chat UI was drawn onto it. Replaced with her own point of view (screen toward us, thumb on it), a full chat
+  layout (his photo of just the burnt toast, her reply popping in on "back", the input bar), one affine transform for
+  the screen (the triangle-mesh warp left faint seams).
+- Lyrics: all 53 lines on screen, every word on its aligned sung time, in the material of its scene (lib/lyrics.js):
+  her texts as chat bubbles; dust-mote words in her sunbeams; ink; paper slips from the jar; cloud lettering; fog
+  writing with drips on her window; constellation words at 3 am and in the final sky; rain on the office glass;
+  snowfall words; soft grey in the hospital white; jar-light glow (with a soft scrim) in the bridge; sun-glinted gold
+  in his world. Consecutive lines in one place alternate rows so each finishes before the next begins.
+- Full re-render of both formats; frames complete (12,870 / 5,447); audio 0 samples offset at 3 points in each.
