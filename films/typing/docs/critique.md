@@ -67,3 +67,12 @@ Depth and motion:
 - Every other 2-D plate is a multiplane set (depth-sliced, background filled behind each layer) with a camera that
   breathes; light shafts, lens bokeh and depth-separated rain/snow/motes between the layers.
 - The window seat pushes through the glass into the city flight; the night wipes down from the top in the final rise.
+
+### v2 delivery checks
+- Typing_v2_1080p60.mp4: 12,870 frames, 344.6 MiB, audio packets identical to the source MP3. The two ranges re-rendered
+  after the full render (the push into the sun, motion blur on the hospital tilt) are spliced by exact frame ranges and
+  verified against their renders (mean difference 0.24-0.42 levels; the first splice attempt was a silent no-op and
+  was caught by this check).
+- Typing_v2_short_9x16.mp4: 1080x1920, 90.8 s, audio sample-aligned to the song at 123.72 s (0 samples).
+- Flash scan of both: no black or dark flash frames; the remaining flags are fast motion (the glass push, the
+  hospital tilt, rising letters) and cuts.
