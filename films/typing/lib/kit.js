@@ -385,3 +385,14 @@ export function memoryEdges(ctx, a = 1, color = '251,241,225') {
   ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.restore();
 }
+
+// a flat canvas onto a phone screen with ONE affine transform (no triangle mesh, so no seams).
+// quad = [tl, tr, br, bl]; the screens in this film are parallelograms to within a few pixels.
+export function affineQuad(ctx, src, quad) {
+  const [p0, p1, , p3] = quad, w = src.width, h = src.height;
+  ctx.save();
+  ctx.transform((p1[0] - p0[0]) / w, (p1[1] - p0[1]) / w, (p3[0] - p0[0]) / h, (p3[1] - p0[1]) / h, p0[0], p0[1]);
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(src, 0, 0);
+  ctx.restore();
+}

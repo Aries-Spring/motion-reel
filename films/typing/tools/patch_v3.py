@@ -9,7 +9,8 @@ OUT = 'out/typing'
 # (name, frame0, frame1 exclusive, formats)
 P = [("push", 448, 769, ['16x9']), ("toast", F(TS(48)), F(TS(52)), ['16x9']), ("jacket", F(TS(73)), F(TS(77.5)), ['16x9']),
      ("sky", F(TS(82)), F(TS(85)), ['16x9']), ("hospital", 7536, 7662, ['16x9']), ("bridge", F(TS(180.5)), F(TS(204)), ['16x9', '9x16']),
-     ("settings", F(TS(219)), F(TS(228)), ['16x9', '9x16']), ("cupped", F(TS(254)), F(TS(273.5)), ['16x9', '9x16'])]
+     ("settings", F(TS(219)), F(TS(228)), ['16x9', '9x16']), ("cupped", F(TS(254)), F(TS(273.5)), ['16x9', '9x16']),
+     ("thumbs", F(TS(52)), F(TS(56)), ['16x9']), ("thumbscold", F(TS(135.5)), F(TS(138.5)), ['16x9'])]
 SHORT0 = round(123.72 * 60)
 
 def render(name, f0, f1, fmt):
@@ -58,13 +59,13 @@ if __name__ == '__main__':
     na = len(ins) // 2
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', fc, '-map', '[v]', *enc, '-pass', '1', '-passlogfile', log, '-an', '-f', 'mp4', '/dev/null'], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-i', 'typing/audio/source.mp3', '-filter_complex', fc, '-map', '[v]', '-map', f'{na}:a:0', *enc,
-                    '-pass', '2', '-passlogfile', log, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', f'{OUT}/Typing_v3_1080p60.mp4'], check=True)
-    print('-> Typing_v3_1080p60.mp4', flush=True)
+                    '-pass', '2', '-passlogfile', log, '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', f'{OUT}/Typing_v4_1080p60.mp4'], check=True)
+    print('-> Typing_v4_1080p60.mp4', flush=True)
     # 9:16 short: master frame k = film frame SHORT0 + k
     nshort = int(subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', f'{OUT}/video_9x16_short.mp4'], capture_output=True, text=True).stdout)
     ins, fc = splice(f'{OUT}/video_9x16_short.mp4', nshort, [(f0 - SHORT0, f1 - SHORT0, files[(n, '9x16')]) for n, f0, f1, fm in P if '9x16' in fm], None, None)
     na = len(ins) // 2
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-ss', '123.72', '-i', 'typing/audio/source.mp3', '-filter_complex', fc, '-map', '[v]', '-map', f'{na}:a:0',
                     '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-                    '-color_range', 'tv', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', f'{OUT}/Typing_v3_short_9x16.mp4'], check=True)
-    print('-> Typing_v3_short_9x16.mp4', flush=True)
+                    '-color_range', 'tv', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', f'{OUT}/Typing_v4_short_9x16.mp4'], check=True)
+    print('-> Typing_v4_short_9x16.mp4', flush=True)

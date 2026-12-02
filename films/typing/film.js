@@ -6,6 +6,7 @@ import * as M from './lib/motion.js';
 import * as K from './lib/kit.js';
 import * as D from './lib/depth.js';
 import * as B from './sets/bridge.js';
+import { lyric, setLyrics } from './lib/lyrics.js';
 
 const { W, H, FORMAT, E, prog, clamp, lerp, hash01, mulberry32, TAU } = M;
 const { C, plate, view, grade, glow, bubble, litDots, motes, rain, snow, petals, dolly, firefly, memoryEdges } = K;
@@ -23,7 +24,7 @@ const IMAGES = {
   seatAutumn: P + 'seat_view_autumn.png', seatSnow: P + 'seat_view_snow.png', seatWin: P + 'seat_window_mask.png',
   seatReach: G + 'her_windowseat_reach.png', reachEnd: P + 'reach_end.jpg',
   library: P + 'library.png', libraryCut: P + 'library_cut.png',
-  closeup: G + 'her_closeup.png', thumbs: G + 'her_thumbs_phone_v2.png', handsWhite: G + 'her_hands_white.png',
+  closeup: G + 'her_closeup.png', thumbs: G + 'her_phone_pov_a.png', handsWhite: G + 'her_hands_white.png',
   lookupWhite: G + 'her_lookup_white.png',
   cityFar: P + 'city_far.png', cityMid: P + 'city_mid.png', cityNear: P + 'city_near.png', city: G + 'city_dawn_pan.png',
   facade: G + 'facade_dawn.png', facadeWinter: G + 'facade_winter.png', cityNight: G + 'city_night.png',
@@ -116,6 +117,8 @@ shot(1, -1.6, 9, (ctx, u, t) => {
     const str = 'Good morning, love';
     const n = typed(str, 0, 0, t);
     bubble(ctx, bx + sz * 9.5, by + bob, str.slice(0, n), { size: sz, alpha: bA, scale: lerp(0.3, 1, E.outBack(toBub)), glow: 0.55 + 0.25 * (1 - roomIn), dots: n === 0, t, minW: n === 0 ? 0 : sz * 2.9, full: str });
+    const s2 = "the sun's up on your side of town", n2 = typed(s2, 0, 3, t);
+    if (n2 > 0) bubble(ctx, bx + sz * 9.5, by + bob + sz * 2.05, s2.slice(0, n2), { size: sz, alpha: bA, glow: 0.4, minW: sz * 2.9, full: s2 });
   }
 });
 
@@ -156,11 +159,13 @@ shot(2, 9, 16.5, (ctx, u, t) => {
   bokeh(ctx, t, { n: 8, a: 0.08, seed: 7, size: 120, px: p * 0.03 });
   const str = 'take your jacket, the brown one';
   const n = typed(str, 1, 5, t);
-  if (n > 0 || t > wt(1, 5) - 0.6) {
+  if (n > 0 || t > wt(1, 0) - 0.3) {
     // sent: it lifts off her phone and drifts into the sun, ahead of the camera
     const lift = E.inOutCubic(prog(t, 11.95, 12.75));
     const [x, y] = v.map(lerp(960, 900, lift), lerp(800, 690, lift));
     const sz = 40 * (1 - lift * 0.55);
+    const sa = "I saw there's rain coming,", na = typed(sa, 1, 0, t);
+    if (na > 0) bubble(ctx, x + sz * 15, y - sz * 2.05, sa.slice(0, na), { size: sz, t, glow: 0.3 + lift * 0.6, alpha: 1 - E.inQuad(prog(lift, 0.55, 1)), shadow: true, minW: sz * 2.9, full: sa });
     bubble(ctx, x + sz * 15, y, str.slice(0, n), { size: sz, dots: n === 0, t, glow: 0.35 + lift * 0.6, alpha: 1 - E.inQuad(prog(lift, 0.55, 1)), shadow: true, minW: n === 0 ? 0 : sz * 2.9, full: str });
     if (lift > 0.5) firefly(ctx, x + sz * 6, y - sz, 8, clamp((lift - 0.5) * 3), t, 22);
   }
@@ -182,16 +187,20 @@ shot(3, 16.5, 25, (ctx, u, t) => {
   } else plate(ctx, IMG.city, { cx: 0.5 + truck * 0.5, z: zb });
   glow(ctx, W * 0.86, H * 0.36, 900, 'rgba(255,196,120,0.6)', 0.45, 'screen');
   shafts(ctx, t, W * 0.86, H * 0.3, { a: 0.06, angle: 2.9, width: 220, spread: 0.8, seed: 31 });
-  {
-    const pic = wt(3, 3);
-    const q = prog(t, pic - 1.6, pic + 2.6);
-    if (q > 0 && q < 1) {
-      const zz = dolly(E.inQuad(q), 0.75, 5.0);
-      const x = lerp(0.12, 0.82, E.inOutSine(q)) * W, y = lerp(0.66, 0.38, E.inOutSine(q)) * H + Math.sin(t * 1.4) * 10;
-      const fade = clamp(q * 8) * clamp((1 - q) * 4);
-      if (zz > 3.2) firefly(ctx, x, y, 10, fade, t, 9);
-      else bubble(ctx, x + 300 / zz, y, 'send me a picture of the sky', { size: 44 / zz, alpha: fade, glow: 0.45, shadow: true });
-    }
+  // her texts: each types on the sung words where we can read it, then flies off to his side of town
+  for (const [str, li, w0, hx, hy, fly0] of [
+    ['You said you burned the toast again,', 2, 0, 0.60, 0.30, 15.35],
+    ['I laughed so hard', 2, 7, 0.60, 0.44, 17.15],
+    ['Send me a picture of the sky', 3, 0, 0.60, 0.58, 99],
+  ]) {
+    const n = typed(str, li, w0, t);
+    if (n <= 0 && t < wt(li, w0) - 0.3) continue;
+    const q = E.inOutSine(prog(t, fly0, fly0 + 1.9));
+    if (q >= 1) continue;
+    const zz = dolly(q, 1, 0.12);
+    const x = lerp(hx, 0.84, q) * W, y = lerp(hy, 0.37, q) * H + Math.sin(t * 1.3 + hy * 9) * 6;
+    if (zz < 0.3) firefly(ctx, x - 20, y - 10, 9, 1 - prog(q, 0.85, 1), t, li + w0);
+    else bubble(ctx, x, y, str.slice(0, Math.max(n, 0)), { size: 40 * zz, alpha: 1, glow: 0.45, shadow: true, dots: n <= 0, t, minW: n > 0 ? 40 * zz * 2.9 : 0, full: str });
   }
   for (let i = 0; i < 9; i++) {
     if (i === 3) continue;
@@ -218,10 +227,14 @@ shot(4, 25, 32, (ctx, u, t) => {
   if (!B.heroFrame(ctx, 'his_reach', t, 0, cam)) plate(ctx, IMG.hisMorning, cam);
   const v = view(IMG.hisMorning, cam);
   const [px, py] = v.map(...(PTS.hisPhone || [470, 455]));
-  const arrive = E.inOutCubic(prog(t, 18.9, 20.5));
-  const lit = clamp((t - 20.4) * 3) * (1 - prog(t, 21.6, 22.6));
+  const msg = 'Send me a picture of the sky when you get to work';
+  const sink = E.inOutCubic(prog(t, 21.0, 21.9));
+  const n = typed(msg, 3, 0, t);
+  const [mx, my] = [lerp(0.86 * W, px + 40, sink), lerp(0.2 * H, py - 30, sink)];
+  if (sink < 0.6) bubble(ctx, mx, my, msg.slice(0, n), { size: 40 * (1 - sink), glow: 0.5, shadow: true, alpha: 1 - prog(sink, 0.35, 0.6), maxW: 560, minW: 40 * 2.9 });
+  if (sink > 0.3 && sink < 1) firefly(ctx, mx - 30, my - 20, 9, 1, t, 4);
+  const lit = clamp((t - 21.8) * 3) * (1 - prog(t, 22.6, 23.6));
   glow(ctx, px, py, 520 * v.s, 'rgba(255,226,170,0.8)', lit * 0.7, 'screen');
-  if (arrive < 1) firefly(ctx, lerp(W * 0.38, px, arrive), lerp(-40, py - 20, arrive), 9, 1, t, 4);
   shafts(ctx, t, ...v.map(760, 120), { a: 0.09, angle: 2.0, width: 150, seed: 14 });
   bokeh(ctx, t, { n: 7, a: 0.07, seed: 14, size: 120 });
   const out = prog(u, 31, 32);
@@ -339,7 +352,7 @@ shot(7, 48, 52, (ctx, u, t) => {
 function screenUI(ctx, v, cam, sc, quad, glass) {
   const o = K.off('ui', W, H), x = o.getContext('2d');
   x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1; x.clearRect(0, 0, W, H);
-  K.warpQuad(x, sc, quad.map((pp) => v.map(...pp)), 10);
+  K.affineQuad(x, sc, quad.map((pp) => v.map(...pp)));
   if (glass) { x.globalCompositeOperation = 'destination-in'; plate(x, glass, cam); x.globalCompositeOperation = 'source-over'; }
   ctx.drawImage(o, 0, 0);
 }
@@ -352,31 +365,40 @@ function phoneScreen(c, w, h, o = {}) {
   c.strokeStyle = '#6B5A4E'; c.lineWidth = 2; c.strokeRect(w * 0.875, h * 0.028, w * 0.07, h * 0.022); c.fillRect(w * 0.879, h * 0.031, w * 0.062, h * 0.016);
   return c;
 }
-const TCAM = { cx: 0.5, cy: 0.42, z: 1.12 };
+const TCAM = { cx: 0.51, cy: 0.43, z: 1.14 };
 function thumbsShot(ctx, u, t, cold) {
   const p = prog(u, cold ? 135.5 : 52, cold ? 138.5 : 56);
-  const cam = withLife({ ...TCAM, z: dolly(p, 1.1, 1.16) }, t, cold ? 20 : 8, 0.7);
+  const cam = withLife({ ...TCAM, z: dolly(p, 1.12, 1.2) }, t, cold ? 20 : 8, 0.7);
   const v = plate(ctx, IMG.thumbs, cam);
   const q = PTS.thumbsScreen;
   if (q) {
-    const sc = K.off(cold ? 'screen2' : 'screen', 600, 560); const c = sc.getContext('2d');
+    const sc = K.off(cold ? 'screen2' : 'screen', 600, 1340); const c = sc.getContext('2d');
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1;
-    phoneScreen(c, 600, 1120, { cold });
+    phoneScreen(c, 600, 1340, { cold });
+    const tap = wt(cold ? 23 : 7, cold ? 4 : 3);
     if (!cold) {
-      if (IMG.toast) { c.save(); M.rrect(c, 30, 70, 330, 220, 26); c.clip(); c.drawImage(IMG.toast, 300, 150, 1300, 866, 30, 70, 330, 220); c.restore(); }
-      const tap = wt(7, 3);
-      if (t >= tap) K.bubble(c, 585, 470, 'haha you are hopeless', { size: 42, me: true, scale: E.outBack(prog(t, tap, tap + 0.3)), status: 'Delivered' });
-      else K.bubble(c, 585, 470, '', { size: 42, me: true, dots: true, t });
+      // his photo: just the burnt toast
+      if (IMG.toastPov) {
+        c.save(); M.rrect(c, 28, 140, 380, 253, 26); c.clip();
+        c.drawImage(IMG.toastPov, 230, 280, 660, 440, 28, 140, 380, 253); c.restore();
+      }
+      K.bubble(c, 28, 470, '', { size: 30, me: false, lines: { n: 1, w: 30 * 3.6 }, fill: '#E4E1DC', barColor: 'rgba(70,70,80,0.35)' });
+      if (t >= tap) K.bubble(c, 572, 640, 'haha you are hopeless', { size: 34, me: true, maxW: 400, scale: E.outBack(prog(t, tap, tap + 0.3)), status: 'Delivered', statusSize: 0.6 });
     } else {
-      for (let i = 0; i < 4; i++) K.bubble(c, 585, 150 + i * 105, '', { size: 36, lines: { n: 1, w: 180 + (i * 53) % 160 }, barColor: 'rgba(91,58,41,0.3)', status: i === 3 ? 'Delivered' : null });
+      for (let i = 0; i < 5; i++) K.bubble(c, 572, 200 + i * 112, '', { size: 32, lines: { n: 1, w: 170 + (i * 53) % 150 }, barColor: 'rgba(91,58,41,0.3)', status: i === 4 ? 'Delivered' : null, statusSize: 0.6 });
+      if (t >= tap) K.bubble(c, 572, 200 + 5 * 112, '', { size: 32, lines: { n: 1, w: 120 }, barColor: 'rgba(91,58,41,0.3)', scale: E.outBack(prog(t, tap, tap + 0.3)) });
     }
+    // the input bar: her reply waiting until she taps send
+    c.fillStyle = '#FFFFFF'; M.rrect(c, 24, 1214, 470, 78, 39); c.fill();
+    c.strokeStyle = 'rgba(120,100,80,0.25)'; c.lineWidth = 2; M.rrect(c, 24, 1214, 470, 78, 39); c.stroke();
+    if (t < tap) { c.fillStyle = C.brown; c.font = M.font(30, 650, 'UI'); c.textAlign = 'left'; c.fillText(cold ? 'ok' : 'haha you are hopeless', 52, 1264); }
+    c.fillStyle = cold ? '#B7BCC4' : C.honey; c.beginPath(); c.arc(540, 1253, 36, 0, TAU); c.fill();
     screenUI(ctx, v, cam, sc, q, IMG.thumbsGlass);
   }
   return { v, cam };
 }
 shot(8, 52, 56, (ctx, u, t) => {
   const { v } = thumbsShot(ctx, u, t, false);
-  glow(ctx, ...v.map(980, 380), 420 * v.s, 'rgba(255,240,210,0.6)', 0.25, 'screen');   // the screen lights her hands
   bokeh(ctx, t, { n: 7, a: 0.07, seed: 18, size: 150 });
   const tap = wt(7, 3);
   const bloom = clamp((t - tap) / (TS(56) - tap));
@@ -387,6 +409,15 @@ shot(8, 52, 56, (ctx, u, t) => {
 });
 
 // ---------- S09 "I'll be here when you wake up / ... when you don't" (hero clip: he breathes in his sleep)
+function watchTexts(ctx, v, t, la, lb, at, gl, a) {
+  const [x, y] = v.map(...at);
+  const bob = Math.sin(t * 1.1) * 6;
+  const A = "I'll be here when you wake up", Bs = "I'll be here when you don't";
+  const na = typed(A, la, 0, t), nb = typed(Bs, lb, 0, t);
+  glow(ctx, x - 160, y + bob - 40, 300, 'rgba(255,214,140,0.6)', gl * 0.3, 'screen');
+  if (na > 0 || t > wt(la, 0) - 0.3) bubble(ctx, x, y + bob - (nb > 0 ? 34 * 2.05 : 0), A.slice(0, na), { size: 34, dots: na === 0, t, glow: gl, alpha: a, minW: 34 * 2.9, full: A });
+  if (nb > 0) bubble(ctx, x, y + bob, Bs.slice(0, nb), { size: 34, glow: gl, alpha: a, minW: 34 * 2.9, full: Bs });
+}
 function watchBubble(ctx, v, t, o = {}) {
   const [x, y] = v.map(...(o.at || PTS.hisNightLight || [1240, 470]));
   const bob = Math.sin(t * 1.1) * 8;
@@ -405,7 +436,7 @@ shot(9, 56, 66, (ctx, u, t) => {
   glow(ctx, bx0, by0, 700 * v.s, 'rgba(255,210,140,0.6)', 0.25, 'screen');
   const dont = wt(9, 4);
   const pulse = Math.exp(-(((t - dont - 0.2) / 0.8) ** 2));
-  watchBubble(ctx, v, t, { glow: 0.9 + pulse * 0.9 });
+  watchTexts(ctx, v, t, 8, 9, PTS.hisNightLight || [1240, 470], 0.9 + pulse * 0.9, 1);
   motes(ctx, t, { n: 40, a: 0.5, seed: 29, size: 9, color: '255,236,200', box: [W * 0.2, 0, W * 0.8, H * 0.6] });
 });
 
@@ -629,7 +660,7 @@ shot(20, 135.5, 138.5, (ctx, u, t) => {
 });
 shot(21, 138.5, 147, (ctx, u, t) => {
   const { v } = coldPlate(ctx, u, t, 138.5, 147, 'hisgrey', 'hisGrey', 21, { z0: 1.0, z1: 1.06 });
-  watchBubble(ctx, v, t, { at: PTS.hisPhone || [470, 455], glow: 0.5, a: 0.85, still: true });
+  watchTexts(ctx, v, t, 24, 25, [760, 380], 0.5, 0.85);
   shafts(ctx, t, ...v.map(760, 60), { a: 0.05, angle: 1.95, width: 160, color: '210,220,235', seed: 21 });
 });
 shot(22, 147, 153.5, (ctx, u, t) => {
@@ -747,7 +778,7 @@ function settingsScreen(c, w, h, t) {
 }
 shot(32, 219, 228, (ctx, u, t) => {
   const p = prog(u, 219, 228);
-  const scam = withLife({ cx: 0.5, cy: 0.5, z: dolly(E.inOutSine(p), 1.02, 1.07) }, t, 32, 0.5);
+  const scam = withLife({ cx: 0.5, cy: PORT ? 0.5 : 0.455, z: dolly(E.inOutSine(p), 1.02, 1.06) }, t, 32, 0.5);
   const v = plate(ctx, IMG.settings, scam);
   const q = PTS.settingsScreen;
   if (q) {
@@ -875,6 +906,72 @@ shot(39, 273.5, 400, (ctx, u, t) => {
   }
 });
 
+// ---------------------------------------------------------------- lyrics: every line, in the material of its scene
+// [line, shot, style, x, y, opts]   x/y = frame fractions (o.p9 = [x, y] for 9:16). Lines 0-3, 8-9, 24-25 and 52 live
+// in their shots as her texts (chat bubbles); 19 and 21 also keep their bubbles; 38's "good morning" is the bubble.
+const LYR = [
+  [4, 5, 'light', 0.21, 0.37, { breaks: [5], size: 50 }],
+  [5, 6, 'light', 0.05, 0.80, { breaks: [7], size: 48 }],
+  [6, 7, 'ink', 0.05, 0.14, { size: 54 }],
+  [7, 8, 'ink', 0.05, 0.42, { size: 54 }],
+  [10, 10, 'note', 0.06, 0.30, { rot: -0.04, from: [0.56, 0.12], size: 48 }],
+  [11, 10, 'note', 0.11, 0.52, { rot: 0.05, from: [0.56, 0.12], size: 48 }],
+  [12, 11, 'light', 0.04, 0.92, { size: 48 }],
+  [13, 12, 'light', 0.05, 0.60, { breaks: [5], size: 52 }],
+  [14, 13, 'cloud', 0.17, 0.13, { breaks: [3], size: 54, align: 'center' }],
+  [15, 14, 'light', 0.5, 0.16, { size: 56, align: 'center', rise: 6 }],
+  [16, 15, 'fog', 0.785, 0.12, { breaks: [3, 6, 8], size: 40, out: 71.0, exit: 0.3 }],
+  [17, 15, 'fog', 0.785, 0.12, { breaks: [3, 6, 9, 12], size: 40 }],
+  [18, 16, 'stars', 0.05, 0.12, { breaks: [7], size: 50, outNext: true }],
+  [19, 16, 'stars', 0.05, 0.29, { breaks: [7], size: 50 }],
+  [20, 17, 'rain', 0.5, 0.12, { breaks: [8], size: 52, align: 'center' }],
+  [21, 18, 'fog', 0.785, 0.12, { breaks: [2, 5, 8], size: 40 }],
+  [22, 19, 'inkc', 0.05, 0.14, { size: 54 }],
+  [23, 20, 'inkc', 0.05, 0.42, { size: 54 }],
+  [26, 22, 'notec', 0.60, 0.26, { rot: 0.04, from: [0.42, 0.40], size: 46 }],
+  [27, 22, 'notec', 0.64, 0.46, { rot: -0.03, from: [0.42, 0.40], size: 46 }],
+  [28, 23, 'fog', 0.05, 0.14, { size: 50 }],
+  [29, 24, 'lightc', 0.05, 0.60, { breaks: [5], size: 52 }],
+  [30, 25, 'snow', 0.5, 0.14, { size: 54, align: 'center', outNext: true }],
+  [31, 25, 'snow', 0.5, 0.25, { size: 58, align: 'center' }],
+  [32, 26, 'white', 0.5, 0.85, { size: 52, align: 'center', p9: [0.5, 0.83], outNext: true }],
+  [33, 26, 'white', 0.5, 0.94, { size: 52, align: 'center', p9: [0.5, 0.91] }],
+  [34, 27, 'glow', 0.5, 0.84, { size: 52, align: 'center', p9: [0.5, 0.82], scrim: true, outNext: true }],
+  [35, 27, 'glow', 0.5, 0.93, { size: 52, align: 'center', p9: [0.5, 0.91], scrim: true, outNext: true }],
+  [36, 27, 'glow', 0.5, 0.84, { size: 52, align: 'center', p9: [0.5, 0.82], scrim: true, outNext: true }],
+  [37, 27, 'glow', 0.5, 0.93, { size: 52, align: 'center', p9: [0.5, 0.91], scrim: true, outNext: true }],
+  [38, 27, 'glow', 0.5, 0.84, { size: 52, align: 'center', p9: [0.5, 0.82], scrim: true, w1: 6, outNext: true }],
+  [39, 27, 'glow', 0.5, 0.93, { size: 52, align: 'center', p9: [0.5, 0.91], scrim: true }],
+  [40, 30, 'sun', 0.05, 0.13, { breaks: [4], size: 54, p9: [0.07, 0.78] }],
+  [41, 31, 'ink', 0.05, 0.34, { breaks: [4, 7], size: 50, p9: [0.07, 0.70] }],
+  [42, 32, 'ink', 0.04, 0.24, { breaks: [5, 8], size: 50, p9: [0.07, 0.07] }],
+  [43, 33, 'white', 0.05, 0.40, { breaks: [5, 8], size: 50, p9: [0.5, 0.885], align9: 'center' }],
+  [44, 34, 'sun', 0.05, 0.13, { size: 54, breaks9: [3], p9: [0.07, 0.40], out: 173.1 }],
+  [45, 34, 'sun', 0.05, 0.13, { size: 54, breaks9: [4], p9: [0.07, 0.40] }],
+  [46, 35, 'note', 0.55, 0.16, { rot: -0.035, from: [0.32, 0.42], size: 48, p9: [0.30, 0.14] }],
+  [47, 35, 'note', 0.58, 0.34, { rot: 0.04, from: [0.32, 0.42], size: 48, p9: [0.34, 0.26] }],
+  [48, 36, 'white', 0.05, 0.22, { breaks: [5], size: 52, p9: [0.07, 0.10], outNext: true }],
+  [49, 36, 'white', 0.05, 0.42, { breaks: [4], size: 52, p9: [0.07, 0.24] }],
+  [50, 37, 'white', 0.5, 0.28, { size: 56, align: 'center', rise: 14, over: { fill: '#8A6A4F', halo: 'rgba(255,250,240,0.95)' } }],
+  [51, 37, 'stars', 0.5, 0.20, { size: 62, align: 'center', out: 195.7 }],
+];
+const shotRange = (n) => { const i = SHOTS.findIndex((s) => s.n === n); return [TS(SHOTS[i].a), TS(SHOTS[i + 1] ? SHOTS[i + 1].a : 400)]; };
+function drawLyrics(ctx, t) {
+  for (let i = 0; i < LYR.length; i++) {
+    const [li, sn, style, x, y, o] = LYR[i];
+    const [a, b] = shotRange(sn);
+    if (t < a || t >= b) continue;
+    const p9 = PORT && o.p9;
+    const next = LYR[i + 1];
+    const end = LY.lines[li].words[LY.lines[li].words.length - 1].t1;
+    const out = o.out ?? (o.outNext && next ? Math.max(end + 0.25, LY.lines[next[0]].words[0].t0 + 0.3) : undefined);
+    lyric(ctx, t, li, { style, x: (p9 ? o.p9[0] : x) * W, y: (p9 ? o.p9[1] : y) * H, size: o.size && PORT ? o.size * 1.08 : o.size,
+      breaks: PORT && o.breaks9 ? o.breaks9 : o.breaks, align: PORT && o.align9 ? o.align9 : o.align, w0: o.w0, w1: o.w1, out, rise: o.rise, rot: o.rot,
+      exitDur: o.exit, scrim: o.scrim, over: o.over,
+      from: o.from && [(PORT && o.p9 ? o.from[0] * 0.8 : o.from[0]) * W, o.from[1] * H] });
+  }
+}
+
 // ---------------------------------------------------------------- the film
 const HITS = SHOTS.map((s) => [s.a, `S${String(s.n).padStart(2, '0')}`, 'tick']);
 function shotAt(u) {
@@ -884,7 +981,7 @@ function shotAt(u) {
 }
 
 M.film({
-  fonts: [M.font(40, 650, 'UI'), M.font(64, 400, 'Display')],
+  fonts: [M.font(40, 650, 'UI'), M.font(64, 400, 'Display'), M.font(52, 500, 'Display'), M.font(52, 450, 'Display')],
   images: IMAGES,
   hits: HITS,
   // motion blur only where things move fast: the push through the glass, the city flight
@@ -895,13 +992,14 @@ M.film({
     Object.defineProperty(window, 'seek', { configurable: true, set(fn) { inner = fn; },
       get() { return async (t) => { await B.prefetch(t + 0.5 / 60); inner(t); }; } });
     LY = await fetch('lyrics.json').then((r) => r.json());
+    setLyrics(LY);
     PTS = await fetch('assets/points.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
     K.initGrain();
     await B.init({ IMG, LY, PTS });
   },
   draw(ctx, u, t) {
     const s = shotAt(u);
-    try { s.fn(ctx, u, t); } catch (e) { console.error(`S${s.n} t=${t.toFixed(3)}: ${e.stack}`); throw e; }
+    try { s.fn(ctx, u, t); drawLyrics(ctx, t); } catch (e) { console.error(`S${s.n} t=${t.toFixed(3)}: ${e.stack}`); throw e; }
   },
   post(ctx, u, t) {
     const in3d = u >= 180.5 && u < 204;

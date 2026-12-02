@@ -1715,6 +1715,48 @@
    "secs": 70.5,
    "note": "v3 bridge plate",
    "file": "assets/gen/archive_b.png"
+  },
+  {
+   "tag": "her_phone_pov_a",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "First-person point of view, the same viewpoint as image 1: we look down at a phone held upright in front of us with its SCREEN FACING THE VIEWER, a plain glowing white screen with a thin dark bezel and no interface, filling the middle of the frame. these are the young woman's hands from image 2: slender hands, the oatmeal knit cardigan sleeves pulled over her wrists, a thin silver ring on her right ring finger, the phone in a pale butter-yellow case. No red bracelet. She holds it in both hands: both thumbs rest lightly on the lower part of the screen, all other fingers are behind the phone and hidden. Warm golden dawn light, her cosy room softly out of focus behind. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette. No text.",
+    "images": [
+     "assets/gen/settings_pov.png",
+     "assets/gen/her_thumbs_phone_v2.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "d291f809-3841-4667-9820-0dfab72b14cd-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/cdc039dc8ed84459a2d1a7d7518ce508/result.jpeg",
+   "cost": 0.027,
+   "created": 1796250680.316415,
+   "secs": 37.8,
+   "note": "v4: her texting from her own point of view (screen facing the viewer)",
+   "file": "assets/gen/her_phone_pov_a.png"
+  },
+  {
+   "tag": "her_phone_pov_b",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Point of view shot, looking down over her own hands as in image 1: a smartphone held upright, the front screen facing the camera, plain white glowing screen, thin black bezel, nothing on it. these are the young woman's hands from image 2: slender hands, the oatmeal knit cardigan sleeves pulled over her wrists, a thin silver ring on her right ring finger, the phone in a pale butter-yellow case. No red bracelet. Her left hand cradles the phone from behind, her right thumb hovers just above the bottom of the screen ready to tap; we never see the back of the phone. Soft golden morning light from a window, a pale blurred room behind. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette. No text.",
+    "images": [
+     "assets/gen/settings_pov.png",
+     "assets/gen/her_thumbs_phone_v2.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "91bd4933-1f18-41c6-b90b-6cf35ed76b72-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/30a9df96749c48c4b87f6ac192c3b2f6/result.jpeg",
+   "cost": 0.027,
+   "created": 1796250683.7751067,
+   "secs": 41.3,
+   "note": "v4: her texting from her own point of view (screen facing the viewer)",
+   "file": "assets/gen/her_phone_pov_b.png"
   }
  ]
 }
