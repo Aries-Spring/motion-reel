@@ -76,3 +76,6 @@ Depth and motion:
 - Typing_v2_short_9x16.mp4: 1080x1920, 90.8 s, audio sample-aligned to the song at 123.72 s (0 samples).
 - Flash scan of both: no black or dark flash frames; the remaining flags are fast motion (the glass push, the
   hospital tilt, rising letters) and cuts.
+- Playback: the first v2 film carried the MP3 stream-copied into MP4 (bit-exact, valid, accepted by YouTube), but many
+  players (Apple's included) play MP3-in-MP4 silently. Re-delivered as Typing_v2_1080p60_aac.mp4: same picture, AAC
+  320 kbps from the source MP3, 0 samples offset at 2, 100 and 199.5 s.

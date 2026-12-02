@@ -2,7 +2,7 @@
 # v2 delivery. Run from films/:  bash typing/tools/finalize_v2.sh
 #  1. re-render the two ranges fixed after the full render (the push into the sun, the hospital tilt with blur)
 #  2. splice them into the 16:9 master and encode one file under the 400 MiB transfer limit (two-pass 13.5 Mbps),
-#     the supplied MP3 stream-copied (bit-exact)
+#     audio AAC 320k from the supplied MP3 (MP3-in-MP4 is valid but many players, Apple's included, play it silent)
 #  3. mux the 9:16 short with the song from the bridge downbeat (AAC 320k: a sample-accurate cut)
 #  4. verify: audio packets, durations, a flash scan of both deliverables
 set -euo pipefail
@@ -19,7 +19,7 @@ P1=$(ls -t $OUT/range_7.4667-12.8167.mp4 | head -1); P2=$(ls -t $OUT/range_125.6
 FILTER="[0:v]split=3[m0][m1][m2];[m0]trim=end_frame=448,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[m1]trim=start_frame=769:end_frame=7536,setpts=PTS-STARTPTS[c];[2:v]setpts=PTS-STARTPTS[d];[m2]trim=start_frame=7662,setpts=PTS-STARTPTS[e];[a][b][c][d][e]concat=n=5:v=1:a=0,format=yuv420p[v]"
 ENC="-c:v libx264 -preset medium -b:v 13.5M -maxrate 20M -bufsize 27M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv"
 ffmpeg -v error -y -i $OUT/video_16x9.mp4 -i "$P1" -i "$P2" -filter_complex "$FILTER" -map "[v]" $ENC -pass 1 -passlogfile $P -an -f mp4 /dev/null
-ffmpeg -v error -y -i $OUT/video_16x9.mp4 -i "$P1" -i "$P2" -i $SRC -filter_complex "$FILTER" -map "[v]" -map 3:a:0 $ENC -pass 2 -passlogfile $P -c:a copy -movflags +faststart $OUT/Typing_v2_1080p60.mp4
+ffmpeg -v error -y -i $OUT/video_16x9.mp4 -i "$P1" -i "$P2" -i $SRC -filter_complex "$FILTER" -map "[v]" -map 3:a:0 $ENC -pass 2 -passlogfile $P -c:a aac -b:a 320k -movflags +faststart $OUT/Typing_v2_1080p60.mp4
 echo "-> $OUT/Typing_v2_1080p60.mp4"
 
 ffmpeg -v error -y -i $OUT/video_9x16_short.mp4 -ss 123.72 -i $SRC -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -movflags +faststart $OUT/Typing_v2_short_9x16.mp4
