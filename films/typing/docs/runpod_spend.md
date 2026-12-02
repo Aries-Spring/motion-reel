@@ -21,5 +21,6 @@ Stop rule: if projected spend reaches 80 % of the budget ($7.27), stop and ask b
 | 2026-12-02 06:48 | batch 12_i2v_sunshower.json: 1 jobs (wan-2-2-i2v-720) | $0.3000 | $6.9617 | $6.5537 | $0.3000 reported; balance moved $0.4080 |
 | 2026-12-02 08:10 | final audit: no pods, no serverless workers of ours running, spend/hr $0; all compositing, 3-D and both renders done locally | - | - | $6.2537 | - |
 | 2026-12-02 16:04 | batch 13_v2_motion.json: 11 jobs (seedream-v4-edit, wan-2-2-i2v-720) | $3.0270 | $6.2537 | $5.0267 | $3.0270 reported; balance moved $1.2270 |
+| 2026-12-02 19:56 | batch 14_v3_fixes.json: 7 jobs (seedream-v4-edit, seedream-v4-t2i) | $0.1890 | $3.2267 | $3.2267 | $0.1890 reported; balance moved $0.0000 |
 
-Running total spent: $5.8670 of $9.09 budget (usable before floor: $8.09; 80 % stop line: $7.27)
+Running total spent: $6.0560 of $9.09 budget (usable before floor: $8.09; 80 % stop line: $7.27)

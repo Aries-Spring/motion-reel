@@ -5,6 +5,7 @@
 import * as M from '../lib/motion.js';
 import * as K from '../lib/kit.js';
 import * as G from '../lib/gl.js';
+import * as D from '../lib/depth.js';
 import { LAYERS } from '../lib/depth.js';
 
 const { THREE } = G;
@@ -53,30 +54,11 @@ function bubbleTexture(str, o = {}) {
   K.bubble(cv.getContext('2d'), o.me === false ? 24 : 1000, 220, str, { size: 64, ...o });
   return tex(cv);
 }
-// the rack front: a dark panel of tiny LEDs, mostly cold white, a few of her yellow
-function rackTexture() {
-  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 1024;
-  const c = cv.getContext('2d'); const r = mulberry32(77);
-  c.fillStyle = '#05080d'; c.fillRect(0, 0, 256, 1024);
-  for (let y = 0; y < 1024; y += 32) {
-    c.fillStyle = '#0b1119'; c.fillRect(10, y + 3, 236, 26);
-    c.strokeStyle = '#18222e'; c.lineWidth = 1; c.strokeRect(10.5, y + 3.5, 235, 25);
-    for (let x = 22; x < 236; x += 14) {
-      if (r() < 0.45) continue;
-      const warm = r() < 0.1;
-      c.fillStyle = warm ? 'rgba(255,205,120,1)' : `rgba(${150 + r() * 60},${210 + r() * 40},255,${0.5 + r() * 0.5})`;
-      c.fillRect(x, y + 13, 5, 4);
-    }
-  }
-  const t = tex(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  return t;
-}
-
 // ---------------------------------------------------------------- the letter figure (points, glyph sprites, real depth)
 const VS = `
 attribute float glyph; attribute float seed; attribute vec3 col; attribute vec3 scatter;
 uniform float uTime, uSize, uAssemble, uBreathe, uAlpha, uRise;
-varying vec3 vCol; varying float vGlyph; varying float vA;
+varying vec3 vCol; varying float vGlyph; varying float vA; varying float vPS;
 void main() {
   float k = clamp((uAssemble - seed * 0.55) / 0.45, 0.0, 1.0);
   k = k * k * (3.0 - 2.0 * k);
@@ -88,15 +70,19 @@ void main() {
   float near = clamp(-mv.z / 30.0, 0.35, 1.0);
   gl_PointSize = uSize * (0.7 + 0.7 * fract(seed * 7.13)) * (300.0 / max(1.0, -mv.z));
   gl_Position = projectionMatrix * mv;
+  vPS = gl_PointSize;
   vCol = col; vGlyph = glyph; vA = uAlpha * (0.3 + 0.7 * k) * near;
 }`;
 const FS = `
 uniform sampler2D atlas; uniform vec2 grid;
-varying vec3 vCol; varying float vGlyph; varying float vA;
+varying vec3 vCol; varying float vGlyph; varying float vA; varying float vPS;
 void main() {
   vec2 cell = vec2(mod(vGlyph, grid.x), floor(vGlyph / grid.x));
   vec2 uv = vec2((cell.x + gl_PointCoord.x) / grid.x, 1.0 - (cell.y + gl_PointCoord.y) / grid.y);
-  float a = texture2D(atlas, uv).a;
+  float glyphA = texture2D(atlas, uv).a;
+  // a letter too small to read becomes a soft warm point of light; up close it is a letter
+  float disc = 1.0 - smoothstep(0.15, 0.5, length(gl_PointCoord - 0.5));
+  float a = mix(disc * 0.9, glyphA, clamp((vPS - 5.0) / 9.0, 0.0, 1.0));
   if (a < 0.08) discard;
   gl_FragColor = vec4(vCol, a * vA);
 }`;
@@ -140,61 +126,11 @@ function wordSprite(str) {
   return s;
 }
 
-// ---------------------------------------------------------------- the cathedral
-function cathedral(scene) {
-  const N = 2 * 22;
-  const front = rackTexture();
-  const rackM = new THREE.MeshStandardMaterial({ color: 0x0b1018, metalness: 0.75, roughness: 0.4, envMapIntensity: 0.5,
-    emissive: 0xffffff, emissiveMap: front, emissiveIntensity: 1.3, map: front });
-  const racks = new THREE.InstancedMesh(new THREE.BoxGeometry(5, 46, 4), rackM, N);
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1);
-  let n = 0;
-  for (let k = 0; k < 22; k++) for (const side of [-1, 1]) {
-    const z = 40 - k * 17, x = side * 40;
-    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), side * Math.PI / 2);   // LED faces turn to the nave
-    m.compose(new THREE.Vector3(x, 23, z), q, sc); racks.setMatrixAt(n++, m);
-  }
-  scene.add(racks);
-  // ribs: pointed arches as glowing tubes (no aliased one-pixel lines)
-  const ribM = new THREE.MeshBasicMaterial({ color: 0x3fb6e0, transparent: true, opacity: 0.55 });
-  for (let k = 0; k < 22; k++) {
-    const z = 40 - k * 17, pts = [];
-    for (let i = 0; i <= 24; i++) {
-      const s = i / 24, side = s < 0.5 ? -1 : 1, qq = s < 0.5 ? s * 2 : (1 - s) * 2;
-      pts.push(new THREE.Vector3(side * 40 * (1 - Math.sin(qq * Math.PI / 2) ** 1.4), 46 + Math.sin(qq * Math.PI / 2) * 78, z));
-    }
-    scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.22, 5, false), ribM));
-  }
-  // the spine of the vault
-  const spine = [];
-  for (let k = 0; k < 22; k++) spine.push(new THREE.Vector3(0, 124, 40 - k * 17));
-  scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(spine), 64, 0.3, 5, false), ribM));
-  // a dark, glossy floor and a faint grid
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 600), new THREE.MeshStandardMaterial({ color: 0x04070b, metalness: 0.9, roughness: 0.28, envMapIntensity: 0.6 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.z = -150; scene.add(floor);
-  const lines = [];
-  for (let i = -10; i <= 10; i++) lines.push(i * 8, 0.05, 60, i * 8, 0.05, -380);
-  for (let k = 0; k < 56; k++) { const z = 60 - k * 8; lines.push(-80, 0.05, z, 80, 0.05, z); }
-  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lines, 3));
-  scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x2a8fb8, transparent: true, opacity: 0.14 })));
-  // clerestory light: tall soft shafts falling into the nave
-  const shaftM = [];
-  for (let k = 0; k < 7; k++) {
-    const mat = new THREE.MeshBasicMaterial({ color: 0x9fdcff, transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-    const cone = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 11, 130, 18, 1, true), mat);
-    cone.position.set((k % 2 ? 1 : -1) * 14, 62, 20 - k * 38); cone.rotation.z = (k % 2 ? -1 : 1) * 0.18;
-    scene.add(cone); shaftM.push(mat);
-  }
-  // data motes drifting in the air
-  const mp = [], r = mulberry32(5);
-  for (let i = 0; i < 2600; i++) mp.push((r() - 0.5) * 80, r() * 120, 50 - r() * 380);
-  const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(mp, 3));
-  const motes = new THREE.Points(mg, new THREE.PointsMaterial({ color: 0x9fe3ff, size: 0.35, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
-  scene.add(motes);
-  return { racks, front, shaftM, motes };
-}
-
-// ---------------------------------------------------------------- init
+// ---------------------------------------------------------------- v3: the archive is painted; only the machine is 3-D
+// The world of the bridge is a hand-painted plate (an endless archive of glowing jars, the same watercolour as her room),
+// split into multiplane layers. In front of it, in three.js: her room as cards, his message, her sentences and her body
+// built from letters. The 3-D renders transparent, without CG bloom; its glow comes from soft 2-D blooms so it sits in
+// the painting's light. One frontal camera down the aisle (C1 spline), and the plate answers it with a gentle dolly.
 export async function init({ IMG, LY, PTS }) {
   PT = PTS || {};
   await initClips();
@@ -202,15 +138,10 @@ export async function init({ IMG, LY, PTS }) {
   if (!IMG.roomWide) return;
   await G.initGL({ exposure: 1.0 });
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x04060a);
-  scene.fog = new THREE.FogExp2(0x04060a, 0.006);
-  scene.environment = G.ENV;
   const cam = G.camera(FORMAT.portrait ? 52 : 35, 0.1, 900);
-  const cat = cathedral(scene);
-
-  // her room: the multiplane layers of shot 5, as cards. Seen from the start pose they rebuild the 2-D frame exactly.
+  // her room: the multiplane layers of shot 5, as cards. From the start pose they rebuild the 2-D frame exactly.
   const DIO = new THREE.Vector3(0, 40, -36);
-  const D0 = (4.5 / Math.tan((35 * Math.PI / 180) / 2));          // distance at which a 16x9 card fills a 35-degree frame
+  const D0 = (4.5 / Math.tan((35 * Math.PI / 180) / 2));
   const dio = new THREE.Group(); dio.position.copy(DIO); scene.add(dio);
   const cards = [];
   const meta = LAYERS.roomwide;
@@ -218,69 +149,72 @@ export async function init({ IMG, LY, PTS }) {
   srcs.forEach((img, i) => {
     if (!img) return;
     const t = new THREE.Texture(img); t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace;
-    const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, fog: false, depthWrite: i === 0, alphaTest: i ? 0.02 : 0, color: new THREE.Color(0.54, 0.54, 0.54) });
+    const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false, depthWrite: i === 0, alphaTest: i ? 0.02 : 0 });
     const card = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), mat);
-    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(16, 9)), new THREE.LineBasicMaterial({ color: 0x8fdcff, transparent: true, opacity: 0, fog: false }));
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(16, 9)), new THREE.LineBasicMaterial({ color: 0xffe2b0, transparent: true, opacity: 0 }));
     card.add(edge);
     dio.add(card);
     cards.push({ card, mat, edge, i });
   });
-  // his message
-  const his = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.1), new THREE.MeshBasicMaterial({ map: bubbleTexture('', { me: false, lines: { n: 2, w: 64 * 6 }, fill: '#D9D6D2', barColor: 'rgba(70,70,80,0.4)' }), transparent: true, toneMapped: false, depthWrite: false, fog: false, color: new THREE.Color(0.62, 0.62, 0.64) }));
-  const hisGlow = new THREE.Sprite(glowSprite('235,238,245')); hisGlow.scale.set(4.2, 2.2, 1);
-  scene.add(his, hisGlow);
-  // her: thousands of glowing letters with depth
+  const his = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.1), new THREE.MeshBasicMaterial({ map: bubbleTexture('', { me: false, lines: { n: 2, w: 64 * 6 }, fill: '#D9D6D2', barColor: 'rgba(70,70,80,0.4)' }), transparent: true, toneMapped: false, depthWrite: false, color: new THREE.Color(0.8, 0.8, 0.82) }));
+  scene.add(his);
+  // her: letters with depth, in her own warm colours
   const at = atlas();
   let px, dp;
   try { px = await pixels('assets/prep/figure_front.png', 440); } catch { px = { w: 2, h: 2, d: new Uint8ClampedArray(16), s: 1 }; }
   try { dp = await pixels('assets/prep/figure_depth.png', 220); } catch { dp = null; }
   const geo = figurePoints(px, dp, at, { height: 64, step: 3 });
-  const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending,
-    uniforms: { atlas: { value: new THREE.CanvasTexture(at.cv) }, grid: { value: new THREE.Vector2(at.cols, at.rows) }, uTime: { value: 0 }, uSize: { value: 1.45 },
+  const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { atlas: { value: new THREE.CanvasTexture(at.cv) }, grid: { value: new THREE.Vector2(at.cols, at.rows) }, uTime: { value: 0 }, uSize: { value: 1.6 },
       uAssemble: { value: 0 }, uBreathe: { value: 0.12 }, uAlpha: { value: 1 }, uRise: { value: 0 } } });
   const her = new THREE.Points(geo, mat); her.position.set(0, -6, -50); scene.add(her);
-  // her sentences, orbiting before they become her
   const words = [];
   const rw = mulberry32(12);
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 16; i++) {
     const s = wordSprite(LINES[i % LINES.length]);
-    s.userData = { a: rw() * TAU, r: 18 + rw() * 26, y: 8 + rw() * 60, sp: (rw() < 0.5 ? -1 : 1) * (0.08 + rw() * 0.1), d: rw() };
+    s.userData = { a: rw() * TAU, r: 20 + rw() * 24, y: 10 + rw() * 52, sp: (rw() < 0.5 ? -1 : 1) * (0.07 + rw() * 0.08), d: rw() };
     scene.add(s); words.push(s);
   }
+  // warm dust drifting in the aisle
+  const dpos = [], r = mulberry32(5);
+  for (let i = 0; i < 700; i++) dpos.push((r() - 0.5) * 70, r() * 90, 30 - r() * 160);
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(dpos, 3));
+  const dcv = document.createElement('canvas'); dcv.width = dcv.height = 64;
+  const dcx = dcv.getContext('2d'), dgr = dcx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  dgr.addColorStop(0, 'rgba(255,255,255,1)'); dgr.addColorStop(0.4, 'rgba(255,255,255,0.5)'); dgr.addColorStop(1, 'rgba(255,255,255,0)');
+  dcx.fillStyle = dgr; dcx.fillRect(0, 0, 64, 64);
+  const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffe7b8, size: 0.32, map: new THREE.CanvasTexture(dcv), transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(dust);
   const gm = new THREE.Object3D(); scene.add(gm);
-  const gmGlow = new THREE.Sprite(glowSprite('255,214,140')); gmGlow.scale.set(18, 8, 1); scene.add(gmGlow);
-  const star = new THREE.Sprite(glowSprite('230,240,255')); star.scale.set(14, 14, 1); star.position.set(0, 175, -70); scene.add(star);
-  scene.add(new THREE.HemisphereLight(0x6fb8d8, 0x04060a, 0.55));
-  const key = new THREE.PointLight(0xffd9a0, 900, 200, 2); key.position.set(0, 50, -20); scene.add(key);
-  S = { scene, camera: cam, bloom: 0.85, bloomThreshold: 0.55, bloomRadius: 0.55, cards, his, hisGlow, mat, gm, gmGlow, star, words, cat, DIO, D0 };
+  S = { scene, camera: cam, cards, his, mat, gm, words, dust, DIO, D0, IMG };
   S.update = (t) => updateBridge(t);
 }
 
-// ---------------------------------------------------------------- the camera: one C1 spline through the bridge
-// keys: [t, position, target]. Positions are absolute; the diorama sits at (0, 40, -36).
+// camera keys [t, position, target], frontal, down the aisle. The diorama sits at (0, 40, -36), she at z -50.
 function keys() {
   const P = FORMAT.portrait, d0 = S.D0 * (P ? 1.08 : 1);
-  const X = (x) => (P ? x * 0.45 : x);
   const ks = [
     [129.8, [0, 40, -36 + d0], [0, 40, -36]],
     [131.6, [0, 40, -36 + d0 - 0.4], [0, 40, -36]],
-    [133.4, [3.5, 41, -36 + d0 + 5], [0, 40, -36]],
-    [135.4, [16, 44, 6], [0, 40, -38]],
-    [137.6, [34, 52, 52], [0, 36, -46]],
-    [139.8, [44, 58, 104], [0, 34, -52]],
-    [141.6, [46, 59, 118], [0, 34, -52]],
-    [143.8, [45, 59, 116], [0, 35, -52]],
-    [146.7, [6, 58, -8], [0, 56, -50]],
+    [133.4, [0.6, 40.4, -36 + d0 + 6], [0, 40, -36]],
+    [135.6, [2.0, 40, 12], [0, 37, -42]],
+    [138.2, [1.2, 37, 62], [0, 31, -48]],
+    [140.84, [0.2, 36, 96], [0, 29, -50]],
+    [143.8, [-0.4, 36, 92], [0, 29.5, -50]],
+    [146.7, [0, 46, -2], [0, 44, -50]],
   ];
-  // in 9:16 the first moments frame her side of the card (she sits at its right edge)
-  return ks.map(([t, p, l]) => { const o = P && t <= 133.4 ? 3.2 : 0; return [t, [X(p[0]) + o, p[1], p[2]], [l[0] + o, l[1], l[2]]]; });
+  // in 9:16 the taller frame needs less distance; the first moments frame her side of the card
+  return ks.map(([t, p, l]) => {
+    const o = P && t <= 133.4 ? 3.2 : 0;
+    const z = P && t > 133.4 ? -50 + (p[2] + 50) * 0.72 : p[2];
+    return [t, [p[0] + o, p[1], z], [l[0] + o, l[1], l[2]]];
+  });
 }
-// monotone cubic (Fritsch-Carlson) time -> key index, so the camera eases without ever stopping dead
 function timeToIndex(t, ts) {
   const n = ts.length;
   if (t <= ts[0]) return 0;
   if (t >= ts[n - 1]) return n - 1;
-  const ys = ts.map((_, i) => i), dx = [], m = [];
+  const dx = [], m = [];
   for (let i = 0; i < n - 1; i++) dx.push(ts[i + 1] - ts[i]);
   const sl = dx.map((d) => 1 / d);
   m.push(sl[0]);
@@ -289,7 +223,7 @@ function timeToIndex(t, ts) {
   let i = 0; while (t > ts[i + 1]) i++;
   const h = dx[i], s = (t - ts[i]) / h;
   const h00 = 2 * s ** 3 - 3 * s ** 2 + 1, h10 = s ** 3 - 2 * s ** 2 + s, h01 = -2 * s ** 3 + 3 * s ** 2, h11 = s ** 3 - s ** 2;
-  return h00 * ys[i] + h10 * h * m[i] + h01 * ys[i + 1] + h11 * h * m[i + 1];
+  return h00 * i + h10 * h * m[i] + h01 * (i + 1) + h11 * h * m[i + 1];
 }
 let CURVES = null;
 function camAt(t) {
@@ -299,7 +233,6 @@ function camAt(t) {
       p: new THREE.CatmullRomCurve3(ks.map((k) => new THREE.Vector3(...k[1])), false, 'centripetal'),
       l: new THREE.CatmullRomCurve3(ks.map((k) => new THREE.Vector3(...k[2])), false, 'centripetal') };
   }
-  // ease the time-warp itself so the first and last keys are approached softly
   const u = timeToIndex(t, ks.map((k) => k[0])) / (ks.length - 1);
   return [CURVES.p.getPoint(clamp(u)), CURVES.l.getPoint(clamp(u))];
 }
@@ -307,65 +240,88 @@ function camAt(t) {
 function updateBridge(t) {
   const [p, l] = camAt(t);
   S.camera.position.copy(p); S.camera.lookAt(l);
-  // the dark hides the machine until we pull back from the painting
-  S.scene.fog.density = lerp(0.12, 0.0058, E.inOutSine(prog(t, 132.8, 138.0)));
-  // the diorama: lit by his message, then its cards drift apart and their edges show: it was always flat
   const lit = E.inOutSine(prog(t, 132.0, 133.4));
   const apart = E.inOutSine(prog(t, 132.8, 137.2));
   const D0 = S.D0;
   S.cards.forEach(({ card, mat, edge, i }) => {
-    // each card sits at its own depth; scaled so that from the start pose all three rebuild the 2-D frame
-    const z = i * lerp(0.08, 2.6, apart);
+    const z = i * lerp(0.08, 2.4, apart);
     card.position.set(0, 0, z);
     card.scale.setScalar((D0 - z) / D0);
     mat.opacity = lit;
-    edge.material.opacity = apart * 0.65;
+    mat.color.setScalar(lerp(0.62, 0.9, apart));
+    edge.material.opacity = apart * 0.28;
   });
   const msg = clamp((t - 131.2) / 0.8);
-  S.his.position.set(FORMAT.portrait ? 0.4 : 1.0, 40.5, -36 + 2.6 * 2 + 1.8);
+  S.his.position.set(FORMAT.portrait ? 0.4 : 1.0, 40.5, -36 + 2.4 * 2 + 1.8);
   S.his.quaternion.copy(S.camera.quaternion);
-  S.his.material.opacity = msg; S.hisGlow.position.copy(S.his.position); S.hisGlow.material.opacity = 0;
-  // "They built me out of every word": the letters fly in along curls and become her
+  S.his.material.opacity = msg * (1 - 0.6 * prog(t, 137, 140));
   S.mat.uniforms.uTime.value = t;
   S.mat.uniforms.uAssemble.value = E.inOutSine(prog(t, 134.6, 139.6));
-  S.mat.uniforms.uAlpha.value = clamp((t - 134.3) * 1.4);
+  S.mat.uniforms.uAlpha.value = clamp((t - 134.3) * 1.4) * 0.82;
   S.mat.uniforms.uBreathe.value = 0.1 + 0.08 * Math.sin(t * 0.9);
-  // her sentences orbit, then fall into her
   const into = E.inOutSine(prog(t, 136.8, 139.8));
   S.words.forEach((s) => {
     const d = s.userData, a = d.a + t * d.sp;
     const x = Math.cos(a) * d.r, z = -50 + Math.sin(a) * d.r;
     s.position.set(lerp(x, 0, into), lerp(d.y, 30, into), lerp(z, -50, into));
-    s.material.opacity = clamp((t - 134.0 - d.d) * 1.2) * (1 - into);
+    const near = clamp((s.position.distanceTo(S.camera.position) - 14) / 14);   // never across the lens
+    s.material.opacity = clamp((t - 134.0 - d.d) * 1.2) * (1 - into) * 0.75 * near;
   });
-  // the machine: LEDs stream upward, the light shafts breathe
-  S.cat.front.offset.y = t * 0.035;
-  S.cat.shaftM.forEach((m, k) => { m.opacity = (0.02 + 0.014 * Math.sin(t * 0.7 + k)) * clamp((t - 134) / 3); });
-  S.cat.motes.position.y = Math.sin(t * 0.2) * 1.5;
-  // "good morning": formed beside her head, held, then rising to his light (drawn in 2-D at a readable size)
+  S.dust.material.opacity = 0.4 * clamp((t - 134) / 3);
+  S.dust.position.y = Math.sin(t * 0.2) * 1.2;
   const gm0 = 142.6;
   const rise = E.inOutSine(prog(t, gm0 + 1.4, 146.8));
   const form = E.outBack(prog(t, gm0, gm0 + 0.5));
   S.gm.position.set(lerp(13, 2, rise), lerp(54, 150, rise), lerp(-40, -66, rise));
   S.gmA = clamp(form) * (1 - prog(rise, 0.85, 1)); S.gmS = form * lerp(1, 0.55, rise);
-  S.gmGlow.position.copy(S.gm.position); S.gmGlow.material.opacity = clamp(form) * 0.35;
-  S.star.material.opacity = clamp((t - 138) / 2) * (0.6 + 0.4 * Math.sin(t * 3.1) ** 2);
+}
+
+// soft bloom in 2-D: the 3-D layer, downsampled twice and laid back over itself (screen): a glow, not a CG halo
+function softGlow(ctx, src, a = 0.6) {
+  const s1 = K.off('gl1', W / 4, H / 4), c1 = s1.getContext('2d');
+  const s2 = K.off('gl2', W / 12, H / 12), c2 = s2.getContext('2d');
+  c1.setTransform(1, 0, 0, 1, 0, 0); c1.globalAlpha = 1; c1.globalCompositeOperation = 'copy'; c1.imageSmoothingQuality = 'high';
+  c1.drawImage(src, 0, 0, s1.width, s1.height);
+  c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.globalCompositeOperation = 'copy'; c2.imageSmoothingQuality = 'high';
+  c2.drawImage(s1, 0, 0, s2.width, s2.height);
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.imageSmoothingQuality = 'high';
+  ctx.globalAlpha = a * 0.7; ctx.drawImage(s1, 0, 0, W, H);
+  ctx.globalAlpha = a; ctx.drawImage(s2, 0, 0, W, H);
+  ctx.restore();
 }
 
 export function drawBridge(ctx, t, u) {
-  if (!S) { K.glow(ctx, W / 2, H / 2, 400, 'rgba(200,220,255,0.5)', 0.3); return; }
-  G.renderSet(ctx, S, t, u, {});
+  M.fill(ctx, '#05070B');
+  if (!S) return;
+  S.update(t);
+  // the painted archive: revealed as we pull back from her room; it answers the 3-D camera with a gentle dolly
+  const reveal = E.inOutSine(prog(t, 133.6, 138.4));
+  if (reveal > 0) {
+    const cz = S.camera.position.z, dist = Math.max(8, cz + 50);
+    const z = clamp((146 / dist) ** 0.16, 1.0, 1.35);
+    const pcam = { cx: 0.5 - S.camera.position.x * 0.0015, cy: FORMAT.portrait ? 0.5 : 0.52 - (S.camera.position.y - 36) * 0.0018, z };
+    D.mpA(ctx, 'archive', D.withLife(pcam, t, 27, 0.6), S.IMG, reveal, { fallback: 'archive', par: 0.6 });
+    // the jars breathe
+    K.grade(ctx, { dark: (1 - reveal) * 0.6 + 0.08 });
+  }
+  // the 3-D layer, transparent, then a soft glow of itself
+  G.R.setClearColor(0x000000, 0);
+  G.R.render(S.scene, S.camera);
+  softGlow(ctx, G.R.domElement, 0.62);
+  ctx.drawImage(G.R.domElement, 0, 0);
   if (S.gmA > 0.01) {
     const p = S.gm.position.clone().project(S.camera);
     const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
     K.bubble(ctx, x + 150, y, 'Good morning, love', { size: 34 * Math.max(0.2, S.gmS), alpha: S.gmA, glow: 0.5 });
   }
+  D.bokeh(ctx, t, { n: 8, a: 0.06 * reveal, seed: 28, color: '255,214,150', size: 140, rise: 4 });
 }
+
 
 // ---------------------------------------------------------------- the final rise (2-D, matches shot 36's framing)
 async function initRise(IMG) {
   // in 16:9 she dissolves from the last frame of the reach clip; in 9:16 from the still
-  const src = FORMAT.portrait ? 'assets/prep/reach_cut.png' : 'assets/prep/reach_end_cut.png';
+  const src = 'assets/prep/cupped_cut.png';
   try {
     const px = await pixels(src, 520);
     const r = mulberry32(188);
@@ -373,9 +329,10 @@ async function initRise(IMG) {
     for (let y = 0; y < px.h; y += 3) for (let x = 0; x < px.w; x += 3) {
       const i = (y * px.w + x) * 4;
       if (px.d[i + 3] < 140) continue;
+      if (x / px.s < 700 || y / px.s > 1960) continue;     // her, not the bed: the room just fades to white
       pts.push({ x: (x + r() * 3) / px.s, y: (y + r() * 3) / px.s, c: [px.d[i], px.d[i + 1], px.d[i + 2]], s: r(), g: Math.floor(r() * 26), ph: r() * TAU, z: r() });
     }
-    RISE = { pts, img: FORMAT.portrait ? IMG.seatReach : IMG.reachEnd, cam: FORMAT.portrait ? { cx: 0.5, cy: 0.45, z: 1.08 } : { cx: 0.5, cy: 0.5, z: 1.08 } };
+    RISE = { pts, img: IMG.cupped, cam: { cx: 0.5, cy: 0.45, z: 1.08 } };
   } catch (e) { RISE = null; }
 }
 const RISE_CH = 'abcdefghijklmnopqrstuvwxyz';

@@ -32,7 +32,8 @@ const IMAGES = {
   jar: G + 'memory_jar.png', jarDusty: G + 'jar_dusty.png', jarWarm: G + 'jar_warm.png',
   jacket: G + 'memory_jacket.png', hook: G + 'door_hook_empty.png', sky: G + 'memory_sky.png',
   hisNight: G + 'his_room_night.png', nightClock: P + 'night_clock_patch.png', office: P + 'office.png', hospital: P + 'hospital.png',
-  sunshower: G + 'sunshower_away_sq.png', settings: G + 'his_hand_settings.png',
+  sunshower: G + 'sunshower_away_sq.png', settings: G + 'settings_pov.png', cupped: G + 'cupped_b.png',
+  toastPov: G + 'toast_pov.png', skyPov: G + 'sky_pov.png', archive: G + 'archive_b.png',
   thumbsGlass: P + 'thumbs_glass.png', settingsGlass: P + 'settings_glass.png',
   blinkSeat: P + 'blink_seat_patch.png', blinkClose: P + 'blink_closeup_patch.png',
   ...D.layerImages(LAYERS),
@@ -308,8 +309,25 @@ shot(6, 40, 48, (ctx, u, t) => {
 // ---------- S07 burned toast (memory, hero clip): it pops on "text me", the shutter on "first"
 shot(7, 48, 52, (ctx, u, t) => {
   const p = prog(u, 48, 52);
-  const cam = withLife({ cx: 0.5, cy: 0.5, z: dolly(p, 1.04, 1.09) }, t, 7);
-  if (!B.heroFrame(ctx, 'toast', t, 0, cam)) mp(ctx, 'toast', cam, IMG, { fallback: 'toast' });
+  const cam = withLife({ cx: 0.5, cy: 0.5, z: dolly(E.inOutSine(p), 1.04, 1.1), tx: lerp(0.012, -0.012, p) }, t, 7);
+  const v = mp(ctx, 'toastpov', cam, IMG, { fallback: 'toastPov', anchor: 0 });
+  // a thin curl of smoke off the burnt toast
+  const [sx, sy] = v.map(330, 240);
+  ctx.save(); ctx.strokeStyle = 'rgba(250,248,244,1)'; ctx.lineCap = 'round';
+  for (let i = 0; i < 4; i++) {
+    const q = ((t * 0.32 + i / 4) % 1);
+    ctx.globalAlpha = 0.32 * Math.sin(q * Math.PI);
+    ctx.lineWidth = (3 + 7 * q) * v.s * 1.4;
+    ctx.beginPath();
+    for (let k = 0; k <= 14; k++) {
+      const s = k / 14, yy = sy - (q * 260 + s * 90) * v.s;
+      const xx = sx + Math.sin(s * 4 + q * 5 + i * 1.7 + t * 0.6) * 16 * v.s * (0.4 + q);
+      if (k === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+  shafts(ctx, t, ...v.map(560, 0), { a: 0.08, angle: 1.9, width: 150, seed: 7 });
   grade(ctx, { lift: 0.08, liftColor: '#FFE9C8' });
   leak(ctx, t, 0.18, 7);
   memoryEdges(ctx, 0.9);
@@ -407,8 +425,9 @@ shot(10, 66, 73, (ctx, u, t) => {
 // ---------- S11 the brown jacket (memory, hero clip)
 shot(11, 73, 77.5, (ctx, u, t) => {
   const p = prog(u, 73, 77.5);
-  const jcam = withLife({ cx: 0.5, cy: 0.5, z: dolly(p, 1.02, 1.05) }, t, 11);
-  if (PORT || !B.heroFrame(ctx, 'jacket', t, 0, jcam)) plate(ctx, IMG.jacket, jcam);
+  const jcam = withLife({ cx: 0.5, cy: 0.5, z: dolly(E.inOutSine(p), 1.03, 1.07), tx: lerp(-0.012, 0.012, p) }, t, 11);
+  const v = mp(ctx, 'jacket', jcam, IMG, { fallback: 'jacket', anchor: 0 });
+  rainDepth(ctx, t, { n: 160, a: 0.22, angle: 0.06, clip: (c) => { const a = v.map(560, 40), b = v.map(1120, 1000); c.rect(a[0], a[1], b[0] - a[0], b[1] - a[1]); } });
   leak(ctx, t, 0.16, 11);
   memoryEdges(ctx, 0.85);
 });
@@ -435,7 +454,7 @@ shot(12, 77.5, 82, (ctx, u, t) => {
 shot(13, 82, 85, (ctx, u, t) => {
   const p = E.inOutSine(prog(u, 82, 85));
   const cam = withLife({ cx: 0.5, cy: lerp(0.62, 0.45, p), z: 1.12, ty: lerp(0.02, -0.02, p) }, t, 13);
-  mp(ctx, 'sky', cam, IMG, { fallback: 'sky' });
+  mp(ctx, 'skypov', cam, IMG, { fallback: 'skyPov' });
   const sh = Math.exp(-(((t - TS(84.2)) / 0.05) ** 2));
   grade(ctx, { lift: 0.06 + sh * 0.3, liftColor: '#FFF6E0' });
   leak(ctx, t, 0.12, 13);
@@ -782,9 +801,7 @@ shot(35, 245.5, 254, (ctx, u, t) => {
 shot(36, 254, 263, (ctx, u, t) => {
   const p = prog(u, 254, 263);
   const cam = withLife({ cx: 0.5, cy: 0.45, z: dolly(E.inOutSine(p), 1.0, 1.08) }, t, 36, 0.6);
-  const hero = !PORT && B.heroFrame(ctx, 'reach', t, 0, { ...cam, cy: 0.5 });
-  if (!hero) mp(ctx, 'reach', cam, IMG, { fallback: 'seatReach' });
-  const v = view(IMG.seatReach, cam);
+  const v = mp(ctx, 'cupped', cam, IMG, { fallback: 'cupped', anchor: 0 });
   const wv = E.inOutSine(prog(u, 254, 268));
   const g = ctx.createRadialGradient(W / 2, H * 0.48, Math.min(W, H) * lerp(0.9, 0.18, wv), W / 2, H * 0.48, Math.hypot(W, H) * lerp(0.75, 0.42, wv));
   g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,1)');
@@ -792,7 +809,7 @@ shot(36, 254, 263, (ctx, u, t) => {
   grade(ctx, { lift: 0.12 + wv * 0.25 });
   const [x, y] = v.map(...(PTS.reachDots || [820, 900]));
   const dA = E.outCubic(prog(t, wt(49, 4) - 0.2, wt(49, 4) + 0.4)) * (1 - E.inCubic(prog(t, 187.4, 188.6)));
-  litDots(ctx, x, y, 26, t, { a: dA });
+  litDots(ctx, x, y, 22, t, { a: dA });
   const take = prog(t, 187.2, 188.6);
   if (take > 0) glow(ctx, x, y, 200 + take * 900, 'rgba(255,220,150,0.9)', E.inOutSine(take) * 0.8, 'screen');
   bokeh(ctx, t, { n: 10, a: 0.08 * (1 - wv), seed: 41, size: 140, rise: 10 });

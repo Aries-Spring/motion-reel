@@ -32,6 +32,8 @@ PLATES = {
     "handswhite": (G + "her_hands_white.png", True), "lookup": (G + "her_lookup_white.png", True), "reach": (G + "her_windowseat_reach.png", True),
     "sunsq": (G + "sunshower_away_sq.png", False), "hismorning": (G + "his_bedroom_morning.png", False), "library": (P + "library.png", True),
     "toast": (G + "memory_toast.png", False), "hisnight": (G + "his_room_night.png", False),
+    "toastpov": (G + "toast_pov.png", False), "skypov": (G + "sky_pov.png", False), "jacket": (G + "memory_jacket.png", False),
+    "cupped": (G + "cupped_b.png", True), "archive": (G + "archive_b.png", False),
 }
 
 _depth = None

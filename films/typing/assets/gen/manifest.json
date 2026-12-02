@@ -1573,6 +1573,148 @@
    "secs": 476.5,
    "note": "S36",
    "file": "assets/gen/i2v_reach.mp4"
+  },
+  {
+   "tag": "toast_pov",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Remove the young man's head and hair on the right side of the image entirely; in their place continue the kitchen (the tiled wall and the window). Keep his hands with the red woven bracelet holding the phone, the phone and the photo on its screen, the toaster, the burnt toast, the smoke, the light and the watercolor style exactly the same. No head, no hair, no face of any person anywhere in the image: it is his own point of view. No text.",
+    "images": [
+     "assets/gen/memory_toast.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "91955e68-d585-4cfe-9dad-1b55f79f6f04-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/c69f2bda259a40e3bc6647effe73e28f/result.jpeg",
+   "cost": 0.027,
+   "created": 1796241367.0699308,
+   "secs": 24.5,
+   "note": "v3 fix",
+   "file": "assets/gen/toast_pov.png"
+  },
+  {
+   "tag": "settings_pov",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Remove the young man's head and hair on the right side of the image entirely; in their place continue the softly blurred warm room and window light. Keep his hand with the red woven bracelet, the phone with its plain white screen facing the viewer, his thumb, the light and the watercolor style exactly the same. No head, no hair, no face of any person anywhere in the image: it is his own point of view. No text.",
+    "images": [
+     "assets/gen/his_hand_settings.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "1cb407c4-b36c-44e1-b5e0-c1ff1daebb6f-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/172410302001454e8f7b6d99691063b7/result.jpeg",
+   "cost": 0.027,
+   "created": 1796241370.6092494,
+   "secs": 28.0,
+   "note": "v3 fix",
+   "file": "assets/gen/settings_pov.png"
+  },
+  {
+   "tag": "sky_pov",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Remove the young man's head and hair at the bottom of the image entirely; in their place continue the white buildings and the bright sky. Keep both hands, the red woven bracelet, the phone showing the photo of the clouds, the light and the watercolor style exactly the same. No head, no hair, no face of any person anywhere in the image: it is his own point of view. No text.",
+    "images": [
+     "assets/gen/memory_sky.png"
+    ],
+    "size": "2048*1152",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "320f8a40-c29f-4d77-b451-a1d350da568a-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/c3819d5139b7407e91559a9611ffcd9d/result.jpeg",
+   "cost": 0.027,
+   "created": 1796241374.1823752,
+   "secs": 31.6,
+   "note": "v3 fix",
+   "file": "assets/gen/sky_pov.png"
+  },
+  {
+   "tag": "cupped_a",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Same scene, same framing and same woman as image 1 (the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan, sage green t-shirt, thin silver ring)). She has set the yellow phone down on the cushion beside her and holds both of her hands together in front of her chest, palms up and gently cupped, as if holding something tiny and precious; both arms clearly come from her own shoulders, natural anatomy, two hands, five fingers each, sleeves pulled a little over her wrists; a tender, peaceful smile, eyes soft and looking down at her hands; the light is softer and paler, the room a little washed out. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette. No text.",
+    "images": [
+     "assets/gen/her_windowseat_med.png",
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "4bc4fd0f-2fc9-4eed-a80b-4d37a173f2ce-u1",
+   "url": "https://image.runpod.ai/seedream-v4-edit/42da6291a2da4ebbac18fed422745d19/result.jpeg",
+   "cost": 0.027,
+   "created": 1796241387.330073,
+   "secs": 44.8,
+   "note": "v3 fix",
+   "file": "assets/gen/cupped_a.png"
+  },
+  {
+   "tag": "cupped_b",
+   "model": "seedream-v4-edit",
+   "input": {
+    "prompt": "Same scene, same framing and same woman as image 1 (the woman from the reference sheets (exactly one woman: the same face, chestnut bob, butter-yellow hair clip, beauty mark, oatmeal knit cardigan, sage green t-shirt, thin silver ring)). Her yellow phone lies in her lap; she holds both hands together in front of her chest, palms up, cupped like a small bowl, as if a firefly were resting in them; clear natural anatomy: two arms from her two shoulders, two hands, five fingers each; a gentle, accepting smile; softer, paler light, the room slightly washed out. anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette. No text.",
+    "images": [
+     "assets/gen/her_windowseat_med.png",
+     "assets/gen/cs_turnaround_v1.png",
+     "assets/gen/cs_expressions_v1.png"
+    ],
+    "size": "2048*2048",
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "dabe8f97-9cd0-4b9c-acbf-fc8c48df5826-u2",
+   "url": "https://image.runpod.ai/seedream-v4-edit/bc95a91ca31e41ed87ebfdbcd0b69371/result.jpeg",
+   "cost": 0.027,
+   "created": 1796241411.2911897,
+   "secs": 68.7,
+   "note": "v3 fix",
+   "file": "assets/gen/cupped_b.png"
+  },
+  {
+   "tag": "archive_a",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette. background art, no people, no text: an endless quiet archive at night seen down a long central aisle, tall dark wooden shelves on both sides receding into soft darkness and mist, every shelf lined with small glass jars that glow softly like fireflies, mostly warm butter-yellow light, a few pale blue, deep indigo and ink-blue watercolor washes, a faint pale glow from far above, calm, tender, a little sad, wide empty aisle in the centre",
+    "negative_prompt": "people, person, text, watermark, server, computer, cables, neon, sci-fi, metal",
+    "size": "2048*2048",
+    "seed": 4101,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "d1115f58-dc60-4fd2-a23b-34a85857193c-u1",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/ed44008c5db8422385514aa9dc815726/result.jpeg",
+   "cost": 0.027,
+   "created": 1796241412.0753982,
+   "secs": 69.5,
+   "note": "v3 bridge plate",
+   "file": "assets/gen/archive_a.png"
+  },
+  {
+   "tag": "archive_b",
+   "model": "seedream-v4-t2i",
+   "input": {
+    "prompt": "anime film still, hand-painted watercolor and gouache, soft painterly light, delicate warm-brown line art, subtle paper grain, gentle limited palette. background art, no people, no text: an endless quiet archive at night seen down a long central aisle, tall dark wooden shelves on both sides receding into soft darkness and mist, every shelf lined with small glass jars that glow softly like fireflies, mostly warm butter-yellow light, a few pale blue, deep indigo and ink-blue watercolor washes, a faint pale glow from far above, calm, tender, a little sad, wide empty aisle in the centre, gentle mist drifting across the aisle floor",
+    "negative_prompt": "people, person, text, watermark, server, computer, cables, neon, sci-fi, metal",
+    "size": "2048*2048",
+    "seed": 4102,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "9b363320-4923-43f9-bcee-b678ebeb7e90-u2",
+   "url": "https://image.runpod.ai/seedream-v4-t2i/fe4b6856b16345bcb942edb3c6f99470/result.jpeg",
+   "cost": 0.027,
+   "created": 1796241413.0991197,
+   "secs": 70.5,
+   "note": "v3 bridge plate",
+   "file": "assets/gen/archive_b.png"
   }
  ]
 }

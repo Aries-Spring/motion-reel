@@ -111,7 +111,7 @@ def screen_mask(im, quad, white=0.80, sat=0.12):
 def screens():
     for name, quad, out in [
         ("her_thumbs_phone_v2.png", [(735, 280), (1112, 282), (1222, 650), (848, 650)], "thumbs"),
-        ("his_hand_settings.png", [(842, 452), (1309, 452), (1309, 1484), (842, 1484)], "settings"),
+        ("settings_pov.png", [(818, 436), (1294, 436), (1298, 1454), (822, 1454)], "settings"),
     ]:
         im = load(name)
         m, inside = screen_mask(im, quad)
