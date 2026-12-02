@@ -21,7 +21,7 @@ ffmpeg -v error -y -i $OUT/video_16x9.mp4 -i "$P1" -i "$P2" -filter_complex "$FI
 ffmpeg -v error -y -i $OUT/video_16x9.mp4 -i "$P1" -i "$P2" -i $SRC -filter_complex "$FILTER" -map "[v]" -map 3:a:0 $ENC -pass 2 -passlogfile $P -c:a copy -movflags +faststart $OUT/Typing_v2_1080p60.mp4
 echo "-> $OUT/Typing_v2_1080p60.mp4"
 
-ffmpeg -v error -y -i $OUT/video_9x16_short.mp4 -ss 123.72 -i $SRC -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart $OUT/Typing_v2_short_9x16.mp4
+ffmpeg -v error -y -i $OUT/video_9x16_short.mp4 -ss 123.72 -i $SRC -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -movflags +faststart $OUT/Typing_v2_short_9x16.mp4
 echo "-> $OUT/Typing_v2_short_9x16.mp4"
 
 for f in $OUT/Typing_v2_1080p60.mp4 $OUT/Typing_v2_short_9x16.mp4; do
