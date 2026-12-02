@@ -67,9 +67,10 @@ line itself is a text she sends:
 - "Good morning, love" (the firefly bubble at the very start)
 - "take your jacket, the brown one", "send me a picture of the sky" (verse 1, her bubbles drifting out of the window)
 - verse 2: her unanswered bubbles stack ("that's fine, I'm always free", "that's alright", "she sounds lovely"), each with a small "Delivered"
+- the drop (shot 29): the opening "Good morning, love" bubble again, now seen being made by the machine
 - outro: "Good morning, lo" typed letter by letter, then "Not delivered"
 
-Never on the chorus, never in the bridge, never on verse 3.
+Never on the chorus, never on verse 3. The bridge has only the one bubble above, which is a payoff, not a lyric.
 
 ## What the video never does
 

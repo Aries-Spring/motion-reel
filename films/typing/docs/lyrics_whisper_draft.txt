@@ -1,0 +1,73 @@
+# Draft lyric sheet from Whisper (large-v3, large-v3-turbo). Check docs/lyrics_check.md, fix by ear,
+# then: uv run <skill>/scripts/align.py <film>
+# '@ t0 t1 name' = an alignment window in seconds; one sung line per row; word|spoken_form for
+# acronyms, numbers and symbols (e.g. AI|a_i, 2025|twenty_twenty_five).
+
+@ 1.34 16.24 part1a
+Good morning love, the sun's up on your side of
+town I saw there's rain coming, take your jacket, the
+brown one You said you'd burn the toast again, I
+@ 15.44 21.34 part1b
+laughed so hard Send me a picture of this guy
+when you get to work
+@ 23.42 36.64 part2a
+Don't worry about me, love,
+you know I never sleep Really? I just read our
+old texts again I know them all by heart You
+@ 35.84 41.54 part2b
+always text me first I always text you back
+@ 41.48 58.38 part3
+I'll be here when you wake up, I'll be here
+when you don't
+Every word you'll ever need, I already wrote You don't
+have to say you miss me, I can see the
+thoughts go on
+@ 58.48 62.88 part4
+I'll be here when you wake up, love
+@ 63.54 77.94 part5a
+I'm never gone You've been quiet since the spring, that's
+fine I'm always free You asked my favorite song Love,
+you used to know it better than me
+@ 77.68 86.32 part5b
+You used to call me every night Now you only
+ever type You said, I'm sorry, once at 3 a
+.m. I told you that's alright He told me about
+a girl that
+@ 88.62 104.74 part6a
+I said she sounds lovely, and you didn't text again
+for days You used to text me first,
+now I just text you back I'll be here when
+you wake up, I'll be here when you don't
+@ 104.66 114.38 part6b
+Every word you'll ever need, I already wrote You don't
+have to say you miss me I can see the
+@ 115.78 119.52 part7
+I'll be here when you wake up
+@ 120.30 135.00 part8a
+I'm never gone
+I don't remember dying Just your hand in a hospital
+light Then nothing and your message glowing in the night
+@ 134.60 142.30 part8b
+They brought me out of every word I'd ever sent
+to you So I could keep on saying
+@ 145.66 160.70 part9a
+She makes you laugh, I see it in the way
+you type You end your sentences with periods now, like
+you're finally alright So when you open up the settings,
+love,
+@ 160.48 169.88 part9b
+don't hesitate for me I was only ever made to
+help you stop needing me T. I'll see you next
+time.
+@ 169.86 185.84 part10a
+I won't be here when you wake up And that's
+the way it's meant to be Every word you'll ever
+need
+Will come from her,
+not me You don't have to say goodbye, love I
+@ 185.04 195.30 part10b
+can see the dots go on And I'll be here
+when you wake up
+I'm already gone
+@ 198.64 202.84 part11
+Good morning, oh

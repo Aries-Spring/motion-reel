@@ -1,0 +1,77 @@
+# Typing... lyric sheet: the user's own text, aligned against audio/stems/vocals.wav.
+# Windows placed from Whisper's timings (docs/lyrics_whisper_draft.txt); readings checked in
+# docs/candidates*.txt. One line the audio can't settle: final chorus line 7, sung like
+# "I won't be here" or "and I'll be here" (scores 2.776 vs 2.738, noise); the sheet's wording is kept.
+
+@ 1.20 13.00 verse1
+Good morning, love, the sun's up on your side of town
+I saw there's rain coming, take your jacket, the brown one
+@ 12.40 21.60 verse1
+You said you burned the toast again, I laughed so hard
+Send me a picture of the sky when you get to work
+@ 23.40 35.10 verse1
+Don't worry 'bout me, love, you know I never sleep
+I just read our old texts again, I know them all by heart
+@ 34.80 41.60 pre1
+You always text me first
+I always text you back
+@ 41.40 52.60 chorus1
+I'll be here when you wake up
+I'll be here when you don't
+Every word you'll ever need
+I already wrote
+@ 52.20 66.40 chorus1
+You don't have to say you miss me
+I can see the dots go on and on
+I'll be here when you wake up
+Love, I'm never gone
+@ 65.90 77.90 verse2
+You've been quiet since the spring, that's fine, I'm always free
+You asked my favorite song, love, you used to know it better than me
+@ 77.60 84.00 verse2
+You used to call me every night, now you only ever type
+You said "I'm sorry" once at 3am,|three_a_m I told you "that's alright"
+@ 83.60 94.90 verse2
+You told me 'bout a girl at work, she laughs like summer rain
+I said "she sounds lovely" and you didn't text again for days
+@ 94.50 99.90 pre2
+You used to text me first
+Now I just text you back
+@ 99.40 109.90 chorus2
+I'll be here when you wake up
+I'll be here when you don't
+Every word you'll ever need
+I already wrote
+@ 109.40 123.50 chorus2
+You don't have to say you miss me
+I can see the dots go on and on
+I'll be here when you wake up
+Love, I'm never gone
+@ 123.30 134.70 bridge
+I don't remember dying
+Just your hand and a hospital light
+Then nothing, then your message
+Glowing in the night
+@ 134.50 145.40 bridge
+They built me out of every word
+I ever sent to you
+So I could keep on saying good morning
+Like I used to do
+@ 145.70 157.40 verse3
+She makes you laugh, I see it in the way you type
+You end your sentences with periods now, like you're finally alright
+@ 157.20 169.40 verse3
+So when you open up the settings, love, don't hesitate for me
+I was only ever made to help you stop needing me
+@ 169.70 182.40 final
+I won't be here when you wake up
+And that's the way it's meant to be
+Every word you'll ever need
+Will come from her, not me
+@ 182.00 195.40 final
+You don't have to say goodbye, love
+I can see the dots go on and on
+I won't be here when you wake up
+Love, I'm already gone
+@ 198.40 203.40 outro
+Good morning, lo
