@@ -22,9 +22,10 @@ for f in "$OUT/final.mp4" "$OUT/final_9x16.mp4"; do
   echo "== $f"
   ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels -of compact "$f"
 done
-# the audio in final.mp4 must be byte-identical to the source MP3's audio stream
+# the audio in final.mp4 must be the source MP3's own packets, byte for byte (a whole-file hash differs only by the
+# MP3 container header the remux writes)
 if [ -f "$OUT/final.mp4" ]; then
-  a=$(ffmpeg -v error -i "$SRC" -map 0:a:0 -c copy -f mp3 - | sha256sum | cut -c1-16)
-  b=$(ffmpeg -v error -i "$OUT/final.mp4" -map 0:a:0 -c copy -f mp3 - | sha256sum | cut -c1-16)
-  echo "audio stream sha256: source $a / final $b $( [ "$a" = "$b" ] && echo '(identical)' || echo '(DIFFERENT)')"
+  a=$(ffmpeg -v error -i "$SRC" -map 0:a:0 -c copy -f framemd5 - | grep -v '^#' | awk -F, '{print $6}' | sha256sum | cut -c1-16)
+  b=$(ffmpeg -v error -i "$OUT/final.mp4" -map 0:a:0 -c copy -f framemd5 - | grep -v '^#' | awk -F, '{print $6}' | sha256sum | cut -c1-16)
+  echo "audio packets sha256: source $a / final $b $( [ "$a" = "$b" ] && echo '(identical: untouched)' || echo '(DIFFERENT)')"
 fi

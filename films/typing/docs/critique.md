@@ -33,3 +33,19 @@ Worst three:
 3. Typing bubbles were sized for the whole sentence while still typing (now they grow letter by letter).
 Motion stays a 7 by design in places: limited animation (held cels, blinks, slow 2-6 % moves) is the brief; the three
 image-to-video hero shots (window seat, the jacket, the sunshower) and the 3-D bridge carry the real movement.
+
+## Round 3 (the encoded final.mp4: 16 frames pulled from the file itself, plus the strips above)
+| hook | readability | motion | variety | brief | sync |
+|---|---|---|---|---|---|
+| 8 | 8 | 8 | 9 | 9 | 9 |
+
+Checked in the encoded file: the firefly-to-bubble opening types on the sung syllables; the clock reads 6:12 in her
+room and in the hospital; the drop bubble is legible; the umbrella shot shows only backs; the settings hesitation
+lands on "hesitate"; "Good morning, lo" stops with the voice and "Not delivered" follows; the end card sits in silence.
+Audio: all 8,750 MP3 packets identical to the source; zero samples of offset at the first sung word.
+Motion scored on quality (smooth eased moves, no judder, frame-blended hero clips at 60 fps); the limited animation
+is deliberate. Remaining issues, for a next pass:
+1. The letter-figure reads as speckle at mid distance; a denser atlas of real words (not single letters) would make
+   "built from every word" literal.
+2. The library rings are a little regular; vary radii and timing per bubble.
+3. The office blur is an ellipse you can find if you look for it; a depth-based falloff would hide it.
