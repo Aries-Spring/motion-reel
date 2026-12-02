@@ -18,5 +18,6 @@ Stop rule: if projected spend reaches 80 % of the budget ($7.27), stop and ask b
 | 2026-12-02 06:41 | batch 09_i2v.json: 2 jobs (wan-2-2-i2v-720) | $0.6000 | $7.5617 | $6.9617 | $0.6000 reported; balance moved $0.6000 |
 | 2026-12-02 06:42 | batch 10_sunshower_retake.json: 2 jobs (seedream-v4-t2i) | $0.0540 | $6.9617 | $6.9617 | $0.0540 reported; balance moved $0.0000 |
 | 2026-12-02 06:44 | batch 11_sunshower_away.json: 2 jobs (seedream-v4-edit) | $0.0540 | $6.9617 | $6.9617 | $0.0540 reported; balance moved $0.0000 |
+| 2026-12-02 06:48 | batch 12_i2v_sunshower.json: 1 jobs (wan-2-2-i2v-720) | $0.3000 | $6.9617 | $6.5537 | $0.3000 reported; balance moved $0.4080 |
 
-Running total spent: $2.5400 of $9.09 budget (usable before floor: $8.09; 80 % stop line: $7.27)
+Running total spent: $2.8400 of $9.09 budget (usable before floor: $8.09; 80 % stop line: $7.27)

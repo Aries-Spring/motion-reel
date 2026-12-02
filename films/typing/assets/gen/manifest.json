@@ -1289,6 +1289,30 @@
    "secs": 81.5,
    "note": "S30: turn his head fully away",
    "file": "assets/gen/sunshower_away_sq.png"
+  },
+  {
+   "tag": "i2v_sunshower_away",
+   "model": "wan-2-2-i2v-720",
+   "input": {
+    "prompt": "The couple walk slowly away from the camera together under the dark umbrella in a golden sunshower, his arm around her shoulders, his shoulders shaking gently as he laughs, glittering rain falls through the low sun, puddles shimmer; they keep facing away from the camera, only the backs of their heads visible. hand-painted watercolor anime film, gentle natural motion, the camera stays still",
+    "negative_prompt": "face, faces, turning around, profile, looking back, distorted, morphing, extra limbs, flicker, text, fast motion, camera shake",
+    "image": "assets/gen/sunshower_away_169.png",
+    "size": "1280*720",
+    "num_inference_steps": 30,
+    "guidance": 5,
+    "duration": 5,
+    "flow_shift": 5,
+    "seed": 21,
+    "enable_safety_checker": true
+   },
+   "status": "COMPLETED",
+   "job": "4f38e1d6-abc2-4e9f-91d5-099b7d84048a-u1",
+   "url": "https://image.runpod.ai/wan-2.2-i2v-720/5e66e1414854422f9b31a52326c1fa8c/result.mp4",
+   "cost": 0.3,
+   "created": 1796194099.472146,
+   "secs": 187.4,
+   "note": "hero shot S30 (faces hidden)",
+   "file": "assets/gen/i2v_sunshower_away.mp4"
   }
  ]
 }

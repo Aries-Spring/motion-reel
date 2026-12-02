@@ -107,7 +107,7 @@ shot(1, -1.6, 9, (ctx, u, t) => {
   if (bA > 0) {
     const str = 'Good morning, love';
     const n = typed(str, 0, 0, t);
-    bubble(ctx, bx + sz * 4.2, by + bob, str, { size: sz, alpha: bA, scale: lerp(0.3, 1, E.outBack(toBub)), glow: 0.55 + 0.25 * (1 - roomIn), dots: n === 0, t, typed: n, minW: n === 0 ? 0 : sz * 2.9 });
+    bubble(ctx, bx + sz * 4.2, by + bob, str.slice(0, n), { size: sz, alpha: bA, scale: lerp(0.3, 1, E.outBack(toBub)), glow: 0.55 + 0.25 * (1 - roomIn), dots: n === 0, t, minW: n === 0 ? 0 : sz * 2.9 });
   }
 });
 
@@ -147,7 +147,7 @@ shot(2, 9, 16.5, (ctx, u, t) => {
   if (n > 0 || t > wt(1, 5) - 0.6) {
     const lift = E.inOutCubic(prog(t, 12.0, 13.2));
     const [x, y] = v.map(lerp(1060, 1300, lift), lerp(800, 330, lift));
-    bubble(ctx, x, y, str, { size: 40 * (1 - lift * 0.45), typed: n, dots: n === 0, t, glow: 0.35, alpha: 1 - lift * 0.2, shadow: true });
+    bubble(ctx, x, y, str.slice(0, n), { size: 40 * (1 - lift * 0.45), dots: n === 0, t, glow: 0.35, alpha: 1 - lift * 0.2, shadow: true, minW: n === 0 ? 0 : 40 * 2.9 });
   }
 });
 
@@ -351,7 +351,13 @@ shot(9, 56, 66, (ctx, u, t) => {
   glow(ctx, ...v.map(...(PTS.hisWindow || [400, 300])), 1200 * v.s, 'rgba(255,200,130,0.45)', 0.4, 'screen');
   const decay = 1 - prog(u, 56, 57.5);
   if (decay > 0) grade(ctx, { lift: decay * 0.55, liftColor: '#FFE3B0' });
-  watchBubble(ctx, v, t, p);
+  // the sun walks slowly across the bed while he sleeps
+  const [bx0, by0] = v.map(lerp(700, 1500, p), lerp(700, 820, p));
+  glow(ctx, bx0, by0, 700 * v.s, 'rgba(255,210,140,0.6)', 0.28, 'screen');
+  // "...when you don't": he doesn't stir; her bubble keeps glowing, a little brighter
+  const dont = wt(9, 4);
+  const pulse = Math.exp(-(((t - dont - 0.2) / 0.8) ** 2));
+  watchBubble(ctx, v, t, p, { glow: 0.9 + pulse * 0.9 });
 });
 
 // ---------- S10 "every word you'll ever need / I already wrote": the jar of notes
@@ -574,7 +580,9 @@ shot(25, 163, 172, (ctx, u, t) => {
 // ---------- S26 hospital light: white, then two hands (his bracelet, her ring), a clock at 6:12
 shot(26, 172, 180.5, (ctx, u, t) => {
   const p = prog(u, 172, 180.5);
-  const v = plate(ctx, IMG.hospital, { cx: 0.5, cy: 0.5, z: dolly(p, 1.08, 1.03) });
+  // 16:9 can't hold the clock and the hands at once: start on the clock (6:12) in the white, tilt down to the hands on "hand"
+  const tilt = FORMAT.portrait ? 0.5 : lerp(0.22, 0.7, E.inOutSine(prog(t, 125.7, 127.6)));
+  const v = plate(ctx, IMG.hospital, { cx: 0.5, cy: tilt, z: dolly(p, 1.08, 1.03) });
   const reveal = E.inOutSine(prog(t, 124.6, 127.4));
   grade(ctx, { lift: lerp(0.92, 0.3, reveal), liftColor: '#FFFFFF' });
   // "then nothing": to black on the word
@@ -743,7 +751,7 @@ shot(39, 273.5, 400, (ctx, u, t) => {
     const bx = W / 2 + bw / 2 - 10, by = lerp(barY + 60, barY - 120, sent);
     const nd = prog(t, sendT + 0.7, sendT + 1.0);
     if (fade > 0.02) {
-      bubble(ctx, bx, by, str, { size: sz, alpha: fade, glow: 0.25 * fade, statusSize: 0.62, status: nd > 0 ? 'Not delivered' : null, statusA: nd, statusColor: 'rgba(214,120,108,0.95)' });
+      bubble(ctx, bx, by, str, { size: sz, alpha: fade, glow: 0.25 * fade, statusSize: 0.72, status: nd > 0 ? 'Not delivered' : null, statusA: nd, statusColor: 'rgba(214,120,108,0.95)' });
       if (nd > 0) {
         ctx.save(); ctx.globalAlpha = nd * fade; ctx.strokeStyle = 'rgba(214,120,108,0.95)'; ctx.lineWidth = 2;
         const ix = bx + 22, iy = by + sz * 0.6;

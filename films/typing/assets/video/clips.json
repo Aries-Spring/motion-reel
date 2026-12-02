@@ -14,5 +14,13 @@
   "start": 53.12,
   "dur": 3.2,
   "speed": 1.2
+ },
+ "sunshower": {
+  "dir": "assets/video/sunshower",
+  "n": 161,
+  "fps": 30,
+  "start": 146.54,
+  "dur": 5.71,
+  "speed": 0.94
  }
 }

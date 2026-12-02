@@ -77,7 +77,7 @@ function figurePoints(px, at, { height = 64, step = 3 } = {}) {
     pos.push(X, Y, Z);
     const R = px.d[i] / 255, Gc = px.d[i + 1] / 255, Bc = px.d[i + 2] / 255;
     // her own colours, lifted toward butter-yellow light
-    col.push(lerp(R, 1.0, 0.45) * 1.15, lerp(Gc, 0.84, 0.45) * 1.1, lerp(Bc, 0.52, 0.45));
+    col.push(lerp(R, 1.0, 0.68) * 1.2, lerp(Gc, 0.82, 0.68) * 1.12, lerp(Bc, 0.48, 0.68) * 0.95);
     gl.push(AT.idx(MSG[Math.floor(r() * MSG.length)], at.chars));
     const s = r(); sd.push(s);
     const a = r() * TAU, rr = 60 + r() * 140;
@@ -95,7 +95,7 @@ function figurePoints(px, at, { height = 64, step = 3 } = {}) {
 function bubbleTexture(str, o = {}) {
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256;
   const c = cv.getContext('2d');
-  K.bubble(c, 1000, 220, str, { size: 64, ...o });
+  K.bubble(c, o.me === false ? 24 : 1000, 220, str, { size: 64, ...o });
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -176,7 +176,7 @@ export async function init({ IMG, LY, PTS }) {
   cathedral(scene);
   // her room: a painting on a flat card, floating in front of her heart
   const tex = new THREE.Texture(IMG.roomWide); tex.needsUpdate = true; tex.colorSpace = THREE.SRGBColorSpace;
-  const paintM = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, fog: false, color: new THREE.Color(0.7, 0.7, 0.7) });
+  const paintM = new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, fog: false, color: new THREE.Color(0.62, 0.62, 0.62) });
   const painting = new THREE.Mesh(new THREE.PlaneGeometry(16, 9), paintM);
   const card = new THREE.Mesh(new THREE.BoxGeometry(16.1, 9.1, 0.08), new THREE.MeshBasicMaterial({ color: 0x1a1f28, transparent: true, fog: false }));
   const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(16.1, 9.1, 0.08)), new THREE.LineBasicMaterial({ color: 0x8fdcff, transparent: true, opacity: 0.6, fog: false }));
@@ -186,8 +186,8 @@ export async function init({ IMG, LY, PTS }) {
   // his message: grey, unreadable, glowing in the dark
   const hisTex = bubbleTexture('', { me: false, lines: { n: 2, w: 64 * 6 }, fill: '#D9D6D2', barColor: 'rgba(70,70,80,0.4)' });
   const his = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.5), new THREE.MeshBasicMaterial({ map: hisTex, transparent: true, toneMapped: false, depthWrite: false, fog: false }));
-  his.position.set(-0.6, 40.6, -31.5);
-  const hisGlow = new THREE.Sprite(glowSprite('235,238,245')); hisGlow.scale.set(5, 3, 1); hisGlow.position.copy(his.position);
+  his.position.set(0.2, 40.6, -31.5);
+  const hisGlow = new THREE.Sprite(glowSprite('235,238,245')); hisGlow.scale.set(4.2, 2.2, 1); hisGlow.position.copy(his.position);
   scene.add(his, hisGlow);
   // her: thousands of glowing letters
   const at = atlas();
@@ -205,15 +205,15 @@ export async function init({ IMG, LY, PTS }) {
   scene.add(her);
   // "Good morning, love": the opening bubble, seen being made
   const gmTex = bubbleTexture('Good morning, love', { glow: 0 });
-  const gm = new THREE.Mesh(new THREE.PlaneGeometry(4, 1), new THREE.MeshBasicMaterial({ map: gmTex, transparent: true, toneMapped: false, depthWrite: false, fog: false }));
-  const gmGlow = new THREE.Sprite(glowSprite('255,214,140')); gmGlow.scale.set(10, 10, 1);
+  const gm = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshBasicMaterial({ map: gmTex, transparent: true, toneMapped: false, depthWrite: false, fog: false, color: new THREE.Color(0.5, 0.5, 0.5) }));
+  const gmGlow = new THREE.Sprite(glowSprite('255,214,140')); gmGlow.scale.set(18, 8, 1);
   scene.add(gm, gmGlow);
   // his phone, far above: one cold star
   const star = new THREE.Sprite(glowSprite('230,240,255')); star.scale.set(14, 14, 1); star.position.set(0, 175, -70);
   scene.add(star);
   const amb = new THREE.HemisphereLight(0x6fb8d8, 0x05070b, 0.6); scene.add(amb);
   const key = new THREE.PointLight(0xffd9a0, 900, 200, 2); key.position.set(0, 50, -20); scene.add(key);
-  S = { scene, camera: cam, bloom: 0.75, bloomThreshold: 0.6, bloomRadius: 0.5, paintM, card, edge, his, hisGlow, mat, gm, gmGlow, star, at };
+  S = { scene, camera: cam, bloom: 0.9, bloomThreshold: 0.5, bloomRadius: 0.55, paintM, card, edge, his, hisGlow, mat, gm, gmGlow, star, at };
   S.update = (t, u, o) => updateBridge(t, o);
 }
 
@@ -250,7 +250,7 @@ function updateBridge(t) {
   // the dark hides the machine until we pull back from the painting
   S.scene.fog.density = lerp(0.12, 0.0062, E.inOutSine(prog(t, 132.6, 137.6)));
   const msg = clamp((t - 131.2) / 0.8);
-  S.his.material.opacity = msg; S.hisGlow.material.opacity = msg * 0.45;
+  S.his.material.opacity = msg; S.hisGlow.material.opacity = msg * 0.3;
   const paint = E.inOutSine(prog(t, 132.0, 133.6));
   S.paintM.opacity = paint; S.card.material.opacity = paint; S.edge.material.opacity = paint * 0.6;
   // "They built me out of every word": the letters fly in and become her
@@ -259,19 +259,26 @@ function updateBridge(t) {
   S.mat.uniforms.uBreathe.value = 0.1 + 0.08 * Math.sin(t * 0.9);
   // "good morning": the bubble forms at her heart and rises to his light
   const gm0 = 142.6;
-  const rise = E.inOutSine(prog(t, gm0 + 0.6, 146.6));
+  const rise = E.inOutSine(prog(t, gm0 + 1.4, 146.8));
   const form = E.outBack(prog(t, gm0, gm0 + 0.5));
-  S.gm.position.set(lerp(2.5, 0, rise), lerp(44.5, 150, rise), lerp(-34, -66, rise));
+  S.gm.position.set(lerp(13, 2, rise), lerp(54, 150, rise), lerp(-40, -66, rise));
   S.gm.scale.setScalar(Math.max(0.001, form * lerp(1.0, 0.4, rise)));
   S.gm.quaternion.copy(S.camera.quaternion);
-  S.gm.material.opacity = clamp(form) * (1 - prog(rise, 0.85, 1));
-  S.gmGlow.position.copy(S.gm.position); S.gmGlow.material.opacity = clamp(form) * 0.9;
+  S.gm.material.opacity = 0;   // drawn in 2-D at a readable size, projected from here (drawBridge)
+  S.gmA = clamp(form) * (1 - prog(rise, 0.85, 1)); S.gmS = form * lerp(1, 0.55, rise);
+  S.gmGlow.position.copy(S.gm.position); S.gmGlow.material.opacity = clamp(form) * 0.35;
   S.star.material.opacity = clamp((t - 138) / 2) * (0.6 + 0.4 * Math.sin(t * 3.1) ** 2);
 }
 
 export function drawBridge(ctx, t, u) {
   if (!S) { K.glow(ctx, W / 2, H / 2, 400, 'rgba(200,220,255,0.5)', 0.3); return; }
   G.renderSet(ctx, S, t, u, {});
+  // "Good morning, love": the opening bubble, seen being made; projected from 3-D, drawn at a readable size
+  if (S.gmA > 0.01) {
+    const p = S.gm.position.clone().project(S.camera);
+    const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
+    K.bubble(ctx, x + 150, y, 'Good morning, love', { size: 34 * Math.max(0.2, S.gmS), alpha: S.gmA, glow: 0.5 });
+  }
   // a whisper of the white from the hospital light at the very start, gone by "nothing"
 }
 
@@ -306,7 +313,8 @@ export function drawRise(ctx, t, u, { IMG }) {
     g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(255,255,255,1)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
   }
   if (night > 0) {
-    K.plate(ctx, IMG.cityNight, { cx: 0.5, cy: lerp(0.7, 0.3, tilt), z: 1.05 }, { alpha: night });
+    ctx.save(); ctx.globalAlpha = E.inOutSine(clamp(night * 1.6)); ctx.fillStyle = '#0B1630'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    K.plate(ctx, IMG.cityNight, { cx: 0.5, cy: lerp(0.7, 0.3, tilt), z: 1.05 }, { alpha: E.inQuad(night) });
     const [wx, wy] = K.view(IMG.cityNight, { cx: 0.5, cy: lerp(0.7, 0.3, tilt), z: 1.05 }).map(...(PT.nightWindow || [1150, 1720]));
     K.glow(ctx, wx, wy, 120, 'rgba(255,200,120,0.9)', night * 0.6, 'screen');
   }
