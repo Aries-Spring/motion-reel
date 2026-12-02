@@ -142,7 +142,7 @@ shot(2, 9, 16.5, (ctx, u, t) => {
   const p = prog(u, 9, 16.5);
   const push = E.inCubic(prog(u, 15.6, 16.5));                // through the glass, after the bubble
   const z = dolly(E.inOutSine(p), 1.0, 1.05) * dolly(push, 1, 2.6);
-  const cxp = lerp(0.5 + 0.02 * p, 0.6, push), cyp = lerp(0.42, 0.3, push);
+  const cxp = lerp(0.5 + 0.02 * p, 0.47, push), cyp = lerp(0.42, 0.345, push);
   const cam = withLife({ ...SEAT_CAM, z, cx: cxp, cy: cyp }, t, 2, 0.8);
   const hero = !PORT && B.heroFrame(ctx, 'seat', t, 0, { cx: cam.cx, cy: 0.5 + (cam.cy - 0.42) * (2048 / 1152), z: cam.z, rot: cam.rot });
   const v = hero ? view(IMG.seat, cam) : seatBase(ctx, cam);
@@ -156,9 +156,12 @@ shot(2, 9, 16.5, (ctx, u, t) => {
   const str = 'take your jacket, the brown one';
   const n = typed(str, 1, 5, t);
   if (n > 0 || t > wt(1, 5) - 0.6) {
-    const lift = E.inOutCubic(prog(t, 12.0, 13.2));
-    const [x, y] = v.map(lerp(1060, 1300, lift), lerp(800, 330, lift));
-    bubble(ctx, x + 40 * 15 * (1 - lift * 0.45), y, str.slice(0, n), { size: 40 * (1 - lift * 0.45), dots: n === 0, t, glow: 0.35, alpha: 1 - lift * 0.2, shadow: true, minW: n === 0 ? 0 : 40 * 2.9, full: str });
+    // sent: it lifts off her phone and drifts into the sun, ahead of the camera
+    const lift = E.inOutCubic(prog(t, 11.95, 12.75));
+    const [x, y] = v.map(lerp(960, 900, lift), lerp(800, 690, lift));
+    const sz = 40 * (1 - lift * 0.55);
+    bubble(ctx, x + sz * 15, y, str.slice(0, n), { size: sz, dots: n === 0, t, glow: 0.35 + lift * 0.6, alpha: 1 - E.inQuad(prog(lift, 0.55, 1)), shadow: true, minW: n === 0 ? 0 : sz * 2.9, full: str });
+    if (lift > 0.5) firefly(ctx, x + sz * 6, y - sz, 8, clamp((lift - 0.5) * 3), t, 22);
   }
   if (push > 0) grade(ctx, { lift: push * 0.35, liftColor: '#FFE7C0' });
 });
@@ -868,7 +871,7 @@ M.film({
   images: IMAGES,
   hits: HITS,
   // motion blur only where things move fast: the push through the glass, the city flight
-  samples: (t) => ((t > TS(15.6) && t < TS(25)) ? 3 : (t > 144.2 && t < 146.54) ? 2 : 1),
+  samples: (t) => ((t > TS(15.6) && t < TS(25)) ? 3 : (t > 144.2 && t < 146.54) || (t > 125.6 && t < 127.7) ? 2 : 1),
   async init(ctx, imgs) {
     IMG = imgs;
     let inner = null;
