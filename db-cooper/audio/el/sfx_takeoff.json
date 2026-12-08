@@ -1,0 +1,9 @@
+{
+ "key": "40b5d91e09",
+ "body": {
+  "text": "jet airliner on takeoff at night, three engines spooling up to a full roar, passing overhead",
+  "prompt_influence": 0.5,
+  "output_format": "mp3_44100_128",
+  "duration_seconds": 4.0
+ }
+}

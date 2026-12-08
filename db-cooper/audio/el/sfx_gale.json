@@ -1,0 +1,9 @@
+{
+ "key": "cc8699ecae",
+ "body": {
+  "text": "howling wind and freezing sleet roaring past an open aircraft door at night, violent rushing air",
+  "prompt_influence": 0.6,
+  "output_format": "mp3_44100_128",
+  "duration_seconds": 6.0
+ }
+}

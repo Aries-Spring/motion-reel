@@ -1,0 +1,440 @@
+[
+ {
+  "beat": 0,
+  "t": 0,
+  "label": "DAN COOPER",
+  "sfx": "thud",
+  "opts": {
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 1.8166666666666669,
+  "t": 1.09,
+  "label": "ONE WAY stamp",
+  "opts": {
+   "el": "stamp",
+   "gain": 1
+  }
+ },
+ {
+  "beat": 3.816666666666667,
+  "t": 2.29,
+  "label": "24 NOV 1971 stamp",
+  "sfx": "thud",
+  "opts": {
+   "el": "stamp",
+   "elGain": 0.6,
+   "gain": 0.25
+  }
+ },
+ {
+  "beat": 6.25,
+  "t": 3.75,
+  "label": "the jet at night",
+  "sfx": "whoosh",
+  "opts": {
+   "len": 0.8,
+   "from": 300,
+   "to": 1800,
+   "gain": 0.08
+  }
+ },
+ {
+  "beat": 6.975,
+  "t": 4.185,
+  "label": "thunder",
+  "opts": {
+   "el": "thunder",
+   "elGain": 0.45,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 7.73,
+  "t": 4.638,
+  "label": "he jumps",
+  "sfx": "whoosh",
+  "opts": {
+   "len": 1,
+   "from": 2500,
+   "to": 300,
+   "gain": 0.1
+  }
+ },
+ {
+  "beat": 10.431666666666668,
+  "t": 6.259,
+  "label": "NEVER FOUND",
+  "sfx": "impact",
+  "opts": {
+   "gain": 0.4
+  }
+ },
+ {
+  "beat": 12,
+  "t": 7.2,
+  "label": "the cabin chime",
+  "opts": {
+   "el": "chime",
+   "elGain": 0.35,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 15.585000000000003,
+  "t": 9.351,
+  "label": "the note passes",
+  "opts": {
+   "el": "note",
+   "elGain": 0.7,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 17.31666666666667,
+  "t": 10.39,
+  "label": "MISS",
+  "sfx": "tick",
+  "opts": {
+   "gain": 0.2
+  }
+ },
+ {
+  "beat": 19.12666666666667,
+  "t": 11.476,
+  "label": "BOMB",
+  "sfx": "thud",
+  "opts": {
+   "gain": 0.35
+  }
+ },
+ {
+  "beat": 24.25,
+  "t": 14.55,
+  "label": "the latches",
+  "opts": {
+   "el": "latches",
+   "elGain": 0.8,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 24.566666666666666,
+  "t": 14.74,
+  "label": "RED CYLINDERS",
+  "sfx": "click",
+  "opts": {
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 26.263333333333332,
+  "t": 15.758,
+  "label": "WIRES",
+  "sfx": "click",
+  "opts": {
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 27.74,
+  "t": 16.644,
+  "label": "A BATTERY",
+  "sfx": "click",
+  "opts": {
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 28.9,
+  "t": 17.34,
+  "label": "the count",
+  "opts": {
+   "el": "cash",
+   "elGain": 0.55,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 32.400000000000006,
+  "t": 19.44,
+  "label": "$200,000",
+  "sfx": "impact",
+  "opts": {
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 34.01500000000001,
+  "t": 20.409,
+  "label": "parachute 1",
+  "sfx": "thud",
+  "opts": {
+   "el": "chute",
+   "elGain": 0.45,
+   "gain": 0.2
+  }
+ },
+ {
+  "beat": 34.39500000000001,
+  "t": 20.637,
+  "label": "parachute 2",
+  "sfx": "thud",
+  "opts": {
+   "el": "chute",
+   "elGain": 0.45,
+   "gain": 0.2
+  }
+ },
+ {
+  "beat": 34.775000000000006,
+  "t": 20.865,
+  "label": "parachute 3",
+  "sfx": "thud",
+  "opts": {
+   "el": "chute",
+   "elGain": 0.45,
+   "gain": 0.2
+  }
+ },
+ {
+  "beat": 35.15500000000001,
+  "t": 21.093,
+  "label": "parachute 4",
+  "sfx": "thud",
+  "opts": {
+   "el": "chute",
+   "elGain": 0.45,
+   "gain": 0.2
+  }
+ },
+ {
+  "beat": 35.75,
+  "t": 21.45,
+  "label": "Seattle",
+  "sfx": "whoosh",
+  "opts": {
+   "len": 0.7,
+   "from": 2000,
+   "to": 500,
+   "gain": 0.07
+  }
+ },
+ {
+  "beat": 39.62,
+  "t": 23.772,
+  "label": "passengers released",
+  "sfx": "click",
+  "opts": {
+   "gain": 0.25
+  }
+ },
+ {
+  "beat": 41.25,
+  "t": 24.75,
+  "label": "takeoff",
+  "opts": {
+   "el": "takeoff",
+   "elGain": 0.7,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 44.163333333333334,
+  "t": 26.498,
+  "label": "8:13 PM",
+  "sfx": "tick",
+  "opts": {
+   "el": "chime",
+   "elGain": 0.5,
+   "align": "first",
+   "gain": 0.2
+  }
+ },
+ {
+  "beat": 46.26833333333333,
+  "t": 27.761,
+  "label": "the tail jolts",
+  "sfx": "impact",
+  "opts": {
+   "el": "airstair",
+   "elGain": 0.55,
+   "gain": 0.4
+  }
+ },
+ {
+  "beat": 49.00666666666667,
+  "t": 29.404,
+  "label": "JUMPED",
+  "sfx": "impact",
+  "opts": {
+   "gain": 0.5
+  }
+ },
+ {
+  "beat": 51.41833333333334,
+  "t": 30.851,
+  "label": "lightning",
+  "opts": {
+   "el": "thunder",
+   "elGain": 0.8
+  }
+ },
+ {
+  "beat": 52.958333333333336,
+  "t": 31.775,
+  "label": "IN LOAFERS",
+  "sfx": "thud",
+  "opts": {
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 54.25,
+  "t": 32.55,
+  "label": "Reno touchdown",
+  "opts": {
+   "el": "touchdown",
+   "elGain": 0.7,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 56.71500000000001,
+  "t": 34.029,
+  "label": "STAIRS DOWN",
+  "sfx": "click",
+  "opts": {
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 59.77833333333333,
+  "t": 35.867,
+  "label": "CABIN EMPTY",
+  "sfx": "thud",
+  "opts": {
+   "gain": 0.35
+  }
+ },
+ {
+  "beat": 61.31666666666667,
+  "t": 36.79,
+  "label": "1980",
+  "sfx": "impact",
+  "opts": {
+   "gain": 0.35
+  }
+ },
+ {
+  "beat": 64.19833333333334,
+  "t": 38.519,
+  "label": "digging",
+  "opts": {
+   "el": "dig",
+   "elGain": 0.6,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 66.525,
+  "t": 39.915,
+  "label": "the packets",
+  "sfx": "click",
+  "opts": {
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 69.31666666666668,
+  "t": 41.59,
+  "label": "$5,800",
+  "sfx": "thud",
+  "opts": {
+   "el": "cash",
+   "elGain": 0.35,
+   "align": "first",
+   "gain": 0.25
+  }
+ },
+ {
+  "beat": 74.19000000000001,
+  "t": 44.514,
+  "label": "MATCH",
+  "opts": {
+   "el": "stamp",
+   "gain": 1
+  }
+ },
+ {
+  "beat": 77.05833333333334,
+  "t": 46.235,
+  "label": "NEVER FOUND",
+  "sfx": "thud",
+  "opts": {
+   "gain": 0.35
+  }
+ },
+ {
+  "beat": 78.25,
+  "t": 46.95,
+  "label": "the typewriter",
+  "opts": {
+   "el": "typewriter",
+   "elGain": 0.6,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 83.15833333333335,
+  "t": 49.895,
+  "label": "SUSPENDED",
+  "opts": {
+   "el": "stamp",
+   "gain": 1
+  }
+ },
+ {
+  "beat": 86.765,
+  "t": 52.059,
+  "label": "UNSOLVED",
+  "sfx": "impact",
+  "opts": {
+   "el": "stamp",
+   "elGain": 0.8,
+   "gain": 0.3
+  }
+ },
+ {
+  "beat": 90.75,
+  "t": 54.45,
+  "label": "the presses",
+  "opts": {
+   "el": "presses",
+   "elGain": 0.35,
+   "align": "first"
+  }
+ },
+ {
+  "beat": 91.735,
+  "t": 55.041,
+  "label": "D.B. struck out",
+  "sfx": "whoosh",
+  "opts": {
+   "len": 0.25,
+   "from": 3500,
+   "to": 1500,
+   "gain": 0.08
+  }
+ },
+ {
+  "beat": 96.03166666666667,
+  "t": 57.619,
+  "label": "the name",
+  "sfx": "tick",
+  "opts": {
+   "gain": 0.25
+  }
+ }
+]

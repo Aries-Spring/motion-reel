@@ -1,0 +1,9 @@
+{
+ "key": "31e59be061",
+ "body": {
+  "text": "single 1970s airliner cockpit warning chime, one clean tone",
+  "prompt_influence": 0.7,
+  "output_format": "mp3_44100_128",
+  "duration_seconds": 1.0
+ }
+}
