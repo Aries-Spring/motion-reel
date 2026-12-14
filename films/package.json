@@ -1,0 +1,1 @@
+{"name":"films","private":true,"type":"module","dependencies":{"@pixiv/three-vrm":"^3.6.1","meshoptimizer":"^1.3.0","opentype.js":"^2.0.2","three":"^0.187.0"}}

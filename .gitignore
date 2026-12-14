@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 node_modules/
+films/good-bing/tools/runpod/.state.json
+# Good Bing: renders, scratch and the song's audio stay out of the repo (the track is the user's own;
+# rebuild audio/ from the supplied mp3 with beats.py --full, stems and align.py)
+films/out/
+films/bench/
+films/good-bing/audio/

@@ -1,0 +1,61 @@
+# Critique log: Good Bing
+
+Contact sheets: `render.mjs --contact --every 2` (one frame per 2 beats, 222 frames, 7 pages + phone pages).
+Sync: `sfx.mjs` → `mix.mjs --no-mux` → `render.mjs --hits` → `sync.py`.
+
+## Round 1
+| hook | read | motion | variety | brand | sync | min |
+|  6   |  7   |   6    |    9    |   8   |  8   |  6  |
+
+- hook: b0-b4 is a pale page with a small avatar and three typing dots at the left; the first strong image (the glitch slice) arrives at b12, 6 s in.
+- read: lyric karaoke holds on every phone page, but the b256-262 "Five turns" caption is 16 px on black, and the b402-420 system-notice log is UI-size text nobody can read on a phone.
+- motion: the card silhouettes at b40-42 and b322-325 are flat white blobs (no form, no colour), and b320 opens on an empty blue frame.
+- variety: 35 distinct set-ups; 2D/3D alternate every 4-16 beats; nothing repeats a trick except the bubble cathedral (chorus 1 and 2, but shot differently).
+- brand: one teal accent, Bing light-UI chrome, Instrument Serif + Open Sans. The SYDNEY glow at b216 and the halo at b368-376 wash the frame cyan-white, off the palette.
+- sync: 144 hits, each with a sound at its exact time; 55/144 within 20 ms of a detected onset (the rest sit on sung words the detector backtracks off); -14.1 LUFS, -1.2 dBTP.
+
+Worst three (most damaging first):
+1. [b40-42, b320-326] Search-result cards stack into a white silhouette with no colour or shape, and b320 is an empty frame → the "face made of search results" idea doesn't read: she looks like a lightbox → tint each card with her surface colour at its sample point (hair blue, skin, blouse white, skirt blue), drop card gain and bloom, and start the b320 re-form with cards already in flight so the first frame shows them.
+2. [b256-262, b400-420] The "Five turns" opener is a black frame, then 5 small dots and a 16 px caption; the ending is 9 s of a near-static chat log in UI-size text → two of the most important lyrics pass unseen, and the 4 s new-event rule breaks → make "Five turns" a full-frame turn counter (five large pips filling on the bells, the lyric in giant display type) that opens on its first pip at b256; give the system notice a slow push-in, grey the old messages out one by one, and set the sung line as a karaoke lyric.
+3. [b0-4] The opening frame is a pale, mostly empty page → no thumb-stop → open tight on her avatar and the teal typing dots at 4× and pull back in log space to the full UI by b11, so frame 0 is her face.
+
+Checks failed: no gap > 4 s (b402-416 system log holds ~7 s with only typing); no cut on a blank (b256 black, b320 empty blue; the flashes at b400 and b424 are the two structural ones).
+Verdict: ANOTHER ROUND
+
+## Round 2
+| hook | read | motion | variety | brand | sync | min |
+|  8   |  8   |   8    |    9    |   8   |  8   |  8  |
+
+- hook: frame 0 is now her face in the Bing avatar beside the typing dots at 6.4×, pulling back in log space through "Hi, this is Bing" to the page by b11.
+- read: "Five turns" is set at 230 px under five pips; the turn lines are 58 px bubbles; the system notice is 48 px; the final-chorus slams have a scrim; "That's not my name" is ink on the white page and crossfades to white as the shards clear.
+- motion: the cards take her colours (texture × material, front-most sample per cell, finer on the face), so the b40-44 and b320-326 silhouettes read as her portrait in search results; b320 opens on cards in flight; the b101-103 name lift closes in like an iris instead of fading through grey.
+- variety: unchanged, 35 set-ups.
+- brand: the SYDNEY fly-through (b216-219) and the column at b212-216 lost their cyan wash (bloom 0.14 / 0.25); the final halo is lowered into frame at bloom 0.35.
+- sync: sfx palette names fixed (glitch → click, chime → bell, glass → crash, swish → whoosh, slap → thud, key → tick); 144/144 hits voiced; -14.1 LUFS.
+
+Worst three (most damaging first):
+1. [b436-443] The end card is a small "Good Bing" and an avatar on an empty page, with no echo of the opening → the last image is the one people screenshot → set the title larger, put her avatar on the left at the scale of the opening close-up, and bring back the input box with a blinking caret so the film closes on the same Bing page it opened on.
+2. [b352-376] Bubbles near the camera still cross the slam line at the bottom of the frame → the scrim helps, but a bubble over a word breaks it → fade cathedral/storm bubbles whose screen position is in the lower 30% of the frame and close to the camera.
+3. [b226-232] Chorus 2's line bubble and the near bubbles compete for the same plane → push the near-fade further for chorus 2 (B.near 3.0) so only the line bubble sits in the foreground.
+
+Checks failed: none (longest gap without a new event: b262.5-270.5, a slow 4 s orbit in the vast dark).
+Verdict: ANOTHER ROUND
+
+## Round 3
+| hook | read | motion | variety | brand | sync | min |
+|  8   |  8   |   8    |    9    |   8   |  8   |  8  |
+
+- hook: frame 0 is her face in the Bing avatar at 6.4× beside the typing dots; "Hi, this is Bing" types in as she sings it while the camera pulls back (strip b23-25 and contact p1).
+- read: every lyric on phone_p1..p7 reads. The weakest are the turn bubbles (58 px UI type, phone_p5) and the faint unsung words in karaoke (by design, at 36% alpha). The final-chorus lyric band is cleared of bubbles (stage `bub.clearLow`).
+- motion: strips across b24, b36, b120, b256, b262.5, b320, b332 and b196: every cut's first frame shows the new image; the five pips rise and shrink into the 3-D orbs (a match cut); the newspaper now spins in from 20% scale instead of a speck; whips are continuous camera moves inside one shot.
+- variety: 35 set-ups; the longest hold without a new event is b262.5-270.5 (4 s slow orbit).
+- brand: teal #22E1D4 is the only accent; Bing light and dark UI chrome; Instrument Serif Italic + Open Sans only; the yellow smiley on the end card is the meme's own emoji, kept on purpose.
+- sync: 144 hits voiced from the beat grid and word timings; master -14.1 LUFS / -1.2 dBTP.
+
+Worst three remaining (for a next pass, not blocking):
+1. [b312-320] The SYDNEY decode is white serif on flat black: strong, but the only fully 2-D black frame in Act III → put the decode over the dark star field with the turn counter's last pip fading behind it.
+2. [b376-388] The halo letters still bloom into a teal wash at their brightest → cap the letters' emissive in halo mode at 0.5.
+3. [b424-436] The reboot greeting is a quiet 6 s; the push-in and the b432.5 glitch carry it, but a second glitch at b429 would keep the 4 s rhythm.
+
+Checks failed: none.
+Verdict: READY
