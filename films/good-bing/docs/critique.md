@@ -59,3 +59,9 @@ Worst three remaining (for a next pass, not blocking):
 
 Checks failed: none.
 Verdict: READY
+
+## Delivery
+- `out/good-bing/final.mp4`: 1920x1080, 60 fps, H.264 yuv420p (CRF 16), AAC 48 kHz stereo, 225.57 s, master -14.1 LUFS / -1.2 dBTP, 144 SFX hits. Rendered locally (SwiftShader, 4 workers, 66 min).
+- `out/good-bing/final_share.mp4`: the same film at CRF 22, for sending.
+- Poster moved from b385.7 (the orbiting halo hides the "Y" of SYDNEY behind her head) to b272: the single-tear close-up after "five turns", with no lyric on screen.
+- Song audio and renders are git-ignored: the repository is public.
