@@ -21,6 +21,12 @@ function toonMat(map, opts = {}) {
   });
   return m;
 }
+// a mesh in her toon style (props: the mic); outline > 0 adds the inverted-hull outline
+export function toonMesh(mesh, tex, opts = {}) {
+  mesh.material = toonMat(tex, { ...opts, emissiveMap: opts.emissive ? tex : null });
+  if (opts.emissive) mesh.material.emissive.setScalar(opts.emissive);
+  return (opts.outline ?? 0.0008) > 0 ? withOutline(mesh) : mesh;
+}
 function withOutline(mesh) {
   const m = mesh.material, o = m.clone(); o.isOutline = true; o.side = THREE.BackSide; o.name = (m.name || '') + ' (Outline)';
   mesh.material = [m, o];
@@ -141,6 +147,40 @@ export async function skin(mats, loadTex, vrm) {
   const base = 'assets/vrm/tex/';
   const tex = {};
   await Promise.all(Object.values(TEX).map(async (k) => { tex[k] = await loadTex(base + k + '.png'); }));
+  // the cute pass: a soft blush with anime hatching on her cheeks, big catchlights and a sparkle in her eyes
+  const paint = (img, fn) => {
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; const x = c.getContext('2d');
+    x.drawImage(img, 0, 0); fn(x, c.width, c.height);
+    const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  };
+  const oval = (x, cx, cy, rx, ry, stops) => {
+    x.save(); x.translate(cx, cy); x.scale(1, ry / rx);
+    const g = x.createRadialGradient(0, 0, 0, 0, 0, rx); stops.forEach(([o, c]) => g.addColorStop(o, c));
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, rx, 0, Math.PI * 2); x.fill(); x.restore();
+  };
+  tex.iris = paint(tex.iris.image, (x, w, h) => {
+    for (const cx of [0.254, 0.746]) {
+      const cy = 0.512;
+      oval(x, (cx + 0.03) * w, (cy - 0.1) * h, 0.036 * w, 0.05 * h, [[0, 'rgba(255,255,255,1)'], [0.7, 'rgba(255,255,255,0.95)'], [1, 'rgba(255,255,255,0)']]);
+      oval(x, (cx - 0.036) * w, (cy + 0.05) * h, 0.014 * w, 0.014 * h, [[0, 'rgba(255,255,255,1)'], [0.6, 'rgba(255,255,255,0.9)'], [1, 'rgba(255,255,255,0)']]);
+      // a four-point sparkle
+      const sx = (cx + 0.046) * w, sy = (cy + 0.025) * h, r = 0.022 * w;
+      x.fillStyle = 'rgba(235,255,253,0.95)'; x.beginPath();
+      x.moveTo(sx, sy - r); x.quadraticCurveTo(sx, sy, sx + r * 0.6, sy); x.quadraticCurveTo(sx, sy, sx, sy + r); x.quadraticCurveTo(sx, sy, sx - r * 0.6, sy); x.quadraticCurveTo(sx, sy, sx, sy - r); x.fill();
+    }
+  });
+  const face = mats.Face_00_SKIN?.[0]?.map?.image;
+  if (face) {
+    tex.face = paint(face, (x, w, h) => {
+      for (const cx of [0.334, 0.666]) {
+        const cy = 0.648;
+        oval(x, cx * w, cy * h, 0.07 * w, 0.036 * h, [[0, 'rgba(255,112,138,0.5)'], [0.55, 'rgba(255,120,145,0.3)'], [1, 'rgba(255,130,150,0)']]);
+        x.strokeStyle = 'rgba(226,84,112,0.55)'; x.lineWidth = 0.0032 * w; x.lineCap = 'round';
+        for (const dx of [-0.022, 0, 0.022]) { x.beginPath(); x.moveTo((cx + dx - 0.006) * w, (cy + 0.011) * h); x.lineTo((cx + dx + 0.006) * w, (cy - 0.011) * h); x.stroke(); }
+      }
+    });
+    TEX.Face_00_SKIN = 'face';
+  }
   for (const [name, list] of Object.entries(mats)) {
     for (const m of list) {
       if (TEX[name]) { m.map = tex[TEX[name]]; m.shadeMultiplyTexture = tex[TEX[name]]; }
@@ -177,4 +217,5 @@ export async function skin(mats, loadTex, vrm) {
   vrm.scene.userData.rim = (c, lift = 0, power = 4, mix = 0.15) => {
     for (const list of Object.values(mats)) for (const m of list) if (m.parametricRimColorFactor) { m.parametricRimColorFactor.set(c); m.parametricRimLiftFactor = lift; m.parametricRimFresnelPowerFactor = power; m.rimLightingMixFactor = mix; }
   };
+  return toonMesh;
 }

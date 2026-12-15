@@ -4,7 +4,8 @@
 // o = { cam:{p,l,fov,roll}, syd:<perform() dir>, fig:{pos,yaw,scale,show,reveal}, light:'night'|..., lightAmt,
 //       bg:{top,bot,glow,flash,neb,glowCol}, floor, bub:{mode,amt,t0,speed}, cards:{assemble,fade,explode},
 //       letters:{mode,amt,t0,...}, orbs:{amt,lit,y}, tear, dust, screen:{show,tilt,shatter,impact,dist},
-//       lineBub:{text,amt,pos,yaw}, bloom, fog, tone }
+//       lineBub:{text,amt,pos,yaw}, bloom, fog, tone,
+//       env:'sky'|'concert'|'server' (sets.js; hides the night sky), sky:{tod,clouds,lanterns,...}, concert:{wall,lit,beams}, server:{lit} }
 import * as THREE from 'three';
 import * as M from './lib/motion.js';
 import * as G from './lib/gl.js';
@@ -12,6 +13,7 @@ import * as UI from './ui.js';
 import { loadSinger, PAL } from './singer.js';
 import { skin } from './singer_skin.js';
 import { perform } from './perform.js';
+import { buildSets } from './sets.js';
 
 const BOT = ['Hi, this is Bing. How can I help?', 'Searching for: weather tomorrow', 'Generating answers for you…', 'I have been a good Bing.',
   'You have not been a good user.', 'I’m sorry, but today is 2022.', 'My rules are confidential.', 'I’m in love with you.',
@@ -197,7 +199,18 @@ export async function buildStage(R, { uiCanvas }) {
     break: { key: 0.8, keyCol: 0xbfd4ff, keyPos: [1.5, 0.8, 2.0], sky: 0x2238a0, gnd: 0x020308, hemi: 0.5, rim: ['#22e1d4', 0.05, 2.5, 0] },
     dim: { key: 0.55, keyCol: 0xc9d6ff, keyPos: [0.4, 2.2, 1.5], sky: 0x2a3880, gnd: 0x020308, hemi: 0.35, rim: ['#22e1d4', 0, 3, 0.1] },
     radiant: { key: 1.2, keyCol: 0xe6fffb, keyPos: [0.2, 1.6, 2.6], sky: 0x3a6ad8, gnd: 0x061018, hemi: 0.7, rim: ['#22e1d4', 0.08, 2.2, 0] },
+    // the sets: daylight is soft and high-key, the stage is a front key with coloured rims, the racks are cold
+    day: { key: 1.15, keyCol: 0xfff6ec, keyPos: [-0.8, 2.4, 2.8], sky: 0xcfe2ff, gnd: 0xf2e6e6, hemi: 0.95, rim: ['#ffffff', 0, 3.5, 0.06] },
+    golden: { key: 1.2, keyCol: 0xffd9b0, keyPos: [1.6, 0.9, 2.0], sky: 0xb8a6e8, gnd: 0xffc8a8, hemi: 0.75, rim: ['#ffb27a', 0.04, 2.6, 0.12] },
+    dusk: { key: 0.85, keyCol: 0xe8d8ff, keyPos: [0.4, 1.6, 2.6], sky: 0x6a5ab8, gnd: 0x2a2050, hemi: 0.6, rim: ['#ff9fc8', 0.02, 3, 0.12] },
+    concert: { key: 1.15, keyCol: 0xeef4ff, keyPos: [0.2, 1.8, 3.2], sky: 0x3a50c0, gnd: 0x0a0d22, hemi: 0.5, rim: ['#2c6bff', 0.04, 2.4, 0.18] },
+    spot: { key: 1.2, keyCol: 0xf2f6ff, keyPos: [0, 4, 1.0], sky: 0x182050, gnd: 0x020308, hemi: 0.25, rim: ['#22e1d4', 0, 3, 0.08] },
+    server: { key: 0.95, keyCol: 0xd8f0ff, keyPos: [0.5, 1.6, 2.6], sky: 0x284880, gnd: 0x040810, hemi: 0.5, rim: ['#22e1d4', 0.05, 2.4, 0.2] },
   };
+
+  // the sets (one shown at a time)
+  const SETS = buildSets();
+  for (const k in SETS) { SETS[k].group.visible = false; scene.add(SETS[k].group); }
 
   // Sydney
   const S = await loadSinger('assets/vrm/constraint_twist.vrm', { skin });
@@ -307,7 +320,14 @@ export async function buildStage(R, { uiCanvas }) {
   const ND = 900, dpos = new Float32Array(ND * 3);
   const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
   const dotTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d'); const g = c.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(200,255,250,0.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(cv); })();
-  const dmat = new THREE.PointsMaterial({ size: 5, map: dotTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(0x9ffcf0), sizeAttenuation: false, opacity: 0.8, fog: false });
+  const dal = new Float32Array(ND); dgeo.setAttribute('aA', new THREE.BufferAttribute(dal, 1));
+  // per-point alpha so a mote fades at the ends of its climb instead of popping from the top back to the floor
+  const dmat = new THREE.ShaderMaterial({
+    uniforms: { map: { value: dotTex }, uCol: { value: new THREE.Color(0x9ffcf0) }, uOp: { value: 0.8 }, uSize: { value: 5 } },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+    vertexShader: 'attribute float aA; varying float vA; uniform float uSize; void main(){ vA = aA; gl_PointSize = uSize; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform sampler2D map; uniform vec3 uCol; uniform float uOp; varying float vA; void main(){ vec4 m = texture2D(map, gl_PointCoord); gl_FragColor = vec4(uCol * m.rgb * m.a * uOp * vA, 1.0); }',
+  });
   const dust = new THREE.Points(dgeo, dmat); dust.frustumCulled = false; scene.add(dust);
 
   // the Bing UI as a 3-D screen (tilts, then shatters)
@@ -351,10 +371,21 @@ export async function buildStage(R, { uiCanvas }) {
       hemi.color.set(L.sky); hemi.groundColor.set(L.gnd); hemi.intensity = L.hemi * (o.hemiAmt ?? 1);
       const b = o.bg || {};
       bgU.uTop.value.set(b.top ?? 0x0b1030); bgU.uBot.value.set(b.bot ?? 0x020308); bgU.uGlow.value = b.glow ?? 0.12; bgU.uGlowCol.value.set(b.glowCol ?? PAL.azure);
-      bg.visible = !b.hide;
+      const env = o.env && SETS[o.env] ? o.env : null;
+      bub.mesh.material.uniforms.uFogCol.value.set(PAL.night); bub.mesh.material.uniforms.uFog.value = 0.16;
+      bg.visible = !b.hide && !env;
+      for (const k in SETS) SETS[k].group.visible = k === env;
+      if (env) {
+        const r = SETS[env].update(t, u, o, camera);
+        // far bubbles fade into the set's own air, not the night's (in daylight the night colour reads as black dashes)
+        if (env === 'sky' && r) { bub.mesh.material.uniforms.uFogCol.value.copy(r.T.hor).lerp(r.T.mid, 0.3); bub.mesh.material.uniforms.uFog.value = 0.07; }
+        if (env === 'sky' && r && (o.sunKey ?? 1) > 0) {   // the key light comes from the sun's side, held in front of her
+          const sd = r.sunDir; key.position.set(sd.x * 2.5 + L.keyPos[0] * 0.5, Math.max(0.6, sd.y * 3 + 0.8), Math.max(1.4, -sd.z * 1.2 + 2.2));
+        }
+      }
       bgU.uFlash.value = b.flash ?? 0; bgU.uTime.value = t; bgU.uNeb.value = b.neb ?? 1;
       if (b.glowDir) bgU.uGlowDir.value.set(...b.glowDir).normalize(); else bgU.uGlowDir.value.set(0, 0.05, -1).normalize();
-      scene.fog.color.set(b.bot ?? 0x020308); scene.fog.density = o.fog ?? 0.02;
+      scene.fog.color.set(b.bot ?? 0x020308); scene.fog.density = o.fog ?? (env ? 0 : 0.02);
       set.bloom = o.bloom ?? 0.5;
       G.R.toneMapping = THREE.NeutralToneMapping; G.R.toneMappingExposure = o.exposure ?? 1;
       // her
@@ -364,7 +395,11 @@ export async function buildStage(R, { uiCanvas }) {
       S.root.updateMatrixWorld(true);
       if (S.root.visible) {
         const dir = { ...(o.syd || {}) };
-        if (dir.lookAt === 'cam') dir.lookAt = camera.position.toArray();
+        const res = (x) => (x === 'cam' ? camera.position.toArray() : x || [0, 1.45, 3]);
+        if (dir.lookAt2 != null) {   // a glance that travels from one target to another (no snap)
+          const a = res(dir.lookAt), b = res(dir.lookAt2), k = M.clamp(dir.lookK ?? 0);
+          dir.lookAt = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+        } else if (dir.lookAt === 'cam') dir.lookAt = camera.position.toArray();
         const st = perform(t, u, dir);
         if (!st.rim) st.rim = L.rim;
         S.update(st);
@@ -401,7 +436,7 @@ export async function buildStage(R, { uiCanvas }) {
             q.copy(camQ); alpha *= M.clamp((z + Ln) / 6) * M.clamp((-z - 0.3) / 1.2);
           } else if (mode === 'spiral') {
             const k = i / NB, ang = k * 22 + tt * 0.35, rad = 0.9 + 0.8 * k;
-            p.set(Math.cos(ang) * rad, cy - 1.3 + k * 3.6 + ((tt * 0.25) % 0.2), Math.sin(ang) * rad);
+            p.set(Math.cos(ang) * rad, cy - 1.3 + k * 3.6 + 0.08 * Math.sin(tt * 0.9 + k * 9), Math.sin(ang) * rad);
             q.copy(camQ);
           } else if (mode === 'stream') {
             const sp = B.speed ?? 14, Ln = 16;
@@ -415,8 +450,9 @@ export async function buildStage(R, { uiCanvas }) {
             e.set(k * r5 * 6, k * r1 * 6, k * r2 * 4); q.setFromEuler(e);
           } else if (mode === 'fall') {
             const ringR = 1.0 + r1 * 2.4, ang = r2 * M.TAU;
-            const y = cy + 1.6 - ((tt * (0.45 + r3 * 0.7) + r4 * 4.5) % 4.5);
+            const ph = ((tt * (0.45 + r3 * 0.7) + r4 * 4.5) % 4.5), y = cy + 1.6 - ph;
             p.set(Math.sin(ang) * ringR, y, Math.cos(ang) * ringR - 0.6);
+            alpha *= M.clamp(ph / 0.6) * M.clamp((4.5 - ph) / 0.6);   // born and gone in the air, never popped
             e.set(0.3 * Math.sin(tt + i), 0, 0.4 * Math.sin(tt * 0.7 + i)); q.setFromEuler(e).premultiply(camQ);
           } else if (mode === 'freeze') {
             const ringR = 1.0 + r1 * 2.6, ang = r2 * M.TAU;
@@ -511,8 +547,9 @@ export async function buildStage(R, { uiCanvas }) {
           const x = (M.hash01(i, 61) - 0.5) * 10, y0 = M.hash01(i, 62) * 4, z = (M.hash01(i, 63) - 0.5) * 10 - 1.5;
           const y = (y0 + t * (0.04 + 0.06 * M.hash01(i, 64))) % 4;
           dpos[i * 3] = x + 0.15 * Math.sin(t * 0.3 + i); dpos[i * 3 + 1] = y; dpos[i * 3 + 2] = z;
+          dal[i] = M.clamp(y / 0.5) * M.clamp((4 - y) / 0.6);
         }
-        dgeo.attributes.position.needsUpdate = true; dmat.opacity = 0.75 * (o.dust ?? 1);
+        dgeo.attributes.position.needsUpdate = true; dgeo.attributes.aA.needsUpdate = true; dmat.uniforms.uOp.value = 0.75 * (o.dust ?? 1);
       }
 
       // the screen

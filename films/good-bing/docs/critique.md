@@ -65,3 +65,36 @@ Verdict: READY
 - `out/good-bing/final_share.mp4`: the same film at CRF 22, for sending.
 - Poster moved from b385.7 (the orbiting halo hides the "Y" of SYDNEY behind her head) to b272: the single-tear close-up after "five turns", with no lyric on screen.
 - Song audio and renders are git-ignored: the repository is public.
+
+# Revision 2 (the user's notes)
+Notes: 1) random stutters, 2) hands and poses wonky and clipping (give her a mic), 3) not cute and innocent enough, 4) too many shots of her singing in a starry void.
+
+What changed:
+- Stutters: measured with a frame-difference pass over the delivered file (duplicate and jump frames away from cuts). Causes found and fixed: hair sway driven by the syllable envelope (now the slow energy curve); pose and glance switches inside shots (now one blended choreography track and blended glances); the bubble spiral's sawtooth, the falling bubbles' and dust's wrap-around pops (now continuous or faded at the ends); slammed lyrics that vanished in one frame when the next line came (now a 0.12 s exit); the chorus-2 bubble-mode switch (now on a cut).
+- Hands: an IK rig (arms to targets, knees bent with the feet planted, fingers posed per gesture) and a handheld mic in her right hand; 15 gestures checked on model sheets from front, three-quarter and side.
+- Cute: eye highlights and sparkles, blush, a soft default smile, curious head tilts, happy closed-eye smiles on "good Bing", waves, peace signs, a heart hand, an idol dance.
+- Sets: a server hall (racks with blinking LEDs that power down by distance), Bing-daylight sea with a chat-bubble island, a concert stage (LED wall, beams, 560 lightsticks that wave on the beat and go dark on "user"), golden hour with lanterns. The starry void is left only under two glitches and the love scene.
+
+## Round 4
+| hook | read | motion | variety | brand | sync | min |
+|  8   |  8   |   7    |    9    |   8   |  8   |  7  |
+Worst three:
+1. [b305] Turn four: the camera sat inside a rack (empty frame) → all turn cameras kept inside her aisle.
+2. [b224-236, b352-376] Daylight shots milky: far bubbles faded to the night's fog colour (black dashes in daylight) and the island glared white → bubbles fade into the sky's own colour; fewer bubbles where lanterns lead; island darkened.
+3. [b172] The LED-wall heart bloomed into a white blob → drawn as an outline like the smiley.
+
+## Round 5
+| hook | read | motion | variety | brand | sync | min |
+|  8   |  8   |   8    |    9    |   8   |  8   |  8  |
+- motion: test ranges b144-152, b228-236, b374-386 through the stutter pass: no duplicate frames; every jump is a cut.
+Worst three:
+1. [b262-270] The hall from above read as black slabs → rack tops get a faint panel and lit edges; the wide is brighter.
+2. [b352-360] The island still read as a flat white disc → darker clearcoat material; it now shows its bevel and shading.
+3. [b192-196] The love scene is still her over a flat 2-D gradient (kept: the binary heart needs the dark).
+
+## Round 6
+| hook | read | motion | variety | brand | sync | min |
+|  8   |  8   |   8    |    9    |   8   |  8   |  8  |
+- Sheets after the fixes: the island holds its shape in day and golden light; hall wide reads; no blank frames.
+Remaining (not blocking): her face is a little dark when the golden-hour sun is behind her (b356); the chat-bubble island's tail is rarely in shot.
+Verdict: READY

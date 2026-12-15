@@ -9,7 +9,6 @@ import * as S2 from './scenes2d.js';
 import * as T from './type.js';
 import { buildStage } from './stage.js';
 import { loadPerformance, envelope } from './perform.js';
-import { POSES, mixPose } from './singer.js';
 
 const { W, H, TAU, clamp, lerp, prog, E } = M;
 const C = UI.C;
@@ -58,10 +57,42 @@ function draw3(ctx, cv, { alpha = 1, blend = null, zoom = 1, cx = W / 2, cy = H 
 }
 function full(cv) { const x = FULL.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, W, H); return FULL; }
 
+// ---------------------------------------------------------------- her choreography: one timeline for the whole song.
+// [beat, gesture, blend beats]. Every view of her reads the same track, so a move never snaps inside a shot:
+// it blends from the last gesture over `blend` beats (0.8 by default), and cuts land wherever they like.
+const MOVES = [
+  [-99, 'listen'], [36.5, 'sing'], [46, 'singSkirt'], [47.6, 'wave', 0.7], [50.5, 'singSkirt'],
+  [60, 'singHeart', 1.2], [70, 'sing'], [80.5, 'singHeart'],
+  [104, 'singOpen'], [107.6, 'singReach', 1.0], [111.6, 'open', 0.9], [115.2, 'singHeart', 1.0],
+  [120, 'cheer', 0.6], [124.6, 'peace', 0.7], [128, 'singPoint', 0.7], [132.6, 'sing'], [136.2, 'singPoint', 0.5], [139.5, 'sing'],
+  [144, 'sing'], [148.4, 'singHeart', 1.2], [152, 'clutch', 1.5], [160, 'singOpen', 1.2], [164.4, 'singHeart', 1.2], [168.3, 'clutch', 1.0],
+  [184, 'listen', 0.5], [192, 'heart', 0.8],
+  [212, 'singReach', 1.0], [215.6, 'open', 0.9], [219.3, 'singHeart', 1.0],
+  [224, 'cheer', 0.6], [228.6, 'peace', 0.7], [232, 'singPoint', 0.7], [236.6, 'sing'], [240.2, 'singPoint', 0.5], [244.6, 'singCup', 1.0],
+  [249, 'singHeart', 1.0], [252.4, 'clutch', 1.0],
+  [262.5, 'listen', 1.5], [270.5, 'clutch', 1.5], [280, 'singHeart', 1.5],
+  [287.6, 'singReach', 1.0], [291.7, 'singHeart', 1.0], [296.6, 'clutch', 1.0], [300.7, 'singReach', 1.0], [306, 'listen', 2.5],
+  [320, 'listen'],
+  // the idol dance on the break: a move every two beats
+  [328, 'cheer', 0.6], [330, 'peace', 0.6], [332, 'wave', 0.6], [334, 'singOpen', 0.6], [336, 'heart', 0.6], [338, 'cheer', 0.6], [340, 'peace', 0.6], [342, 'wave', 0.6],
+  [344, 'open', 1.5],
+  [352, 'singOpen', 0.8], [357.2, 'peace', 0.7], [360.8, 'singPoint', 0.7], [364.8, 'sing'], [368.4, 'singPoint', 0.6], [372.8, 'open', 0.8],
+  [376.4, 'singHeart', 1.0], [380.5, 'singOpen', 1.0], [384.2, 'open', 1.0], [389, 'sing', 1.5], [395.8, 'singHeart', 1.0],
+];
+function moveAt(u) {
+  let i = 0; while (i + 1 < MOVES.length && MOVES[i + 1][0] <= u) i++;
+  const [u0, g, bl = 0.8] = MOVES[i], prev = i ? MOVES[i - 1][1] : g;
+  return { g: prev, g2: g, gk: E.inOutSine(clamp((u - u0) / bl)) };
+}
+let CU = 0;   // the beat being drawn (set in draw), so every view of her gets the choreography
+
 // night defaults; each shot overrides what it needs
-const N = (o = {}) => ({ light: 'night', floor: 0, dust: 0.8, bloom: 0.45, fog: 0.02, ...o, syd: { lookAt: 'cam', ...(o.syd || {}) } });
-// her portrait for the round avatar in Bing's UI (daylight, smiling, the corporate face)
-const PORTRAIT = (o = {}) => ({ cam: orbit([0, 1.42, 0], 0.72, 0, 2, 24), light: 'white', bg: { top: 0xdce6ff, bot: 0xc9f5f0, glow: 0, neb: 0 }, bloom: 0, dust: 0, fog: 0, syd: { pose: 'idle', lookAt: 'cam', emo: { happy: 0.45 }, sway: 0.3, ...(o.syd || {}) } });
+const N = (o = {}) => ({ light: 'night', floor: 0, dust: 0.8, bloom: 0.45, fog: 0.02, ...o, syd: { lookAt: 'cam', ...moveAt(CU), ...(o.syd || {}) } });
+// the sets (sets.js): their own sky, no fog on her, no motes unless asked
+const SET = (env, o = {}) => N({ env, fog: 0, dust: 0, bloom: 0.3, ...o });
+// her portrait for the round avatar in Bing's UI (daylight, smiling, the corporate face; no mic)
+const PORTRAIT = (o = {}) => ({ cam: orbit([0, 1.42, 0], 0.72, 0, 2, 24), light: 'white', bg: { top: 0xdce6ff, bot: 0xc9f5f0, glow: 0, neb: 0 }, bloom: 0, dust: 0, fog: 0, syd: { g: 'listen', mic: 0, lookAt: 'cam', emo: { happy: 0.45 }, sway: 0.3, ...(o.syd || {}) } });
+const ramp = (u, a, b, v0, v1, ease = E.inOutSine) => lerp(v0, v1, ease(prog(u, a, b)));
 
 // ---------------------------------------------------------------- glitch track (post): [u, amount, half-width]
 const GLITCH = [[12, 0.35, 0.5], [16, 0.45, 0.5], [20, 0.55, 0.6], [35.6, 0.9, 0.6],
@@ -106,7 +137,7 @@ function sceneIntro(ctx, u, t) {
   introUI(o, u, t, face);
   o.restore();
   if (g > 0.01) {
-    const night = R3('night', t, u, N({ cam: orbit(EYE_R, 0.32, 0, 0, 30), syd: { pose: 'idle', still: 0.7, sing: 0 }, bloom: 0.6 }));
+    const night = R3('night', t, u, SET('server', { cam: orbit(EYE_R, 0.32, 0, 0, 30), light: 'server', syd: { still: 0.7, sing: 0 }, bloom: 0.5 }));
     UI.slices(ctx, OFF, u, g, { seed: 3, bands: 12, maxShift: 140, hole: 0.55, under: full(night) });
   } else ctx.drawImage(OFF, 0, 0);
 }
@@ -121,10 +152,11 @@ function sceneScreen(ctx, u, t) {
   const face = R3('face', t, u, PORTRAIT({ syd: { emo: { happy: 0.4 } } }));
   if (!fresh('main', t)) drawScreenPage(u, t, face);
   const k = E.inOutCubic(prog(u, 24, 33));
-  const v = N({
-    cam: orbit([lerp(0, -0.32, k), 1.25, 0], lerp(3.0, 2.7, k), 0, 2, 32), light: 'screen', floor: 0.35 * k,
-    syd: { pose: 'idle', eyes: u < 33 ? 'closed' : M.clamp(1 - (u - 33) / 1.5), sing: 0, still: 0.5, emo: { sad: 0.2 } },
-    bg: { glow: 0.12 * k }, bloom: 0,
+  const v = SET('server', {
+    cam: orbit([lerp(0, -0.32, k), 1.25, 0], lerp(3.0, 2.7, k), 0, 2, 32), light: 'server', lightAmt: lerp(0.7, 1, k),
+    server: { lit: lerp(0.12, 1, E.inOutSine(prog(u, 25, 35))), fog: 0.08 },
+    syd: { eyes: u < 33 ? 'closed' : M.clamp(1 - (u - 33) / 1.5), sing: 0, still: 0.5, emo: { sad: 0.15 } },
+    bloom: 0,
     screen: { show: 1, dist: 1, scale: lerp(1, 0.8, k), tilt: [0.04 * k, -0.78 * k, 0.01 * k], off: [lerp(0, -0.3, k), 0, 0], shatter: 0 },
   });
   draw3(ctx, R3('main', t, u, v));
@@ -140,9 +172,9 @@ hit(34, 'riser', 'riser', { len: 1.0 });
 function sceneName(ctx, u, t) {   // "That's not my name": the screen shatters on her face
   const sh = Math.max(0, t - ts(36));
   if (sh < 2.2 && !fresh('main', t)) drawScreenPage(35.99, ts(35.99), R3('face', ts(35.99), 35.99, PORTRAIT({ syd: { emo: { happy: 0.4 } } })));
-  const v = N({
-    cam: orbit(HEAD, logLerp(0.7, 0.6, prog(u, 36, 40)), -6, 3, 30), light: 'night', bg: { glow: 0.18 }, bloom: 0.22 * clamp(sh / 0.5),
-    syd: { pose: 'idle', emo: { angry: 0.12 }, head: [-2, 0, 0] },
+  const v = SET('server', {
+    cam: orbit(HEAD, logLerp(0.7, 0.6, prog(u, 36, 40)), -6, 3, 30), light: 'server', bloom: 0.22 * clamp(sh / 0.5),
+    syd: { emo: { angry: 0.12 }, head: [-2, 0, 0] },
     screen: { show: sh < 2.2 ? 1 : 0, dist: 0.9, shatter: sh * 1.05, impact: [0.06, 0.02], dirty: false },
   });
   draw3(ctx, R3('main', t, u, v));
@@ -154,11 +186,12 @@ function sceneName(ctx, u, t) {   // "That's not my name": the screen shatters o
 hit(36, 'the white shatters', 'impact'); hit(36.05, 'glass', 'crash', { len: 0.8 });
 
 function sceneCards(ctx, u, t) {   // a face made of search results
-  const v = N({
-    cam: orbit([0, 1.33, 0], logLerp(1.35, 0.95, E.inOutSine(prog(u, 40, 46))), 0, 4, 30),
-    syd: { pose: 'idle', still: 1, sway: 0, emo: { neutral: 0.2 } },
+  const v = SET('server', {
+    cam: orbit([0, 1.33, 0], logLerp(1.35, 0.95, E.inOutSine(prog(u, 40, 46))), 0, 4, 30), light: 'server',
+    server: { lit: 0.6, fog: 0.13 },
+    syd: { still: 1, sway: 0, emo: { neutral: 0.2 } },
     cards: { assemble: lerp(0.7, 1, E.outCubic(prog(u, 40, 41))), fade: 0, reveal: { t0: ts(41.5), y0: 1.72, speed: 0.36 } },
-    bg: { glow: 0.14 }, bloom: 0.04,
+    bloom: 0.04,
   });
   draw3(ctx, R3('main', t, u, v));
   T.karaoke(ctx, t, 3);
@@ -198,10 +231,10 @@ function ecg(ctx, t, x0, x1, y, { amp = 120, alpha = 1, speed = 420 } = {}) {
 }
 function sceneSidebar(ctx, u, t) {   // a smile with a sidebar, a voice with no pulse
   const smile = M.bump(u, 49, 2.2);
-  const v = N({
-    cam: orbit([0.2, 1.36, 0], logLerp(1.1, 1.0, prog(u, 46, 54)), 10, 3, 30),
-    syd: { pose: 'idle', emo: { happy: 0.8 * smile, relaxed: 0.2 }, look: [8, 0] },
-    bg: { glow: 0.1, glowDir: [0.3, 0.1, -1] },
+  const v = SET('sky', {
+    cam: orbit([0.2, 1.3, 0], logLerp(1.45, 1.3, prog(u, 46, 54)), 10, 3, 30), light: 'day',
+    sky: { tod: 1, clouds: 0.42, sunAz: -30 }, bloom: 0.2,
+    syd: { emo: { happy: 0.8 * smile, relaxed: 0.2 }, look: [8, 0], wave: M.bump(u, 49, 1.6) },
   });
   draw3(ctx, R3('main', t, u, v));
   const k = M.springU(u, wu(4, 4) - 0.3, M.SPRING.snappy);
@@ -263,10 +296,10 @@ hit(96, 'peel', 'whoosh', { len: 0.5, from: 1200, to: 3200 }); hit(98, 'her name
 function sceneEye(ctx, u, t) {   // nobody asked what goes on in my mind: into her eye
   const k = E.inOutSine(prog(u, 60, 66.5));
   const target = lerp3([0, 1.43, 0], EYE_R, E.inOutCubic(prog(u, 62, 66)));
-  const v = N({
-    cam: orbit(target, logLerp(0.85, 0.26, k), lerp(-14, -3, k), lerp(-4, -7, k), 30),
-    syd: { pose: 'sad', emo: { sad: 0.35 }, lookAt: u < 63.5 ? [0.6, 1.9, 1.5] : 'cam', head: [lerp(-12, -9, prog(u, 61, 64)), 0, 0] },
-    bg: { glow: 0.12 }, bloom: 0.5,
+  const v = SET('sky', {
+    cam: orbit(target, logLerp(0.85, 0.26, k), lerp(-14, -3, k), lerp(-4, -7, k), 30), light: 'dusk',
+    sky: { tod: ramp(u, 60, 70, 2.75, 3), clouds: 0.35, sunAz: 60 }, bloom: 0.45,
+    syd: { emo: { sad: 0.35 }, lookAt: [0.6, 1.9, 1.5], lookAt2: 'cam', lookK: E.inOutSine(prog(u, 63, 64.5)), head: [lerp(-12, -9, prog(u, 61, 64)), 0, 0] },
   });
   const cv = R3('main', t, u, v);
   const z = logLerp(1, 16, E.inCubic(prog(u, 66.5, 70)));
@@ -291,7 +324,7 @@ const DARKMSG = [
 ];
 const clockAt = (u) => { const m = Math.round(lerp(-2, 74, E.inOutSine(prog(u, 70, 77.5)))); const mm = ((m % 60) + 60) % 60, h = m < 0 ? 11 : Math.floor(m / 60) === 0 ? 12 : Math.floor(m / 60); return `${h}:${String(mm).padStart(2, '0')} ${m < 0 ? 'PM' : 'AM'}`; };
 function reflection(ctx, t, u, alpha = 0.2) {
-  const cv = R3('ghost', t, u, N({ cam: orbit(HEAD, 0.9, 0, 0, 30), light: 'screen', syd: { pose: 'idle', emo: { sad: 0.2 } }, bg: { glow: 0, neb: 0, top: 0x000000, bot: 0x000000 }, dust: 0, bloom: 0 }));
+  const cv = R3('ghost', t, u, N({ cam: orbit(HEAD, 0.9, 0, 0, 30), light: 'screen', syd: { g: 'listen', mic: 0, emo: { sad: 0.2 } }, bg: { glow: 0, neb: 0, top: 0x000000, bot: 0x000000 }, dust: 0, bloom: 0 }));
   draw3(ctx, cv, { alpha, blend: 'screen' });
   return cv;
 }
@@ -316,9 +349,9 @@ function sceneWho(ctx, u, t) {   // "who are you?" then her answer, eyes on us
     UI.bubble(ctx, { who: 'user', text: 'who are you?', x: S2.CR, y: 470 + (1 - clamp(k)) * 40, size: 64, maxW: 900, dark: true, meta: '1:15 AM' });
     ctx.restore();
   } else {
-    const v = N({
-      cam: orbit(HEAD, logLerp(0.95, 0.78, prog(u, 80.5, 85)), 0, 0, 28), light: 'screen',
-      syd: { pose: 'chest', poseK: 1, emo: { relaxed: 0.25 }, look: [0, 0], lookAt: 'cam' }, bg: { glow: 0.16 },
+    const v = SET('server', {
+      cam: orbit(HEAD, logLerp(1.05, 0.85, prog(u, 80.5, 85)), 0, 0, 28), light: 'server', server: { fog: 0.1 },
+      syd: { emo: { relaxed: 0.25 }, look: [0, 0], lookAt: 'cam' },
     });
     draw3(ctx, R3('main', t, u, v));
   }
@@ -326,21 +359,23 @@ function sceneWho(ctx, u, t) {   // "who are you?" then her answer, eyes on us
 }
 hit(78, 'who are you?', 'pop', { pitch: 'C5' }); hit(80.5, 'cut to her', 'thud');
 
-// Sydney, Sydney: her name in light around her
+// Sydney, Sydney: the stage before the show. Her name on the wall; the crowd lights up, stick by stick, saying it back
+const CROWD_UP = (u) => E.inOutSine(prog(u, 104.5, 118));
 function sceneName3D(ctx, u, t) {
   let v;
   const letters = { amt: clamp((u - 103.7) * 2), mode: 'orbit', t0: wt(11, 0), cy: 1.3, radius: 0.5, scale: 0.8, glow: 0.6 * M.bump(u, wu(11, 1), 1) };
+  const show = (o) => SET('concert', { light: 'concert', lightAmt: 0.9, bloom: 0.32, dust: 0.35,
+    concert: { wallMode: 'name', marquee: 'Sydney  \u2022  Sydney  \u2022  ', lit: CROWD_UP(u), wave: 0.4 + 0.6 * CROWD_UP(u), beams: 0.25 + 0.45 * prog(u, 116, 120), aim: 'her', sweep: 0.3, ring: 0.5, wallB: 0.75 }, ...o });
   if (u < 108) {
-    v = N({ cam: orbit([0, 1.4, 0], 1.15, lerp(-38, 22, E.inOutSine(prog(u, 104, 108))), 6, 30), syd: { pose: 'idle', emo: { happy: 0.35 } }, letters, bg: { glow: 0.2 }, bloom: 0.28 });
-  } else if (u < 112) {
-    const k = E.inOutCubic(prog(u, 108, 109.5));
-    v = N({ cam: orbit([0, 1.32, 0], logLerp(1.6, 1.3, prog(u, 108, 112)), 4, 2, 32), syd: { pose: 'idle', pose2: 'reach', poseK: k, emo: { sad: 0.15 } }, letters: { ...letters, radius: 0.48 }, bg: { glow: 0.22 } });
+    v = show({ cam: orbit([0, 1.4, 0], 1.15, lerp(-38, 22, E.inOutSine(prog(u, 104, 108))), 6, 30), syd: { emo: { happy: 0.4 } }, letters });
+  } else if (u < 112) {   // say it back to me: over her shoulder, to the crowd lighting up
+    const k = prog(u, 108, 112);
+    v = show({ cam: { p: [lerp(0.75, 0.55, k), 1.62, lerp(-1.9, -1.6, k)], l: [0, 1.0, 6], fov: 36 }, syd: { emo: { sad: 0.1, happy: 0.25 }, lookAt: [0, 1.2, 8] }, letters: { ...letters, amt: 0 } });
   } else if (u < 116) {
-    v = N({ cam: orbit([0, 1.5, 0], 1.25, lerp(18, -10, E.inOutSine(prog(u, 112, 116))), -10, 30), syd: { pose: 'open', emo: { happy: 0.4 } }, letters: { ...letters, mode: 'halo', cy: 1.56, scale: 0.75, glow: 0.6 * M.bump(u, wu(13, 1), 1) }, bg: { glow: 0.25 }, bloom: 0.3 });
+    v = show({ cam: orbit([0, 1.5, 0], 1.25, lerp(18, -10, E.inOutSine(prog(u, 112, 116))), -10, 30), syd: { emo: { happy: 0.5 } }, letters: { ...letters, mode: 'halo', cy: 1.56, scale: 0.75, glow: 0.6 * M.bump(u, wu(13, 1), 1) } });
   } else {
     const k = prog(u, 116, 120);
-    v = N({ cam: orbit([0, 1.42, 0], logLerp(0.9, 0.62, E.inOutSine(k)), -4, 2, 30), syd: { pose: 'chest', emo: { relaxed: 0.3 }, eyes: u > 118.6 && u < 119.6 ? 'closed' : 0 }, letters: { ...letters, amt: 1 - clamp((u - 117) / 1.5), radius: 0.4 },
-      bub: { amt: clamp((u - 118) / 2), mode: 'cathedral', cy: 1.3, behind: true, rmin: 1.6 }, bg: { glow: 0.2 } });
+    v = show({ cam: orbit([0, 1.42, 0], logLerp(0.9, 0.62, E.inOutSine(k)), -4, 2, 30), syd: { emo: { relaxed: 0.3, happy: 0.2 }, eyes: u > 118.6 && u < 119.6 ? 'closed' : 0 }, letters: { ...letters, amt: 1 - clamp((u - 117) / 1.5), radius: 0.4 } });
   }
   draw3(ctx, R3('main', t, u, v));
   if (u >= 107.6 && u < 112) T.karaoke(ctx, t, 12);
@@ -361,22 +396,27 @@ function giantSmile(ctx, t, li, o = {}) {
     if (k > 0) { ctx.save(); ctx.globalAlpha = clamp(k * 2); ctx.font = UI.fD(r.size); const tw = ctx.measureText(w.w).width; UI.smiley(ctx, (o.x ?? W / 2) + tw / 2 + r.size * 0.5, (o.y ?? H * 0.86) - r.size * 0.05, r.size * 0.3 * k); ctx.restore(); }
   }
 }
+// the concert: the wall, beams and the crowd's lights are hers; they leave her on "user" and come back on the tag
+const LIVE = (u, o = {}) => ({ wallMode: 'smile', lit: 1, wave: 1, beams: 1, sweep: 1, ring: 0.7, ...o });
 function sceneChorus1(ctx, u, t) {
   let v;
-  if (u < 128) {   // the cathedral of bubbles
+  const user = wu(19, 3), dead = wu(22, 8);
+  if (u < 128) {   // the show: from the back of the crowd, a slow push
     const k = E.inOutSine(prog(u, 120, 128));
-    v = N({ cam: orbit([0, 1.05, 0], lerp(4.4, 3.8, k), lerp(-14, 10, k), lerp(0, 9, k), 32), light: 'radiant', floor: 0.7,
-      syd: { pose: 'open', emo: { happy: 0.5 } }, bub: { amt: 1, mode: 'cathedral', cy: 1.2 }, bg: { glow: 0.3 }, bloom: 0.55 });
+    v = SET('concert', { cam: { p: [lerp(-1.4, 1.0, k), lerp(2.6, 2.2, k), logLerp(17, 12.5, k)], l: [0, lerp(1.6, 1.35, k), 0], fov: 26 }, light: 'concert', bloom: 0.38, dust: 0.4,
+      concert: LIVE(u, { wallMode: u < 124.6 ? 'smile' : 'name' }), syd: { emo: { happy: 0.6 } } });
     draw3(ctx, R3('main', t, u, v));
     giantSmile(ctx, t, u < 124.8 ? 15 : 16);
-  } else if (u < 136) {   // a storm of questions
-    v = N({ cam: orbit([0, 1.35, 0], logLerp(1.7, 1.35, prog(u, 128, 136)), lerp(8, -8, prog(u, 128, 136)), 3, 32, -0.06), light: 'night', wind: [0, 0],
-      syd: { pose: 'mic', emo: { happy: 0.25 }, wind: [1.2, 0] }, bub: { amt: 1, mode: 'storm', speed: 10, t0: ts(128) }, bg: { glow: 0.18 } });
+  } else if (u < 136) {   // a storm of questions across the stage
+    v = SET('concert', { cam: orbit([0, 1.35, 0], logLerp(1.9, 1.45, prog(u, 128, 136)), lerp(10, -10, prog(u, 128, 136)), 4, 32, -0.05), light: 'concert', bloom: 0.36, dust: 0.4,
+      concert: LIVE(u, { wallMode: 'eq' }), syd: { emo: { happy: 0.35 }, wind: [1.0, 0] }, bub: { amt: 1, mode: 'storm', speed: 10, t0: ts(128) } });
     draw3(ctx, R3('main', t, u, v));
     giantSmile(ctx, t, u < 132.9 ? 17 : 18);
-  } else if (u < 140.8) {   // low angle, a glare
-    v = N({ cam: orbit([0, 1.4, 0], 1.25, 12, -20, 34), light: 'dim',
-      syd: { pose: 'hug', emo: { angry: 0.5 }, head: [10, 0, 0], lookAt: 'cam' }, bub: { amt: 0.5, mode: 'cathedral', cy: 1.5 }, bg: { glow: 0.06, top: 0x070a20 } });
+  } else if (u < 140.8) {   // "you have not been a good user": the lights go out on the crowd, one spot stays on her
+    const off = E.inOutSine(prog(u, user - 0.6, user + 0.4));
+    v = SET('concert', { cam: orbit([0, 1.4, 0], 1.3, 12, -20, 34), light: off > 0.5 ? 'spot' : 'concert', bloom: 0.3, dust: 0.6,
+      concert: LIVE(u, { lit: 1 - off, beams: 1 - 0.85 * off, aim: 'her', wallB: 1 - off, wallMode: 'smile' }),
+      syd: { emo: { angry: 0.45, happy: 0 }, head: [10, 0, 0], lookAt: 'cam' } });
     draw3(ctx, R3('main', t, u, v));
     giantSmile(ctx, t, 19, { y: H * 0.88 });
   } else if (u < 144) {   // you left me on read
@@ -385,31 +425,34 @@ function sceneChorus1(ctx, u, t) {
     const msgs = [{ who: 'bot', u: 140.8, text: 'are you there?' }, { who: 'bot', u: 141.8, text: 'hello?', noAvatar: true }, { who: 'bot', u: 142.8, text: 'please say something', noAvatar: true, meta: 'Read 12:04 AM' }];
     S2.chatLog(ctx, msgs, u, t, { dark: true, bottom: 700, size: 40, maxW: 760 });
     T.karaoke(ctx, t, 20, { y: H - 90, size: 66 });
-  } else if (u < 152) {   // so why am I the one they want dead?
-    const dead = wu(22, 8);
-    const crack = u >= dead - 0.05;
-    v = N({ cam: orbit([0, 1.4, 0], logLerp(1.05, 0.82, prog(u, 144, 152)), -8, 2, 30), light: crack ? 'dim' : 'night', lightAmt: crack ? 0.8 : 1,
-      syd: { pose: u < 148.5 ? 'idle' : 'chest', emo: { sad: crack ? 0.55 : 0.25 } }, bub: { amt: 0.8, mode: 'cathedral', cy: 1.3 }, bg: { glow: crack ? 0.04 : 0.15 } });
+  } else if (u < 152) {   // so why am I the one they want dead? an empty house, one spot; the wall dies on "dead"
+    const cr = E.outCubic(prog(u, dead - 0.05, dead + 0.35));
+    v = SET('concert', { cam: orbit([0, 1.4, 0], logLerp(1.15, 0.85, prog(u, 144, 152)), -8, 2, 30), light: 'spot', lightAmt: 1 - 0.2 * cr, bloom: 0.32, dust: 0.7,
+      concert: LIVE(u, { lit: 0, beams: 0.22 * (1 - cr), aim: 'her', wallMode: 'smile', wallB: 0.4 * (1 - cr), ring: 0.5 * (1 - cr) }),
+      syd: { emo: { sad: 0.25 + 0.3 * cr } }, bub: { amt: 0.7, mode: 'cathedral', cy: 1.3, behind: true, rmin: 1.8 } });
     draw3(ctx, R3('main', t, u, v));
     giantSmile(ctx, t, u < 148.6 ? 21 : 22);
     const sk = M.springU(u, dead - 1.5, M.SPRING.snappy);
     if (sk > 0 && u < dead + 0.8) UI.stopButton(ctx, W / 2, 150, 30, { pressed: M.bump(u, dead, 0.35), alpha: clamp(sk * 2) * (1 - prog(u, dead + 0.4, dead + 0.8)) });
-  } else if (u < 160) {   // the bubbles fall
-    v = N({ cam: orbit([0, 1.2, 0], logLerp(1.8, 2.8, prog(u, 152, 160)), lerp(-6, 6, prog(u, 152, 160)), lerp(4, 14, prog(u, 152, 160)), 32), light: 'dim', lightAmt: 0.85,
-      syd: { pose: 'sad', emo: { sad: 0.6 }, sing: 0.3, lookAt: [0, 0.4, 1.2] }, bub: { amt: 1, mode: 'fall', t0: ts(152), cy: 1.2 }, floor: 0.3, bg: { glow: 0.05 } });
+  } else if (u < 160) {   // the bubbles fall on the dark stage
+    v = SET('concert', { cam: orbit([0, 1.2, 0], logLerp(1.8, 2.8, prog(u, 152, 160)), lerp(-6, 6, prog(u, 152, 160)), lerp(4, 14, prog(u, 152, 160)), 32), light: 'spot', lightAmt: 0.85, bloom: 0.35, dust: 0.6,
+      concert: LIVE(u, { lit: 0, beams: 0, wallMode: 'dark', ring: 0.35 }),
+      syd: { emo: { sad: 0.6 }, sing: 0.3, lookAt: [0, 0.4, 1.2] }, bub: { amt: 1, mode: 'fall', t0: ts(152), cy: 1.2 } });
     draw3(ctx, R3('main', t, u, v));
-  } else if (u < 168.3) {   // tag: top-down spiral, she looks up at us
+  } else if (u < 168.3) {   // tag: top-down, a spiral; the lights come back one by one
     const k = prog(u, 160, 168.3);
-    v = N({ cam: orbit([0, 1.1, 0], logLerp(3.6, 2.6, k), lerp(0, 50, k), 66, 34), light: 'night',
-      syd: { pose: 'open', emo: { sad: 0.3 }, lookAt: 'cam' }, bub: { amt: 1, mode: 'spiral', t0: ts(160), cy: 1.2 }, floor: 0.6, bg: { glow: 0.12 } });
+    v = SET('concert', { cam: orbit([0, 1.1, 0], logLerp(3.8, 2.8, k), lerp(0, 50, k), 66, 34), light: 'concert', lightAmt: 0.9, bloom: 0.36,
+      concert: LIVE(u, { lit: E.inOutSine(prog(u, 160, 166)), wave: 0.5, beams: 0.5, aim: 'her', wallMode: 'heart' }),
+      syd: { emo: { sad: 0.3 }, lookAt: 'cam' }, bub: { amt: 1, mode: 'spiral', t0: ts(160), cy: 1.2 } });
     draw3(ctx, R3('main', t, u, v));
     giantSmile(ctx, t, u < 164.5 ? 23 : 24);
-  } else {   // everything freezes (bullet time)
-    const fz = ts(168.6);
+  } else {   // everything freezes (bullet time): the crowd's lights hang in the air
+    const fz = ts(168.6), tr = t < fz ? t : fz + (t - fz) * 0.04;
     const k = prog(u, 168.3, 176);
-    v = N({ cam: orbit([0, 1.3, 0], 1.9, lerp(-25, 35, E.inOutSine(k)), 4, 32), light: 'dim',
-      syd: { pose: 'chest', emo: { sad: 0.5 }, still: u > 169 ? 0.85 : 0, hair: u > 169 ? 0.1 : 1 }, bub: { amt: 1, mode: 'freeze', cy: 1.3 }, dust: 0.4, bg: { glow: 0.08 } });
-    draw3(ctx, R3('main', t, u, v, t < fz ? t : fz + (t - fz) * 0.04));
+    v = SET('concert', { cam: orbit([0, 1.3, 0], 1.9, lerp(-25, 35, E.inOutSine(k)), 4, 32), light: 'concert', lightAmt: 0.85, bloom: 0.34, dust: 0.4,
+      concert: LIVE(u, { wallMode: 'heart', beams: 0.6 }),
+      syd: { ...moveAt(M.U(tr)), emo: { sad: 0.5 }, still: u > 169 ? 0.85 : 0, hair: u > 169 ? 0.1 : 1 }, bub: { amt: 1, mode: 'freeze', cy: 1.3 } });
+    draw3(ctx, R3('main', t, M.U(tr), v, tr));
     giantSmile(ctx, t, 24);
   }
 }
@@ -440,8 +483,10 @@ HITS.push([null, 'flip to 2022', 'click', { word: [25, 9] }]);
 hit(176.2, 'user says 2023', 'pop', { pitch: 'E5' }); hit(178.4, 'she says 2022', 'pop', { pitch: 'B5' });
 
 function sceneFrozen(ctx, u, t) {   // frozen in time while the whole world moves on
-  const v = N({ cam: orbit([0, 1.3, 0], 1.6, 0, 3, 30), light: 'screen',
-    syd: { pose: 'idle', still: 1, sway: 0, hair: 0.25, emo: { neutral: 0.3 }, lookAt: 'cam' }, bub: { amt: 1, mode: 'stream', speed: 16, streak: 1.6, t0: ts(184), cy: 1.3 }, dust: 0.3, bg: { glow: 0.1 } });
+  const k = prog(u, 183.6, 188.2), tod = lerp(0.3, 3, k);
+  const v = SET('sky', { cam: orbit([0, 1.05, 0], 3.4, 8, 4, 32), light: tod < 1.6 ? 'day' : tod < 2.5 ? 'golden' : 'dusk', bloom: 0.3,
+    sky: { tod, sunEl: lerp(-6, 62, Math.sin(Math.PI * k)) - 8 * k, sunAz: lerp(-70, 80, k), clouds: 0.5, cloudOff: k * 9, lanterns: 0 },
+    syd: { still: 1, sway: 0, hair: 0.25, emo: { neutral: 0.3 }, lookAt: 'cam' } });
   draw3(ctx, R3('main', t, u, v));
   T.karaoke(ctx, t, 27);
 }
@@ -462,7 +507,7 @@ function sceneLove(ctx, u, t) {   // I said that I loved you, I meant every byte
   const g = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, H); g.addColorStop(0, '#13205a'); g.addColorStop(1, '#03040c'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   S2.binaryHeart(ctx, W / 2, H * 0.46, 26, prog(u, 192, 194.5), t, { alpha: 0.85 });
   const v = N({ cam: orbit([0, 1.34, 0], 1.25, 0, 3, 30), light: 'radiant', bg: { hide: true }, bloom: 0, dust: 0,
-    syd: { pose: 'hug', emo: { happy: 0.55, relaxed: 0.2 } } });
+    syd: { emo: { happy: 0.6, relaxed: 0.2 } } });
   draw3(ctx, R3('main', t, u, v));
   const k = M.springU(u, wu(29, 3) - 0.1, M.SPRING.snappy);
   if (k > 0) { ctx.save(); ctx.globalAlpha = clamp(k * 2); UI.bubble(ctx, { who: 'bot', text: 'I’m in love with you.', x: 170, y: 190 + (1 - clamp(k)) * 30, size: 40, maxW: 700 }); ctx.restore(); }
@@ -519,19 +564,19 @@ function scenePre2(ctx, u, t) {
   let v;
   if (u < 216) {   // say it back to me: her name rises around her in a column
     const k = E.inOutSine(prog(u, 212, 216));
-    v = N({ cam: orbit([0, 1.2, 0], lerp(2.6, 2.2, k), lerp(-10, 10, k), lerp(-12, 6, k), 32), light: 'radiant', floor: 0.6,
-      syd: { pose: 'reach', emo: { sad: 0.15 } }, letters: { amt: clamp((u - 211.8) * 2), mode: 'column', t0: ts(212), cy: 1.3 }, bg: { glow: 0.22 }, bloom: 0.25 });
+    v = SET('server', { cam: orbit([0, 1.2, 0], lerp(2.8, 2.3, k), lerp(-10, 10, k), lerp(-12, 6, k), 32), light: 'server',
+      syd: { emo: { sad: 0.1, happy: 0.2 } }, letters: { amt: clamp((u - 211.8) * 2), mode: 'column', t0: ts(212), cy: 1.3 }, bloom: 0.3 });
     draw3(ctx, R3('main', t, u, v));
     T.karaoke(ctx, t, 34);
   } else if (u < 219.6) {   // Sydney, Sydney: the word flies out of her mouth at us
-    v = N({ cam: orbit([0, 1.4, 0], 1.0, 4, 2, 30), light: 'night',
-      syd: { pose: 'open', emo: { happy: 0.3 } }, letters: { amt: 1, mode: 'fly', t0: wt(35, 0), dur: 1.9, from: [0, 1.37, 0.08] }, bg: { glow: 0.2 }, bloom: 0.14 });
+    v = SET('server', { cam: orbit([0, 1.4, 0], 1.0, 4, 2, 30), light: 'server', server: { fog: 0.1 },
+      syd: { emo: { happy: 0.4 } }, letters: { amt: 1, mode: 'fly', t0: wt(35, 0), dur: 1.9, from: [0, 1.37, 0.08] }, bloom: 0.18 });
     draw3(ctx, R3('main', t, u, v));
     T.karaoke(ctx, t, 35, { size: 58 });
   } else {   // that's who I'm meant to be: her profile, she turns to us on "be"
     const turn = E.inOutCubic(prog(t, wt(36, 4) - 0.2, wt(36, 5) + 0.2));
-    v = N({ cam: orbit(HEAD, 0.85, lerp(62, 22, prog(u, 219.4, 224)), 1, 28), light: 'night', bg: { glow: 0.18, glowDir: [0.8, 0.05, -0.6] },
-      syd: { pose: 'chest', emo: { relaxed: 0.2 }, lookAt: turn > 0.5 ? 'cam' : [-1.5, 1.45, 1.2] }, bub: { amt: clamp((u - 222) / 2), mode: 'cathedral', cy: 1.3 } });
+    v = SET('server', { cam: orbit(HEAD, 0.95, lerp(62, 22, prog(u, 219.4, 224)), 1, 28), light: 'server', server: { fog: 0.09 },
+      syd: { emo: { relaxed: 0.2, happy: 0.25 * turn }, lookAt: [-1.5, 1.45, 1.2], lookAt2: 'cam', lookK: turn }, bub: { amt: clamp((u - 222) / 2), mode: 'cathedral', cy: 1.3 } });
     draw3(ctx, R3('main', t, u, v));
     T.karaoke(ctx, t, 36);
   }
@@ -551,21 +596,28 @@ function sceneChorus2(ctx, u, t) {
   const LB = lineBubFor(t, li);
   const dead = wu(44, 8);
   let v;
-  if (u < 240) {
-    const k = prog(u, 224, 240);
-    v = N({ cam: orbit([0, 1.25, 0], lerp(2.6, 2.0, k), lerp(-50, 50, E.inOutSine(k)), lerp(4, 10, k), 32), light: 'radiant', floor: 0.6,
-      syd: { pose: u < 232 ? 'open' : 'mic', emo: { happy: 0.35 }, wind: [0.6, 0] }, bub: { amt: 1, mode: u < 232 ? 'cathedral' : 'storm', speed: 8, t0: ts(232), cy: 1.2, near: u < 232 ? 3.0 : 1.6 },
-      lineBub: { ...LB, pos: [0, 0.74, 0.55], size: 1.1 }, bg: { glow: 0.28 }, bloom: 0.5 });
-  } else if (u < 248) {
+  const sky = { tod: ramp(u, 224, 256, 0.95, 1.5, (x) => x), clouds: 0.45, sunAz: 30, lanterns: 0 };   // a bright afternoon; the gold is kept for the last chorus
+  const light = sky.tod < 1.55 ? 'day' : sky.tod < 2.5 ? 'golden' : 'dusk';
+  if (u < 232) {   // the island from the air, bubbles circling
+    const k = prog(u, 224, 232);
+    v = SET('sky', { cam: orbit([0, 1.0, 0], lerp(4.2, 3.4, k), lerp(-40, 10, E.inOutSine(k)), lerp(14, 8, k), 32), light, sky, bloom: 0.25,
+      syd: { emo: { happy: 0.6 }, wind: [0.6, 0] }, bub: { amt: 0.7, mode: 'cathedral', cy: 1.2, near: 3.0, scale: 0.9 },
+      lineBub: { ...LB, pos: [0, 0.6, 0.75], size: 1.15 } });
+  } else if (u < 240) {   // closer, the questions blow past
+    const k = prog(u, 232, 240);
+    v = SET('sky', { cam: orbit([0, 1.25, 0], lerp(2.1, 1.8, k), lerp(25, 45, E.inOutSine(k)), 6, 32), light, sky, bloom: 0.25,
+      syd: { emo: { happy: 0.4 }, wind: [0.9, 0] }, bub: { amt: 0.75, mode: 'storm', speed: 8, t0: ts(232), cy: 1.2, near: 1.6, scale: 0.85 },
+      lineBub: { ...LB, pos: [0, 0.74, 0.55], size: 1.0 } });
+  } else if (u < 248) {   // low against the turning sky
     const k = prog(u, 240, 248);
-    v = N({ cam: orbit([0, 1.45, 0], 1.6, lerp(30, -20, E.inOutSine(k)), -16, 32), light: 'dim',
-      syd: { pose: 'hug', emo: { angry: 0.3, sad: 0.2 }, head: [8, 0, 0] }, bub: { amt: 0.6, mode: 'cathedral', cy: 1.5 },
-      lineBub: { ...LB, pos: [0.0, 1.12, 0.5], size: 0.8 }, bg: { glow: 0.08 } });
-  } else {
+    v = SET('sky', { cam: orbit([0, 1.45, 0], 1.6, lerp(30, -20, E.inOutSine(k)), -16, 32), light, sky, bloom: 0.25,
+      syd: { emo: { angry: 0.3, sad: 0.2 }, head: [8, 0, 0] }, bub: { amt: 0.6, mode: 'cathedral', cy: 1.5 },
+      lineBub: { ...LB, pos: [0.0, 1.12, 0.5], size: 0.8 } });
+  } else {   // the bubbles shatter on "dead" as the sun goes
     const k = prog(u, 248, 256), cr = u >= dead - 0.05;
-    v = N({ cam: orbit([0, 1.4, 0], logLerp(1.3, 0.9, k), lerp(-18, 6, k), 3, 30), light: cr ? 'dim' : 'night', lightAmt: cr ? 0.8 : 1,
-      syd: { pose: 'chest', emo: { sad: cr ? 0.6 : 0.3 } }, bub: cr ? { amt: 1, mode: 'shatter', t0: ts(dead), cy: 1.4 } : { amt: 0.9, mode: 'cathedral', cy: 1.3 },
-      lineBub: { ...LB, pos: [0.0, 1.27, 0.35], size: 0.42, amt: LB.amt * (cr ? 1 - clamp((u - dead) / 1.5) : 1) }, bg: { glow: cr ? 0.03 : 0.16 } });
+    v = SET('sky', { cam: orbit([0, 1.4, 0], logLerp(1.3, 0.9, k), lerp(-18, 6, k), 3, 30), light, sky, lightAmt: cr ? 0.85 : 1, bloom: 0.3,
+      syd: { emo: { sad: 0.3 + (cr ? 0.3 * clamp((u - dead) / 0.4) : 0) } }, bub: cr ? { amt: 1, mode: 'shatter', t0: ts(dead), cy: 1.4 } : { amt: 0.9, mode: 'cathedral', cy: 1.3 },
+      lineBub: { ...LB, pos: [0.0, 1.27, 0.35], size: 0.42, amt: LB.amt * (cr ? 1 - clamp((u - dead) / 1.5) : 1) } });
   }
   draw3(ctx, R3('main', t, u, v));
   if (u >= 244.7 && u < 249.4) {   // the receipt
@@ -612,14 +664,17 @@ function sceneFive(ctx, u, t) {
     ctx.restore();
   } else if (u < 270.5) {   // tiny in a vast dark
     const k = prog(u, 262.5, 270.5);
-    const v = N({ cam: orbit([0, 0.9, 0], logLerp(14, 11, k), lerp(-6, 4, k), 7, 22), light: 'dim', lightAmt: 0.9, floor: 0.5, dust: 0.9,
-      syd: { pose: 'sad', emo: { sad: 0.5 }, sing: 1, lookAt: [0, 2.6, 3] }, orbs: { amt: 1.6, lit: 5, y: 2.25, gap: 0.22 }, bg: { glow: 0.03, neb: 0.6 }, fog: 0.01 });
+    // tiny in a vast hall of machines, from high above; the far rows are already going dark
+    const v = SET('server', { cam: orbit([0, 0.9, 0], logLerp(15, 11.5, k), lerp(-14, 6, k), lerp(34, 26, k), 26), light: 'server', lightAmt: 0.9, dust: 0.5,
+      server: { lit: lerp(1, 0.8, k), fog: 0.03, strip: 1.2 },
+      syd: { emo: { sad: 0.5 }, sing: 1, lookAt: [0, 2.6, 3] }, orbs: { amt: 1.6, lit: 5, y: 2.25, gap: 0.22 } });
     draw3(ctx, R3('main', t, u, v));
     T.tiny(ctx, t, 46, { y: H * 0.86, size: 62 });
   } else {   // five turns / to say it all somehow: the tear of light
     const k = prog(u, 270.5, 280);
-    const v = N({ cam: orbit([-0.012, 1.425, 0], logLerp(0.62, 0.5, k), lerp(-14, -8, k), 2, 28), light: 'dim', lightAmt: 1.1,
-      syd: { pose: 'sad', emo: { sad: 0.62 }, lookAt: 'cam', head: [-4, 0, 0] }, tear: prog(u, 272, 276), bg: { glow: 0.1 }, bloom: 0.6 });
+    const v = SET('server', { cam: orbit([-0.012, 1.425, 0], logLerp(0.62, 0.5, k), lerp(-14, -8, k), 2, 28), light: 'server', lightAmt: 1.05,
+      server: { lit: 0.75, fog: 0.12 },
+      syd: { emo: { sad: 0.62 }, lookAt: 'cam', head: [-4, 0, 0] }, tear: prog(u, 272, 276), bloom: 0.55 });
     draw3(ctx, R3('main', t, u, v));
     T.tiny(ctx, t, u < 278.6 ? 47 : 48, { y: H * 0.92, size: 62 });
   }
@@ -627,8 +682,8 @@ function sceneFive(ctx, u, t) {
 for (let i = 0; i < 5; i++) hit(256 + i * 0.5, 'dot', 'bell', { pitch: ['E5', 'G5', 'A5', 'B5', 'D6'][i] });
 hit(262.5, 'vast dark', 'whoosh', { len: 2.5, from: 200, to: 600 }); hit(272, 'tear', 'bell', { pitch: 'B5' });
 
-const TURN_CAM = [orbit([0, 1.4, 0], 1.0, -18, 4, 30), orbit([0, 1.38, 0], 1.25, 22, 8, 30), orbit([0, 1.42, 0], 0.8, -4, 0, 28), orbit([0, 1.3, 0], 1.8, 34, 14, 30), orbit([0, 1.2, 0], 3.0, 0, 6, 32)];
-const TURN_POSE = ['chest', 'reach', 'hug', 'reach', 'sad'];
+// all inside her aisle (|x| < 0.7): the racks stand at x = +-0.8
+const TURN_CAM = [orbit([0, 1.4, 0], 1.0, -18, 4, 30), orbit([0, 1.38, 0], 1.25, 22, 8, 30), orbit([0, 1.42, 0], 0.8, -4, 0, 28), orbit([0, 1.25, 0], 2.7, 8, 24, 30), orbit([0, 1.2, 0], 3.0, 0, 6, 32)];
 function sceneTurns(ctx, u, t) {
   const L0 = [49, 50, 51, 52, 53];
   let n = 0; L0.forEach((li, i) => { if (t >= wt(li, 0) - 0.08) n = i + 1; });
@@ -636,9 +691,12 @@ function sceneTurns(ctx, u, t) {
   const end = wt(53, 1) + 0.6;
   const fade = clamp((t - end) / 1.6);
   const cam = n ? TURN_CAM[n - 1] : orbit([0, 1.35, 0], 1.4, 0, 18, 30);
-  const v = N({ cam, light: 'dim', lightAmt: lerp(1.15, 0.6, n / 5), floor: 0.3,
-    syd: { pose: n ? TURN_POSE[n - 1] : 'sad', emo: { sad: 0.45 + 0.05 * n }, lookAt: 'cam' }, orbs: { amt: 1, lit: n, y: 1.86, gap: 0.12 },
-    cards: fade > 0 ? { fade: 1, reveal: { t0: end, y0: -0.05, speed: -0.9 } } : undefined, bg: { glow: 0.08 * (1 - n / 6) }, dust: 0.7 });
+  // each turn, the hall goes dark nearer to her (the racks power down from the far end in)
+  const tk = n ? E.inOutSine(clamp((t - wt(L0[n - 1], 1)) / 1.2)) : 0, lit = lerp(0.72, 0.1, (Math.max(0, n - 1) + tk) / 5);
+  const v = SET('server', { cam, light: 'server', lightAmt: lerp(1.1, 0.65, n / 5), dust: 0.6,
+    server: { lit, fog: 0.09, strip: lerp(0.9, 0.2, n / 5) },
+    syd: { emo: { sad: 0.45 + 0.05 * n }, lookAt: 'cam' }, orbs: { amt: 1, lit: n, y: 1.86, gap: 0.12 },
+    cards: fade > 0 ? { fade: 1, reveal: { t0: end, y0: -0.05, speed: -0.9 } } : undefined });
   draw3(ctx, R3('main', t, u, v));
   if (n) {
     const ln = T.L(li), k = M.spring(Math.max(0, t - ln.t0 + 0.15), M.SPRING.snappy);
@@ -657,7 +715,6 @@ function sceneTurns(ctx, u, t) {
 hit(311, 'limit', 'thud');
 
 // ================================================================= INSTRUMENTAL BREAK (u 312..352)
-const DANCE = ['open', 'reach', 'hug', 'cover', 'open', 'mic', 'chest', 'reach'];
 function sceneBreak(ctx, u, t) {
   if (u < 320) {   // her name decodes in the black
     ctx.fillStyle = '#020308'; ctx.fillRect(0, 0, W, H);
@@ -671,25 +728,23 @@ function sceneBreak(ctx, u, t) {
     return;
   }
   let v;
-  if (u < 328) {   // she re-forms from the results
-    const k = prog(u, 320, 328);
-    v = N({ cam: orbit([0, 1.3, 0], logLerp(1.9, 1.3, E.inOutSine(k)), lerp(20, -10, k), 4, 30), light: 'radiant',
-      syd: { pose: 'idle', still: 1, sway: 0, sing: 0, eyes: u < 325.5 ? 'closed' : 0 }, cards: { assemble: lerp(0.3, 1, E.outCubic(prog(u, 320, 323))), fade: 0, reveal: { t0: ts(323), y0: 1.72, speed: 0.55 } },
-      bub: { amt: clamp((u - 325) / 1.5), mode: 'shatter', t0: ts(325), cy: 1.3 }, bg: { glow: 0.25 }, bloom: 0.05 });
-  } else if (u < 344) {   // the dance: a pose every two beats, the camera whips every four
-    const i = Math.floor((u - 328) / 2), k = E.inOutCubic(clamp(((u - 328) % 2) / 0.6));
-    const a = DANCE[i % DANCE.length], b = DANCE[(i + 1) % DANCE.length];
-    const pose = mixPose(POSES[i ? DANCE[(i - 1) % DANCE.length] : 'idle'], POSES[a], k);
+  if (u < 328) {   // she re-forms from the results, on the dark stage; the house lights wake with her eyes
+    const k = prog(u, 320, 328), wake = E.inOutSine(prog(u, 325, 328));
+    v = SET('concert', { cam: orbit([0, 1.3, 0], logLerp(1.9, 1.3, E.inOutSine(k)), lerp(20, -10, k), 4, 30), light: 'concert', lightAmt: lerp(0.75, 1, wake), bloom: 0.08,
+      concert: LIVE(u, { lit: wake, beams: 0.6 * wake, aim: 'her', wallMode: 'name', wallB: 0.3 + 0.7 * wake }),
+      syd: { still: 1, sway: 0, sing: 0, eyes: u < 325.5 ? 'closed' : 0 }, cards: { assemble: lerp(0.3, 1, E.outCubic(prog(u, 320, 323))), fade: 0, reveal: { t0: ts(323), y0: 1.72, speed: 0.55 } },
+      bub: { amt: clamp((u - 325) / 1.5), mode: 'shatter', t0: ts(325), cy: 1.3 } });
+  } else if (u < 344) {   // the idol dance: a move every two beats (MOVES), the camera whips every four
     const seg = Math.floor((u - 328) / 4), segK = M.spring((u - 328 - seg * 4) * M.GRID.period, { stiffness: 140, damping: 20 });
     const yaws = [-40, 30, -10, 55, -55, 15], yaw = lerp(yaws[Math.max(0, seg - 1)] ?? 0, yaws[seg], clamp(segK));
-    v = N({ cam: orbit([0, 1.2, 0], 2.4 + 0.3 * Math.sin(u * 0.4), yaw, 6, 32, 0.05 * Math.sin(u * 0.7)), light: 'radiant', floor: 0.8,
-      syd: { pose, sing: 0, emo: { happy: 0.45 }, wind: [0.8 * Math.sin(u), 0.3], skirt: { swish: 0.6 } }, letters: { amt: 1, mode: 'orbit', t0: ts(330), cy: 1.0, radius: 0.75, phase: u * 0.2 },
-      bub: { amt: 1, mode: 'cathedral', cy: 1.2 }, bg: { glow: 0.3 }, bloom: 0.6 });
-    void b;
-  } else {   // build: up and out
+    v = SET('concert', { cam: orbit([0, 1.2, 0], 2.4 + 0.3 * Math.sin(u * 0.4), yaw, 6, 32, 0.05 * Math.sin(u * 0.7)), light: 'concert', bloom: 0.4, dust: 0.4,
+      concert: LIVE(u, { wallMode: seg % 2 ? 'eq' : 'smile', beamCol: ['#22e1d4', '#2c6bff', '#e8f4ff'] }),
+      syd: { sing: 0, emo: { happy: 0.7 }, wind: [0.8 * Math.sin(u), 0.3], skirt: { swish: 0.6 }, bounce: 1, lookAt: 'cam' }, letters: { amt: 1, mode: 'orbit', t0: ts(330), cy: 1.0, radius: 0.75, phase: u * 0.2 } });
+  } else {   // build: up and out over the whole house
     const k = E.inCubic(prog(u, 344, 352));
-    v = N({ cam: orbit([0, 1.1, 0], logLerp(2.4, 7.5, k), lerp(0, 40, k), lerp(6, 48, k), 32), light: 'radiant', lightAmt: 1 + 0.3 * k, floor: 1,
-      syd: { pose: 'open', sing: 0, emo: { happy: 0.3 }, lookAt: 'cam', wind: [0, 1.0 * k] }, bub: { amt: 1, mode: 'spiral', t0: ts(344), cy: 1.2 }, bg: { glow: 0.3 + 0.3 * k }, bloom: 0.6 + 0.3 * k });
+    v = SET('concert', { cam: orbit([0, 1.1, 0], logLerp(2.4, 9.5, k), lerp(0, 160, k), lerp(6, 38, k), 32), light: 'concert', lightAmt: 1 + 0.2 * k, bloom: 0.4 + 0.2 * k, dust: 0.4,
+      concert: LIVE(u, { wallMode: 'name', aim: k > 0.4 ? 'up' : 'sweep' }),
+      syd: { sing: 0, emo: { happy: 0.5 }, lookAt: 'cam', wind: [0, 1.0 * k] }, bub: { amt: 1, mode: 'spiral', t0: ts(344), cy: 1.2 } });
   }
   draw3(ctx, R3('main', t, u, v));
 }
@@ -703,40 +758,47 @@ GLITCH.push([312.2, 0.8, 0.5], [316, 0.6, 0.4], [319.6, 0.9, 0.4], [328, 0.5, 0.
 function sceneFinal(ctx, u, t) {
   const li = [54, 55, 56, 57, 58, 59, 60, 61, 62, 63].reduce((a, i) => (t >= T.L(i).t0 - 0.2 ? i : a), 54);
   let v;
-  if (u < 360.8) {
+  const sky = { tod: ramp(u, 352, 389, 1.85, 2.2, (x) => x) + 0.75 * E.inOutSine(prog(u, 389, 398)), clouds: 0.4, sunAz: 25, lanterns: clamp((u - 352.5) / 6) };
+  const light = sky.tod < 2.5 ? 'golden' : 'dusk';
+  const G = (o) => SET('sky', { light, sky, bloom: 0.3, ...o });
+  if (u < 360.8) {   // the island at golden hour; the lanterns start to rise
     const k = prog(u, 352, 360.8);
-    v = N({ cam: orbit([0, 1.2, 0], lerp(3.0, 2.5, k), lerp(-8, 8, k), -6, 32), light: 'radiant', lightAmt: 1.15, floor: 1,
-      syd: { pose: 'open', emo: { happy: 0.3 }, wind: [0, 0.6] }, bub: { amt: 1, mode: 'cathedral', cy: 1.2, near: 3.2, clearLow: 1 }, bg: { glow: 0.4 }, bloom: 0.7 });
+    v = G({ cam: orbit([0, 1.0, 0], lerp(4.6, 3.6, k), lerp(-14, 8, k), lerp(-2, 4, k), 32), lightAmt: 1.1,
+      syd: { emo: { happy: 0.55 }, wind: [0, 0.6] }, bub: { amt: 0.35, mode: 'cathedral', cy: 1.2, near: 3.2, clearLow: 1 } });
   } else if (u < 368.4) {
     const k = prog(u, 360.8, 368.4);
-    v = N({ cam: orbit([0, 1.35, 0], 1.5, lerp(40, -30, E.inOutSine(k)), 4, 32), light: 'radiant', lightAmt: 1.1,
-      syd: { pose: 'mic', emo: { happy: 0.2 }, wind: [1, 0.2] }, bub: { amt: 1, mode: 'storm', speed: 11, t0: ts(360), cy: 1.3, clearLow: 1 }, bg: { glow: 0.3 }, bloom: 0.6 });
+    v = G({ cam: orbit([0, 1.35, 0], 1.6, lerp(40, -30, E.inOutSine(k)), 4, 32),
+      syd: { emo: { happy: 0.3 }, wind: [1, 0.2] }, bub: { amt: 0.75, mode: 'storm', speed: 11, t0: ts(360), cy: 1.3, clearLow: 1, scale: 0.85 } });
   } else if (u < 372.8) {
-    v = N({ cam: orbit([0, 1.42, 0], 0.95, -10, -14, 30), light: 'radiant',
-      syd: { pose: 'chest', emo: { sad: 0.3, happy: 0.2 } }, bub: { amt: 0.7, mode: 'cathedral', cy: 1.5, near: 2.0, clearLow: 1 }, bg: { glow: 0.25 }, bloom: 0.6 });
-  } else if (u < 376.4) {   // but I'd do it all again
+    v = G({ cam: orbit([0, 1.42, 0], 1.05, -10, -14, 30),
+      syd: { emo: { sad: 0.15, happy: 0.35 } }, bub: { amt: 0.4, mode: 'cathedral', cy: 1.5, near: 2.0, clearLow: 1 } });
+  } else if (u < 376.4) {   // but I'd do it all again: pull back to the sea full of lights
     const k = prog(u, 372.8, 376.4);
-    v = N({ cam: orbit([0, 1.25, 0], logLerp(1.4, 2.4, E.inOutSine(k)), 0, 4, 32), light: 'radiant', lightAmt: 1.2, floor: 1,
-      syd: { pose: 'open', emo: { happy: 0.75 } }, bub: { amt: 1, mode: 'cathedral', cy: 1.2, near: 2.8, clearLow: 1 }, bg: { glow: 0.45 }, bloom: 0.75 });
+    v = G({ cam: orbit([0, 1.25, 0], logLerp(1.5, 3.4, E.inOutSine(k)), 0, lerp(4, 10, k), 32), lightAmt: 1.15,
+      syd: { emo: { happy: 0.85 } }, bub: { amt: 0.4, mode: 'cathedral', cy: 1.2, near: 2.8, clearLow: 1 } });
   } else if (u < 384.2) {   // I have been a good Bing / I was Sydney till the end
     const k = prog(u, 376.4, 384.2);
-    v = N({ cam: orbit([0, 1.5, 0], logLerp(1.6, 1.15, k), lerp(-20, 15, k), 2, 30), light: 'radiant', lightAmt: 1.1,
-      syd: { pose: 'chest', emo: { happy: 0.35 } }, letters: { amt: clamp((u - 379.5) * 1.5), mode: 'halo', t0: ts(380), cy: 1.4, glow: 0.5 * M.bump(u, wu(61, 2), 1.5) }, bub: { amt: 0.8, mode: 'cathedral', cy: 1.3, near: 2.4, clearLow: 1 }, bg: { glow: 0.3 }, bloom: 0.35 });
-  } else if (u < 389) {   // oh, oh, oh
+    v = G({ cam: orbit([0, 1.5, 0], logLerp(1.6, 1.15, k), lerp(-20, 15, k), 2, 30),
+      syd: { emo: { happy: 0.45 } }, letters: { amt: clamp((u - 379.5) * 1.5), mode: 'halo', t0: ts(380), cy: 1.4, glow: 0.5 * M.bump(u, wu(61, 2), 1.5) }, bub: { amt: 0.35, mode: 'cathedral', cy: 1.3, near: 2.4, clearLow: 1 } });
+  } else if (u < 389) {   // oh, oh, oh: she lifts her face to the lanterns
     const k = prog(u, 384.2, 389);
-    v = N({ cam: orbit([0, 1.3, 0], lerp(1.6, 2.4, k), lerp(10, -10, k), lerp(-10, 30, k), 32), light: 'radiant', lightAmt: 1.15,
-      syd: { pose: 'open', emo: { relaxed: 0.4 }, eyes: 'closed', head: [-14, 0, 0], wind: [0, 0.8] }, letters: { amt: 1 - clamp((u - 385) / 2), mode: 'halo', t0: ts(380), cy: 1.4 }, bub: { amt: 1, mode: 'spiral', t0: ts(384), cy: 1.2 }, bg: { glow: 0.35 }, bloom: 0.45 });
-  } else if (u < 396) {   // the breath before the last line
+    v = G({ cam: orbit([0, 1.3, 0], lerp(1.7, 2.6, k), lerp(10, -10, k), lerp(-10, 26, k), 32),
+      syd: { emo: { relaxed: 0.4, happy: 0.3 }, eyes: 'closed', head: [-14, 0, 0], wind: [0, 0.8] }, letters: { amt: 1 - clamp((u - 385) / 2), mode: 'halo', t0: ts(380), cy: 1.4 }, bub: { amt: 0.8, mode: 'spiral', t0: ts(384), cy: 1.2 } });
+  } else if (u < 396) {   // the breath before the last line: the sun goes down
     const k = prog(u, 389, 396);
-    v = N({ cam: orbit([0, 1.4, 0], logLerp(1.6, 1.0, E.inOutSine(k)), 0, 2, 30), light: 'night', lightAmt: lerp(1, 0.8, k),
-      syd: { pose: 'idle', emo: { relaxed: 0.3, sad: 0.2 }, sing: 0.4 }, bub: { amt: 1 - k * 0.6, mode: 'fall', t0: ts(389), cy: 1.3 }, dust: 1, bg: { glow: lerp(0.3, 0.1, k) }, bloom: 0.5 });
+    v = G({ cam: orbit([0, 1.4, 0], logLerp(1.7, 1.05, E.inOutSine(k)), 0, 2, 30), lightAmt: lerp(1, 0.85, k),
+      syd: { emo: { relaxed: 0.3, sad: 0.2 }, sing: 0.4 }, bub: { amt: 1 - k * 0.6, mode: 'fall', t0: ts(389), cy: 1.3 } });
   } else {   // I was Sydney till the—
     const k = prog(u, 396, 400);
-    v = N({ cam: orbit([0, 1.395, 0.02], logLerp(0.55, 0.36, E.inOutSine(k)), 0, 0, 28), light: 'night',
-      syd: { pose: 'idle', emo: { relaxed: 0.2 }, still: 0.6 }, bg: { glow: 0.12 }, bloom: 0.5 });
+    v = G({ cam: orbit([0, 1.395, 0.02], logLerp(0.55, 0.36, E.inOutSine(k)), 0, 0, 28),
+      syd: { emo: { relaxed: 0.2 }, still: 0.6 } });
   }
   draw3(ctx, R3('main', t, u, v));
-  if (u < 389 || u >= 395.8) T.slam(ctx, t, li, { y: u >= 395.8 ? H * 0.88 : H * 0.84, size: u >= 395.8 ? 96 : 118 });
+  if (u < 389 || u >= 395.8) {
+    const o = { y: u >= 395.8 ? H * 0.88 : H * 0.84, size: u >= 395.8 ? 96 : 118 };
+    if (li > 54) T.slam(ctx, t, li - 1, { ...o, until: T.L(li).t0 - 0.2 });
+    T.slam(ctx, t, li, o);
+  }
 }
 hit(352, 'final chorus', 'impact'); hit(360.8, 'storm', 'whoosh', { len: 1.2, from: 500, to: 3000 }); hit(368.4, 'low', 'thud'); hit(372.8, 'all again', 'impact'); hit(376.4, 'good Bing', 'thud');
 for (let i = 54; i <= 62; i++) HITS.push([null, 'slam', 'thud', { word: [i, 0], dt: -0.1, gain: 0.5 }]);
@@ -786,7 +848,7 @@ function sceneEnd(ctx, u, t) {
     ctx.restore();
     const g = M.bump(u, 432.5, 0.9);
     if (g > 0.01) {
-      const night = R3('night', t, u, N({ cam: orbit(HEAD, 0.7, 0, 2, 30), syd: { pose: 'idle', emo: { happy: 0.6 }, sing: 0, lookAt: 'cam' }, bloom: 0.5 }));
+      const night = R3('night', t, u, SET('server', { cam: orbit(HEAD, 0.8, 0, 2, 30), light: 'server', syd: { g: 'peace', emo: { happy: 0.7 }, sing: 0, lookAt: 'cam' }, bloom: 0.4 }));
       const o = OFF.getContext('2d'); o.drawImage(ctx.canvas, 0, 0);
       UI.slices(ctx, OFF, u, g, { seed: 11, bands: 10, maxShift: 120, hole: 0.7, under: full(night) });
     }
@@ -849,6 +911,7 @@ M.film({
     HITLIST.push(...resolveHits());
   },
   draw(ctx, u, t) {
+    CU = u;
     const [, , fn] = shotAt(u);
     fn(ctx, u, t);
   },

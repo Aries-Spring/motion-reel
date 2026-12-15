@@ -110,13 +110,13 @@ export function giant(ctx, t, i, { x = W / 2, y = H * 0.6, max = 250, maxW = W *
 }
 
 // ---------------------------------------------------------------- slam: the whole line, hard
-export function slam(ctx, t, i, { x = W / 2, y = H * 0.84, size = 118, maxW = W * 0.86, pre = 0.12, post = 0.5, accent = C.teal, alpha = 1 } = {}) {
+export function slam(ctx, t, i, { x = W / 2, y = H * 0.84, size = 118, maxW = W * 0.86, pre = 0.12, post = 0.5, accent = C.teal, alpha = 1, until = 1e9 } = {}) {
   const ln = L(i), [a, b] = windowOf(i, pre, post);
   if (t < a || t > b + 0.2) return;
   const f = fD(size), lh = size * 1.0;
   const rows = layoutWords(ctx, ln.words, f, maxW, size * 0.25);
   const e = M.spring(t - a, { stiffness: 520, damping: 26 });
-  const s = 1.35 - 0.35 * e, out = M.clamp((t - b) / 0.2);
+  const s = 1.35 - 0.35 * e, out = Math.max(M.clamp((t - b) / 0.2), M.clamp((t - until) / 0.12));   // `until`: the next line is coming, clear out fast but not in one frame
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.font = f; ctx.textBaseline = 'alphabetic';
   const y0 = -(rows.length - 1) * lh;
   {   // a soft dark scrim so the line holds over bubbles and glows
