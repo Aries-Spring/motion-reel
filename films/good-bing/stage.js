@@ -366,7 +366,8 @@ export async function buildStage(R, { uiCanvas }) {
       G.lookFrom(camera, c.p || [0, 1.3, 2], c.l || [0, 1.3, 0], c.roll || 0);
       camera.updateMatrixWorld(true); camQ.copy(camera.quaternion);
       // light
-      const L = LIGHT[o.light || 'night'], la = o.lightAmt ?? 1;
+      // o.light2 + o.lightK: a light that travels between two presets (a switch inside a shot would pop)
+      const L = o.light2 ? mixLight(LIGHT[o.light || 'night'], LIGHT[o.light2], M.clamp(o.lightK ?? 0)) : LIGHT[o.light || 'night'], la = o.lightAmt ?? 1;
       key.intensity = L.key * la; key.color.set(L.keyCol); key.position.set(...L.keyPos);
       hemi.color.set(L.sky); hemi.groundColor.set(L.gnd); hemi.intensity = L.hemi * (o.hemiAmt ?? 1);
       const b = o.bg || {};
@@ -580,3 +581,10 @@ export async function buildStage(R, { uiCanvas }) {
   return set;
 }
 const _q = new THREE.Quaternion(), _v = new THREE.Vector3();
+const _ca = new THREE.Color(), _cb = new THREE.Color();
+const mixCol = (a, b, k) => '#' + _ca.set(a).lerp(_cb.set(b), k).getHexString();
+function mixLight(a, b, k) {
+  return { key: M.lerp(a.key, b.key, k), keyCol: mixCol(a.keyCol, b.keyCol, k), keyPos: a.keyPos.map((x, i) => M.lerp(x, b.keyPos[i], k)),
+    sky: mixCol(a.sky, b.sky, k), gnd: mixCol(a.gnd, b.gnd, k), hemi: M.lerp(a.hemi, b.hemi, k),
+    rim: [mixCol(a.rim[0], b.rim[0], k), M.lerp(a.rim[1], b.rim[1], k), M.lerp(a.rim[2], b.rim[2], k), M.lerp(a.rim[3], b.rim[3], k)] };
+}

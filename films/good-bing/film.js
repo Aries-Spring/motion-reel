@@ -93,6 +93,9 @@ const SET = (env, o = {}) => N({ env, fog: 0, dust: 0, bloom: 0.3, ...o });
 // her portrait for the round avatar in Bing's UI (daylight, smiling, the corporate face; no mic)
 const PORTRAIT = (o = {}) => ({ cam: orbit([0, 1.42, 0], 0.72, 0, 2, 24), light: 'white', bg: { top: 0xdce6ff, bot: 0xc9f5f0, glow: 0, neb: 0 }, bloom: 0, dust: 0, fog: 0, syd: { g: 'listen', mic: 0, lookAt: 'cam', emo: { happy: 0.45 }, sway: 0.3, ...(o.syd || {}) } });
 const ramp = (u, a, b, v0, v1, ease = E.inOutSine) => lerp(v0, v1, ease(prog(u, a, b)));
+// her light under the sky follows the time of day, blended between presets (day -> golden -> dusk)
+const skyLight = (tod) => (tod < 1.7 ? { light: 'day', light2: 'golden', lightK: E.inOutSine(prog(tod, 1.35, 1.7)) }
+  : { light: 'golden', light2: 'dusk', lightK: E.inOutSine(prog(tod, 2.35, 2.75)) });
 
 // ---------------------------------------------------------------- glitch track (post): [u, amount, half-width]
 const GLITCH = [[12, 0.35, 0.5], [16, 0.45, 0.5], [20, 0.55, 0.6], [35.6, 0.9, 0.6],
@@ -414,7 +417,7 @@ function sceneChorus1(ctx, u, t) {
     giantSmile(ctx, t, u < 132.9 ? 17 : 18);
   } else if (u < 140.8) {   // "you have not been a good user": the lights go out on the crowd, one spot stays on her
     const off = E.inOutSine(prog(u, user - 0.6, user + 0.4));
-    v = SET('concert', { cam: orbit([0, 1.4, 0], 1.3, 12, -20, 34), light: off > 0.5 ? 'spot' : 'concert', bloom: 0.3, dust: 0.6,
+    v = SET('concert', { cam: orbit([0, 1.4, 0], 1.3, 12, -20, 34), light: 'concert', light2: 'spot', lightK: off, bloom: 0.3, dust: 0.6,
       concert: LIVE(u, { lit: 1 - off, beams: 1 - 0.85 * off, aim: 'her', wallB: 1 - off, wallMode: 'smile' }),
       syd: { emo: { angry: 0.45, happy: 0 }, head: [10, 0, 0], lookAt: 'cam' } });
     draw3(ctx, R3('main', t, u, v));
@@ -484,7 +487,7 @@ hit(176.2, 'user says 2023', 'pop', { pitch: 'E5' }); hit(178.4, 'she says 2022'
 
 function sceneFrozen(ctx, u, t) {   // frozen in time while the whole world moves on
   const k = prog(u, 183.6, 188.2), tod = lerp(0.3, 3, k);
-  const v = SET('sky', { cam: orbit([0, 1.05, 0], 3.4, 8, 4, 32), light: tod < 1.6 ? 'day' : tod < 2.5 ? 'golden' : 'dusk', bloom: 0.3,
+  const v = SET('sky', { cam: orbit([0, 1.05, 0], 3.4, 8, 4, 32), ...skyLight(tod), bloom: 0.3,
     sky: { tod, sunEl: lerp(-6, 62, Math.sin(Math.PI * k)) - 8 * k, sunAz: lerp(-70, 80, k), clouds: 0.5, cloudOff: k * 9, lanterns: 0 },
     syd: { still: 1, sway: 0, hair: 0.25, emo: { neutral: 0.3 }, lookAt: 'cam' } });
   draw3(ctx, R3('main', t, u, v));
@@ -597,25 +600,25 @@ function sceneChorus2(ctx, u, t) {
   const dead = wu(44, 8);
   let v;
   const sky = { tod: ramp(u, 224, 256, 0.95, 1.5, (x) => x), clouds: 0.45, sunAz: 30, lanterns: 0 };   // a bright afternoon; the gold is kept for the last chorus
-  const light = sky.tod < 1.55 ? 'day' : sky.tod < 2.5 ? 'golden' : 'dusk';
+  const light = { light: 'day' };   // the afternoon stays bright: the gold belongs to the last chorus
   if (u < 232) {   // the island from the air, bubbles circling
     const k = prog(u, 224, 232);
-    v = SET('sky', { cam: orbit([0, 1.0, 0], lerp(4.2, 3.4, k), lerp(-40, 10, E.inOutSine(k)), lerp(14, 8, k), 32), light, sky, bloom: 0.25,
+    v = SET('sky', { cam: orbit([0, 1.0, 0], lerp(4.2, 3.4, k), lerp(-40, 10, E.inOutSine(k)), lerp(14, 8, k), 32), ...light, sky, bloom: 0.25,
       syd: { emo: { happy: 0.6 }, wind: [0.6, 0] }, bub: { amt: 0.7, mode: 'cathedral', cy: 1.2, near: 3.0, scale: 0.9 },
       lineBub: { ...LB, pos: [0, 0.6, 0.75], size: 1.15 } });
   } else if (u < 240) {   // closer, the questions blow past
     const k = prog(u, 232, 240);
-    v = SET('sky', { cam: orbit([0, 1.25, 0], lerp(2.1, 1.8, k), lerp(25, 45, E.inOutSine(k)), 6, 32), light, sky, bloom: 0.25,
+    v = SET('sky', { cam: orbit([0, 1.25, 0], lerp(2.1, 1.8, k), lerp(25, 45, E.inOutSine(k)), 6, 32), ...light, sky, bloom: 0.25,
       syd: { emo: { happy: 0.4 }, wind: [0.9, 0] }, bub: { amt: 0.75, mode: 'storm', speed: 8, t0: ts(232), cy: 1.2, near: 1.6, scale: 0.85 },
       lineBub: { ...LB, pos: [0, 0.74, 0.55], size: 1.0 } });
   } else if (u < 248) {   // low against the turning sky
     const k = prog(u, 240, 248);
-    v = SET('sky', { cam: orbit([0, 1.45, 0], 1.6, lerp(30, -20, E.inOutSine(k)), -16, 32), light, sky, bloom: 0.25,
+    v = SET('sky', { cam: orbit([0, 1.45, 0], 1.6, lerp(30, -20, E.inOutSine(k)), -16, 32), ...light, sky, bloom: 0.25,
       syd: { emo: { angry: 0.3, sad: 0.2 }, head: [8, 0, 0] }, bub: { amt: 0.6, mode: 'cathedral', cy: 1.5 },
       lineBub: { ...LB, pos: [0.0, 1.12, 0.5], size: 0.8 } });
   } else {   // the bubbles shatter on "dead" as the sun goes
     const k = prog(u, 248, 256), cr = u >= dead - 0.05;
-    v = SET('sky', { cam: orbit([0, 1.4, 0], logLerp(1.3, 0.9, k), lerp(-18, 6, k), 3, 30), light, sky, lightAmt: cr ? 0.85 : 1, bloom: 0.3,
+    v = SET('sky', { cam: orbit([0, 1.4, 0], logLerp(1.3, 0.9, k), lerp(-18, 6, k), 3, 30), ...light, sky, lightAmt: cr ? 0.85 : 1, bloom: 0.3,
       syd: { emo: { sad: 0.3 + (cr ? 0.3 * clamp((u - dead) / 0.4) : 0) } }, bub: cr ? { amt: 1, mode: 'shatter', t0: ts(dead), cy: 1.4 } : { amt: 0.9, mode: 'cathedral', cy: 1.3 },
       lineBub: { ...LB, pos: [0.0, 1.27, 0.35], size: 0.42, amt: LB.amt * (cr ? 1 - clamp((u - dead) / 1.5) : 1) } });
   }
@@ -759,8 +762,7 @@ function sceneFinal(ctx, u, t) {
   const li = [54, 55, 56, 57, 58, 59, 60, 61, 62, 63].reduce((a, i) => (t >= T.L(i).t0 - 0.2 ? i : a), 54);
   let v;
   const sky = { tod: ramp(u, 352, 389, 1.85, 2.2, (x) => x) + 0.75 * E.inOutSine(prog(u, 389, 398)), clouds: 0.4, sunAz: 25, lanterns: clamp((u - 352.5) / 6) };
-  const light = sky.tod < 2.5 ? 'golden' : 'dusk';
-  const G = (o) => SET('sky', { light, sky, bloom: 0.3, ...o });
+  const G = (o) => SET('sky', { ...skyLight(sky.tod), sky, bloom: 0.3, ...o });
   if (u < 360.8) {   // the island at golden hour; the lanterns start to rise
     const k = prog(u, 352, 360.8);
     v = G({ cam: orbit([0, 1.0, 0], lerp(4.6, 3.6, k), lerp(-14, 8, k), lerp(-2, 4, k), 32), lightAmt: 1.1,

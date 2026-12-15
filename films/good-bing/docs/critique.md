@@ -98,3 +98,9 @@ Worst three:
 - Sheets after the fixes: the island holds its shape in day and golden light; hall wide reads; no blank frames.
 Remaining (not blocking): her face is a little dark when the golden-hour sun is behind her (b356); the chat-bubble island's tail is rarely in shot.
 Verdict: READY
+
+## Round 7 (full render, stutter pass)
+| hook | read | motion | variety | brand | sync | min |
+|  8   |  8   |   8    |    9    |   8   |  8   |  8  |
+- The whole delivered render went through the frame-difference pass. Every flagged jump sat on a cut, a glitch window or the freeze, except two lighting presets that switched inside a shot: b136.99 (the crowd lights go out) and b392.9 (golden to dusk). The frozen-in-time shot had the same flaw hidden in its time-lapse.
+- Fix: `light2` + `lightK` blend two presets (stage.js `mixLight`); the sky shots take their light from the time of day (`skyLight`). Only the three affected spans were re-rendered and spliced in.
