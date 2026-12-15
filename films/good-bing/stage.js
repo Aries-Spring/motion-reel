@@ -192,19 +192,19 @@ export async function buildStage(R, { uiCanvas }) {
   const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(0.6, 1.4, 2.6); scene.add(key); scene.add(key.target);
   const hemi = new THREE.HemisphereLight(0x5868c8, 0x0a0d22, 0.55); scene.add(hemi);
   const LIGHT = {
-    night: { key: 1.05, keyCol: 0xe4e8ff, keyPos: [0.6, 1.4, 2.6], sky: 0x5868c8, gnd: 0x0a0d22, hemi: 0.55, rim: ['#22e1d4', 0, 4, 0.15] },
-    screen: { key: 1.25, keyCol: 0xd9ecff, keyPos: [0.1, 0.9, 2.2], sky: 0x3448a8, gnd: 0x05070f, hemi: 0.45, rim: ['#2c6bff', 0, 3.5, 0.15] },
+    night: { key: 1.05, keyCol: 0xe4e8ff, keyPos: [0.6, 1.4, 2.6], sky: 0x5868c8, gnd: 0x0a0d22, hemi: 0.55, rim: ['#22e1d4', 0.03, 2.6, 0.15] },
+    screen: { key: 1.25, keyCol: 0xd9ecff, keyPos: [0.1, 0.9, 2.2], sky: 0x3448a8, gnd: 0x05070f, hemi: 0.45, rim: ['#2c6bff', 0.03, 2.6, 0.15] },
     warm: { key: 1.1, keyCol: 0xfff1e6, keyPos: [-1.2, 2.2, 3], sky: 0xffffff, gnd: 0x9a9aa8, hemi: 0.8, rim: ['#000000', 0, 4, 0.15] },
     white: { key: 1.1, keyCol: 0xfff6ee, keyPos: [-1.2, 2.2, 3], sky: 0xffffff, gnd: 0xc8ccd8, hemi: 1.0, rim: ['#000000', 0, 4, 0.15] },
     break: { key: 0.8, keyCol: 0xbfd4ff, keyPos: [1.5, 0.8, 2.0], sky: 0x2238a0, gnd: 0x020308, hemi: 0.5, rim: ['#22e1d4', 0.05, 2.5, 0] },
-    dim: { key: 0.55, keyCol: 0xc9d6ff, keyPos: [0.4, 2.2, 1.5], sky: 0x2a3880, gnd: 0x020308, hemi: 0.35, rim: ['#22e1d4', 0, 3, 0.1] },
+    dim: { key: 0.55, keyCol: 0xc9d6ff, keyPos: [0.4, 2.2, 1.5], sky: 0x2a3880, gnd: 0x020308, hemi: 0.35, rim: ['#22e1d4', 0.03, 2.6, 0.1] },
     radiant: { key: 1.2, keyCol: 0xe6fffb, keyPos: [0.2, 1.6, 2.6], sky: 0x3a6ad8, gnd: 0x061018, hemi: 0.7, rim: ['#22e1d4', 0.08, 2.2, 0] },
     // the sets: daylight is soft and high-key, the stage is a front key with coloured rims, the racks are cold
-    day: { key: 1.15, keyCol: 0xfff6ec, keyPos: [-0.8, 2.4, 2.8], sky: 0xcfe2ff, gnd: 0xf2e6e6, hemi: 0.95, rim: ['#ffffff', 0, 3.5, 0.06] },
-    golden: { key: 1.2, keyCol: 0xffd9b0, keyPos: [1.6, 0.9, 2.0], sky: 0xb8a6e8, gnd: 0xffc8a8, hemi: 0.75, rim: ['#ffb27a', 0.04, 2.6, 0.12] },
-    dusk: { key: 0.85, keyCol: 0xe8d8ff, keyPos: [0.4, 1.6, 2.6], sky: 0x6a5ab8, gnd: 0x2a2050, hemi: 0.6, rim: ['#ff9fc8', 0.02, 3, 0.12] },
+    day: { key: 1.15, keyCol: 0xfff6ec, keyPos: [-0.8, 2.4, 2.8], sky: 0xcfe2ff, gnd: 0xf2e6e6, hemi: 0.95, rim: ['#000000', 0, 3.5, 0.06] },
+    golden: { key: 1.2, keyCol: 0xffd9b0, keyPos: [1.6, 0.9, 2.0], sky: 0xb8a6e8, gnd: 0xffc8a8, hemi: 0.75, rim: ['#c8783c', 0.04, 2.4, 0.12] },
+    dusk: { key: 0.85, keyCol: 0xe8d8ff, keyPos: [0.4, 1.6, 2.6], sky: 0x6a5ab8, gnd: 0x2a2050, hemi: 0.6, rim: ['#ff9fc8', 0.03, 2.6, 0.12] },
     concert: { key: 1.15, keyCol: 0xeef4ff, keyPos: [0.2, 1.8, 3.2], sky: 0x3a50c0, gnd: 0x0a0d22, hemi: 0.5, rim: ['#2c6bff', 0.04, 2.4, 0.18] },
-    spot: { key: 1.2, keyCol: 0xf2f6ff, keyPos: [0, 4, 1.0], sky: 0x182050, gnd: 0x020308, hemi: 0.25, rim: ['#22e1d4', 0, 3, 0.08] },
+    spot: { key: 1.2, keyCol: 0xf2f6ff, keyPos: [0, 4, 1.0], sky: 0x182050, gnd: 0x020308, hemi: 0.25, rim: ['#22e1d4', 0.03, 2.6, 0.08] },
     server: { key: 0.95, keyCol: 0xd8f0ff, keyPos: [0.5, 1.6, 2.6], sky: 0x284880, gnd: 0x040810, hemi: 0.5, rim: ['#22e1d4', 0.05, 2.4, 0.2] },
   };
 

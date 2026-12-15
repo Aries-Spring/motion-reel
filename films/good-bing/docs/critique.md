@@ -104,3 +104,5 @@ Verdict: READY
 |  8   |  8   |   8    |    9    |   8   |  8   |  8  |
 - The whole delivered render went through the frame-difference pass. Every flagged jump sat on a cut, a glitch window or the freeze, except two lighting presets that switched inside a shot: b136.99 (the crowd lights go out) and b392.9 (golden to dusk). The frozen-in-time shot had the same flaw hidden in its time-lapse.
 - Fix: `light2` + `lightK` blend two presets (stage.js `mixLight`); the sky shots take their light from the time of day (`skyLight`). Only the three affected spans were re-rendered and spliced in.
+- Found at full size on the poster frame: a thin, hard rim light (no lift, high fresnel power) drew white dotted crawl along her hair strands in daylight and a lilac fringe at golden hour. The daylight rim is off and the others are soft and wide (lift 0.03+, power 2.6 or less). The night scenes look the same; the day and golden shots are clean. Whole film re-rendered.
+- Poster moved from the tear close-up to the wink and wave at b49 ("a smile with a sidebar"): the cover is her at her sweetest.
