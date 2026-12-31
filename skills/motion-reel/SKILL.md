@@ -52,16 +52,17 @@ only when the brief calls for one (a narrator, a talking character). Then there 
 `references/voiceover.md` covers both:
 - **A recording the user supplies** (any language, any voice), placed and lip-synced from its audio.
 - **ElevenLabs**, if its tools are available (`mcp__plugin_motion-reel-voice_elevenlabs__*`, from the
-  optional `motion-reel-voice` plugin). If they aren't and the user wants a generated voice, tell them
-  about that add-on; never ask for an API key in chat, and carry on without a voice if they'd rather.
+  optional `motion-reel-voice` plugin, or the user's own ElevenLabs connector). If neither is there and
+  the user wants a generated voice, tell them about that add-on; never ask for an API key in chat, and
+  carry on without a voice if they'd rather.
 
 ## Pipeline
 
 1. **Gather real assets.**
    `node <skill>/scripts/scaffold.mjs <film> --title "..." --duration 15 --formats 16x9,9x16`, then
    `node <skill>/scripts/gather.mjs <url> <film> [--pages /pricing,/features]`.
-   It writes desktop + mobile screenshots, one PNG per page section, the logo, the brand's font files,
-   `brand.json` (hex colours ranked by use, font families, the wordmark's own styling) and `copy.md`
+   It writes desktop + mobile screenshots, one PNG per page section, the page's own large pictures, the
+   logo, the brand's font files, `brand.json` (hex colours ranked by use, font families, the wordmark's own styling) and `copy.md`
    (the brand's own words). Print the list and look at the key shots. Confirm the palette and the
    two faces with the user. Copy the chosen font files to `<film>/fonts/display.*` and `ui.*`, or point
    the `@font-face` rules in `index.html` at them.
