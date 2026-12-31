@@ -5,6 +5,7 @@
 //
 // assets/shots/   desktop + mobile, viewport + full page, and one PNG per page section (2x DPR)
 // assets/logo/    favicon / touch icon, header SVG or IMG logo
+// assets/images/  the page's own large pictures (<img> and CSS backgrounds), original files, biggest first
 // assets/fonts/   @font-face files for the families the page actually uses (+ fonts.json)
 // assets/brand.json  colours ranked by use (hex), font families + weights, :root custom properties
 // assets/copy.md     title, description, headings, buttons, nav: the brand's own words
@@ -21,7 +22,7 @@ if (!url || !film) { console.error('usage: gather.mjs <url> <film> [--pages /a,/
 const pi = args.indexOf('--pages');
 const extra = pi >= 0 ? args[pi + 1].split(',').filter(Boolean) : [];
 const A = path.join(process.cwd(), film, 'assets');
-for (const d of ['shots', 'logo', 'fonts']) fs.mkdirSync(path.join(A, d), { recursive: true });
+for (const d of ['shots', 'logo', 'fonts', 'images']) fs.mkdirSync(path.join(A, d), { recursive: true });
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'x';
 
 async function settle(page) {
@@ -110,12 +111,21 @@ try {
     })();
     const logoImg = [...document.querySelectorAll('header img, nav img, a[href="/"] img')].map((i) => i.currentSrc || i.src)[0] || null;
     const homeText = (() => { const a = document.querySelector('a[href="/"]'); if (!a) return null; const s = getComputedStyle(a); return { text: a.innerText.trim(), font: s.fontFamily, weight: s.fontWeight, tracking: s.letterSpacing, html: a.innerHTML.slice(0, 400) }; })();
+    // content pictures: large as drawn, from <img> or a CSS background; the header logo is saved separately
+    const pics = new Map();
+    for (const el of document.querySelectorAll('body, body *')) {
+      const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+      if (r.width < 240 || r.height < 160 || s.display === 'none' || s.visibility === 'hidden') continue;
+      const srcs = el.tagName === 'IMG' ? [el.currentSrc || el.src] : [...s.backgroundImage.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((m) => m[1]);
+      for (const src of srcs) if (/^https?:/.test(src) && src !== logoImg) pics.set(src, Math.max(pics.get(src) || 0, r.width * r.height));
+    }
+    const images = [...pics.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([src]) => src);
     const icons = [...document.querySelectorAll('link[rel*="icon"]')].map((l) => l.href);
     return {
       title: document.title, description: document.querySelector('meta[name="description"]')?.content || '',
       themeColor: [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content),
       text: top(text), backgrounds: top(bg), families: top(fams, 6), weights: top(weights, 12), vars,
-      faces, crossSheets, logoSvg, logoImg, homeText, icons,
+      faces, crossSheets, logoSvg, logoImg, homeText, icons, images,
       copy: { h1: q('h1'), h2: q('h2'), h3: q('h3').slice(0, 30), buttons: q('button, a[class*="btn" i], a[class*="button" i]').slice(0, 20), nav: q('nav a').slice(0, 20) },
     };
   });
@@ -159,6 +169,18 @@ try {
       const r = await fetch(src); const ext = (r.headers.get('content-type') || '').split('/')[1]?.split(/[;+]/)[0] || 'png';
       f = path.join(A, 'logo', `${k}.${ext === 'svg' ? 'svg' : ext}`);
       fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); note(f, k === 'logo_img' ? 'header logo image' : 'site icon');
+    } catch { /* skip */ }
+  }
+
+  // content pictures, as the site serves them (screenshots only have them cropped, with text on top)
+  for (const [i, src] of info.images.entries()) {
+    try {
+      const r = await fetch(src); const type = r.headers.get('content-type') || '';
+      if (!r.ok || !type.startsWith('image/')) continue;
+      const ext = type.slice(6).split(/[;+]/)[0].replace('jpeg', 'jpg');
+      const base = slug(decodeURIComponent(path.basename(new URL(src).pathname)).replace(/\.[a-z0-9]+$/i, ''));
+      f = path.join(A, 'images', `${String(i).padStart(2, '0')}_${base}.${ext}`);
+      fs.writeFileSync(f, Buffer.from(await r.arrayBuffer())); note(f, 'picture from the page');
     } catch { /* skip */ }
   }
 

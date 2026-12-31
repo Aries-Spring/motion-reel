@@ -57,6 +57,18 @@ If the user also has the `motion-reel-voice` tools, `transcribe` works on any re
 - TTS `with-timestamps` alignment runs ~90 ms late; `tts` also force-aligns each take
   (`<take>.fa.json`), and that is what the edit and the lip sync use.
 
+## ElevenLabs (the hosted connector)
+If the add-on isn't installed but the user has connected ElevenLabs' own MCP connector, its tools do the
+same job (names vary by client; look for `creative_list_voices` and `creative_generate_speech`):
+- Price the line first with `estimate_only: true`. Ask for the number of takes you need: each one is
+  charged, and the default is 2.
+- Poll `creative_get_flow_run_status` with the returned flow and session ids. Its result has the
+  download URL and per-word `start`/`end` times.
+- Save the take under `<film>/audio/vo/`. The word times are a guide to where the phrases are; find the
+  exact cut points from the take's own RMS envelope, as for a supplied recording.
+- Library voices may work here on a plan where the API key route refuses them, so try before falling
+  back to a premade voice.
+
 ## Edit onto the grid
 Cut the take into phrases at silences (or in the closure before a plosive, ~-33 dB is fine), then
 place each phrase so its speech onset lands on a beat. A 3-3-2 syncopation (beats 0, 1.5, 3) suits a

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **render.mjs.** Without `--format`, a film renders in its primary format (the first entry of film.json's
+  `formats`) instead of always 16:9.
+- **gather.mjs.** Saves the page's own large pictures (`<img>` and CSS backgrounds) to `assets/images/`.
+  Before, a hero photo only existed inside screenshots, with the site's text on top.
+- **sync.py.** Also reads onsets from the SFX stem. A word starting just before a quiet accent hid the
+  accent in the mix, so an on-time hit was reported 30 to 50 ms off.
+- **Voice-over guide.** Covers ElevenLabs' hosted connector as well as the motion-reel-voice add-on.
+
 ## 1.3.0 - 2026-10-14
 
 Lessons from a 2.5-minute lyric video with ~20 three.js sets, folded back into the skill.
