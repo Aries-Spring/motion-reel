@@ -14,7 +14,8 @@
 //   ... --poster [t]        one still at t (default: film.json "poster") -> out/<film>/poster.png
 //
 // Flags: --fps 60  --workers 6  --noblur  --keep (also write the PNG frames)  --cpu | --gpu
-//        --format 9x16  16x9 (1920x1080, default) | 9x16 (1080x1920) | 1x1 (1080x1080). The page gets
+//        --format 9x16  16x9 (1920x1080) | 9x16 (1080x1920) | 1x1 (1080x1080). Default: the first entry of
+//                       film.json "formats", or 16x9 if it has none. The page gets
 //                       ?format=&w=&h= and lays itself out; outputs other than 16x9 get a _<format> suffix.
 //
 // WebGL: on macOS Chromium is launched on the GPU (ANGLE Metal) by default; headless Chromium otherwise
@@ -23,7 +24,7 @@
 // Full renders stream frames straight into ffmpeg in order: no frames/ directory, no disk wall on long
 // films (a 2.5 min 1080p60 PNG sequence is ~28 GB).
 //
-// <film>/film.json sets "duration" (default 15) and "poster" (seconds). Output: H.264 yuv420p CRF 16.
+// <film>/film.json sets "duration" (default 15), "formats" (first = primary) and "poster" (seconds). Output: H.264 yuv420p CRF 16.
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -48,7 +49,9 @@ if (!FILM || !fs.existsSync(path.join(ROOT, FILM, 'index.html'))) {
 }
 const OUT = path.join(ROOT, 'out', FILM);
 const FILM_DIR = path.join(ROOT, FILM);
-const FORMAT = opt('format', '16x9');
+const cfgPath = path.join(FILM_DIR, 'film.json');
+const CFG = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')) : {};
+const FORMAT = opt('format', CFG.formats?.[0] || '16x9');   // no --format: the film's primary format
 if (!FORMATS[FORMAT]) {
   console.error(`unknown --format ${FORMAT}: use ${Object.keys(FORMATS).join(', ')}`);
   process.exit(1);
@@ -59,8 +62,6 @@ const FPS = Number(opt('fps', 60));
 const WORKERS = Number(opt('workers', 6));
 const BLUR = !flag('noblur');
 
-const cfgPath = path.join(FILM_DIR, 'film.json');
-const CFG = fs.existsSync(cfgPath) ? JSON.parse(fs.readFileSync(cfgPath, 'utf8')) : {};
 const DURATION = Number(CFG.duration || 15);
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
