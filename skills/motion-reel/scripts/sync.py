@@ -7,7 +7,8 @@
     node <skill>/scripts/render.mjs --film <film> --hits && uv run <skill>/scripts/sync.py <film>
 
 Run from the project folder. Writes out/<film>/sync.png. For each visual hit it reports the nearest
-audio onset and the offset (positive = sound after picture).
+audio onset and the offset (positive = sound after picture). Onsets come from the mix and, if it exists,
+the SFX stem: in the mix, a word that starts just before a quiet accent can hide it from the detector.
 """
 import json
 import sys
@@ -26,12 +27,21 @@ if len(sys.argv) < 2 or not (ROOT / sys.argv[1] / "film.json").exists():
 FILM = sys.argv[1]
 OUT = ROOT / "out" / FILM
 hits = json.loads((OUT / "hits.json").read_text())
-y, sr = librosa.load(ROOT / FILM / "audio" / "mix.wav", sr=None, mono=True)
 hop = 128
-env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=hop)
-times = librosa.times_like(env, sr=sr, hop_length=hop)
-onsets = librosa.onset.onset_detect(onset_envelope=env, sr=sr, hop_length=hop, backtrack=True,
-                                    units="time", delta=0.04)
+
+
+def measure(wav):
+    y, sr = librosa.load(wav, sr=None, mono=True)
+    env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=hop)
+    onsets = librosa.onset.onset_detect(onset_envelope=env, sr=sr, hop_length=hop, backtrack=True,
+                                        units="time", delta=0.04)
+    return env, librosa.times_like(env, sr=sr, hop_length=hop), onsets
+
+
+env, times, onsets = measure(ROOT / FILM / "audio" / "mix.wav")
+sfx = ROOT / FILM / "audio" / "sfx.wav"
+if sfx.exists():
+    onsets = np.union1d(onsets, measure(sfx)[2])
 
 DUR = json.loads((ROOT / FILM / "film.json").read_text()).get("duration", 15)
 ROWS = int(np.ceil(DUR / 3.75))
